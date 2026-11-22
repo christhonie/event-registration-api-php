@@ -116,7 +116,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'enrol_process' => '\Idealogic\RegistrationAPI\Model\ProcessDefinitionDTO',
         'categories' => 'mixed',
         'event_race_types' => 'mixed',
-        'participant_count' => 'mixed'
+        'participant_count' => 'mixed',
+        'open_follow_ups' => 'mixed'
     ];
 
     /**
@@ -184,7 +185,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'enrol_process' => null,
         'categories' => null,
         'event_race_types' => null,
-        'participant_count' => 'int64'
+        'participant_count' => 'int64',
+        'open_follow_ups' => null
     ];
 
     /**
@@ -250,7 +252,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'enrol_process' => false,
         'categories' => true,
         'event_race_types' => true,
-        'participant_count' => true
+        'participant_count' => true,
+        'open_follow_ups' => true
     ];
 
     /**
@@ -396,7 +399,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'enrol_process' => 'enrolProcess',
         'categories' => 'categories',
         'event_race_types' => 'eventRaceTypes',
-        'participant_count' => 'participantCount'
+        'participant_count' => 'participantCount',
+        'open_follow_ups' => 'openFollowUps'
     ];
 
     /**
@@ -462,7 +466,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'enrol_process' => 'setEnrolProcess',
         'categories' => 'setCategories',
         'event_race_types' => 'setEventRaceTypes',
-        'participant_count' => 'setParticipantCount'
+        'participant_count' => 'setParticipantCount',
+        'open_follow_ups' => 'setOpenFollowUps'
     ];
 
     /**
@@ -528,7 +533,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'enrol_process' => 'getEnrolProcess',
         'categories' => 'getCategories',
         'event_race_types' => 'getEventRaceTypes',
-        'participant_count' => 'getParticipantCount'
+        'participant_count' => 'getParticipantCount',
+        'open_follow_ups' => 'getOpenFollowUps'
     ];
 
     /**
@@ -682,6 +688,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('categories', $data ?? [], null);
         $this->setIfExists('event_race_types', $data ?? [], null);
         $this->setIfExists('participant_count', $data ?? [], null);
+        $this->setIfExists('open_follow_ups', $data ?? [], null);
     }
 
     /**
@@ -2877,6 +2884,40 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['participant_count'] = $participant_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets open_follow_ups
+     *
+     * @return mixed|null
+     */
+    public function getOpenFollowUps()
+    {
+        return $this->container['open_follow_ups'];
+    }
+
+    /**
+     * Sets open_follow_ups
+     *
+     * @param mixed|null $open_follow_ups Post-event work still open. Filled only for status=recent; ignored on write.
+     *
+     * @return self
+     */
+    public function setOpenFollowUps($open_follow_ups)
+    {
+        if (is_null($open_follow_ups)) {
+            array_push($this->openAPINullablesSetToNull, 'open_follow_ups');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('open_follow_ups', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['open_follow_ups'] = $open_follow_ups;
 
         return $this;
     }

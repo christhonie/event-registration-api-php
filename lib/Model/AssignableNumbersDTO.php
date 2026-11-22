@@ -380,7 +380,7 @@ class AssignableNumbersDTO implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets pool
      *
-     * @param mixed|null $pool Unissued stock for the event's number type, lowest sequence first.
+     * @param mixed|null $pool Unissued stock for the event's number type. Where the participant's category has a default subtype, that subtype's stock comes first and the rest of the type follows; each part is lowest sequence first, and each number carries its subType.
      *
      * @return self
      */
