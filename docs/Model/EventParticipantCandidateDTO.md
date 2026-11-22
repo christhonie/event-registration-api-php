@@ -28,7 +28,7 @@ Name | Type | Description | Notes
 **day_license_failure** | **mixed** | Why a paid day licence was not issued at CSA; pairs with adminReviewReason DAY_LICENSE_NOT_ISSUED. Server-owned: ignored on create/update. | [optional] [readonly]
 **event** | [**\Idealogic\RegistrationAPI\Model\EventDTO**](EventDTO.md) |  |
 **series** | [**\Idealogic\RegistrationAPI\Model\SeriesDTO**](SeriesDTO.md) |  | [optional]
-**person** | [**\Idealogic\RegistrationAPI\Model\PersonDTO**](PersonDTO.md) |  |
+**person** | [**\Idealogic\RegistrationAPI\Model\PersonDTO**](PersonDTO.md) |  | [optional]
 **category** | [**\Idealogic\RegistrationAPI\Model\EventCategoryDTO**](EventCategoryDTO.md) |  |
 **team** | [**\Idealogic\RegistrationAPI\Model\EventParticipantDTO**](EventParticipantDTO.md) | In case this is a team members the participant is linked to the team participant entry. | [optional]
 **number** | [**\Idealogic\RegistrationAPI\Model\RaceNumberDTO**](RaceNumberDTO.md) |  | [optional]

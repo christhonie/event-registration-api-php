@@ -772,9 +772,6 @@ class EventParticipantCandidateDTO implements ModelInterface, ArrayAccess, \Json
         if ($this->container['event'] === null) {
             $invalidProperties[] = "'event' can't be null";
         }
-        if ($this->container['person'] === null) {
-            $invalidProperties[] = "'person' can't be null";
-        }
         if ($this->container['category'] === null) {
             $invalidProperties[] = "'category' can't be null";
         }
@@ -1683,7 +1680,7 @@ class EventParticipantCandidateDTO implements ModelInterface, ArrayAccess, \Json
     /**
      * Gets person
      *
-     * @return \Idealogic\RegistrationAPI\Model\PersonDTO
+     * @return \Idealogic\RegistrationAPI\Model\PersonDTO|null
      */
     public function getPerson()
     {
@@ -1693,7 +1690,7 @@ class EventParticipantCandidateDTO implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets person
      *
-     * @param \Idealogic\RegistrationAPI\Model\PersonDTO $person person
+     * @param \Idealogic\RegistrationAPI\Model\PersonDTO|null $person person
      *
      * @return self
      */
