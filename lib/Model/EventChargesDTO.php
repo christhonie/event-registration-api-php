@@ -61,6 +61,7 @@ class EventChargesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'event_id' => 'mixed',
         'service_provider_id' => 'mixed',
         'organiser_id' => 'mixed',
+        'charge_types' => 'mixed',
         'charges' => 'mixed',
         'totals' => 'mixed'
     ];
@@ -76,6 +77,7 @@ class EventChargesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'event_id' => 'int64',
         'service_provider_id' => 'int64',
         'organiser_id' => 'int64',
+        'charge_types' => null,
         'charges' => null,
         'totals' => null
     ];
@@ -89,6 +91,7 @@ class EventChargesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'event_id' => true,
         'service_provider_id' => true,
         'organiser_id' => true,
+        'charge_types' => true,
         'charges' => true,
         'totals' => true
     ];
@@ -182,6 +185,7 @@ class EventChargesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'event_id' => 'eventId',
         'service_provider_id' => 'serviceProviderId',
         'organiser_id' => 'organiserId',
+        'charge_types' => 'chargeTypes',
         'charges' => 'charges',
         'totals' => 'totals'
     ];
@@ -195,6 +199,7 @@ class EventChargesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'event_id' => 'setEventId',
         'service_provider_id' => 'setServiceProviderId',
         'organiser_id' => 'setOrganiserId',
+        'charge_types' => 'setChargeTypes',
         'charges' => 'setCharges',
         'totals' => 'setTotals'
     ];
@@ -208,6 +213,7 @@ class EventChargesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'event_id' => 'getEventId',
         'service_provider_id' => 'getServiceProviderId',
         'organiser_id' => 'getOrganiserId',
+        'charge_types' => 'getChargeTypes',
         'charges' => 'getCharges',
         'totals' => 'getTotals'
     ];
@@ -272,6 +278,7 @@ class EventChargesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('event_id', $data ?? [], null);
         $this->setIfExists('service_provider_id', $data ?? [], null);
         $this->setIfExists('organiser_id', $data ?? [], null);
+        $this->setIfExists('charge_types', $data ?? [], null);
         $this->setIfExists('charges', $data ?? [], null);
         $this->setIfExists('totals', $data ?? [], null);
     }
@@ -421,9 +428,44 @@ class EventChargesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets charge_types
+     *
+     * @return mixed|null
+     */
+    public function getChargeTypes()
+    {
+        return $this->container['charge_types'];
+    }
+
+    /**
+     * Sets charge_types
+     *
+     * @param mixed|null $charge_types charge_types
+     *
+     * @return self
+     */
+    public function setChargeTypes($charge_types)
+    {
+        if (is_null($charge_types)) {
+            array_push($this->openAPINullablesSetToNull, 'charge_types');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('charge_types', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['charge_types'] = $charge_types;
+
+        return $this;
+    }
+
+    /**
      * Gets charges
      *
      * @return mixed|null
+     * @deprecated
      */
     public function getCharges()
     {
@@ -433,9 +475,10 @@ class EventChargesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets charges
      *
-     * @param mixed|null $charges charges
+     * @param mixed|null $charges Superseded by chargeTypes
      *
      * @return self
+     * @deprecated
      */
     public function setCharges($charges)
     {
@@ -458,6 +501,7 @@ class EventChargesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
      * Gets totals
      *
      * @return mixed|null
+     * @deprecated
      */
     public function getTotals()
     {
@@ -467,9 +511,10 @@ class EventChargesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets totals
      *
-     * @param mixed|null $totals totals
+     * @param mixed|null $totals Superseded by chargeTypes
      *
      * @return self
+     * @deprecated
      */
     public function setTotals($totals)
     {

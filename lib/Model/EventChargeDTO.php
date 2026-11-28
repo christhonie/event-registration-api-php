@@ -73,7 +73,6 @@ class EventChargeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'reverses_id' => 'mixed',
         'reversed' => 'mixed',
         'posted' => 'mixed',
-        'created_by' => 'mixed',
         'created_date' => 'mixed'
     ];
 
@@ -100,7 +99,6 @@ class EventChargeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'reverses_id' => 'int64',
         'reversed' => null,
         'posted' => null,
-        'created_by' => null,
         'created_date' => 'date-time'
     ];
 
@@ -125,7 +123,6 @@ class EventChargeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'reverses_id' => true,
         'reversed' => true,
         'posted' => true,
-        'created_by' => true,
         'created_date' => true
     ];
 
@@ -230,7 +227,6 @@ class EventChargeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'reverses_id' => 'reversesId',
         'reversed' => 'reversed',
         'posted' => 'posted',
-        'created_by' => 'createdBy',
         'created_date' => 'createdDate'
     ];
 
@@ -255,7 +251,6 @@ class EventChargeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'reverses_id' => 'setReversesId',
         'reversed' => 'setReversed',
         'posted' => 'setPosted',
-        'created_by' => 'setCreatedBy',
         'created_date' => 'setCreatedDate'
     ];
 
@@ -280,7 +275,6 @@ class EventChargeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'reverses_id' => 'getReversesId',
         'reversed' => 'getReversed',
         'posted' => 'getPosted',
-        'created_by' => 'getCreatedBy',
         'created_date' => 'getCreatedDate'
     ];
 
@@ -375,7 +369,6 @@ class EventChargeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('reverses_id', $data ?? [], null);
         $this->setIfExists('reversed', $data ?? [], null);
         $this->setIfExists('posted', $data ?? [], null);
-        $this->setIfExists('created_by', $data ?? [], null);
         $this->setIfExists('created_date', $data ?? [], null);
     }
 
@@ -946,40 +939,6 @@ class EventChargeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['posted'] = $posted;
-
-        return $this;
-    }
-
-    /**
-     * Gets created_by
-     *
-     * @return mixed|null
-     */
-    public function getCreatedBy()
-    {
-        return $this->container['created_by'];
-    }
-
-    /**
-     * Sets created_by
-     *
-     * @param mixed|null $created_by created_by
-     *
-     * @return self
-     */
-    public function setCreatedBy($created_by)
-    {
-        if (is_null($created_by)) {
-            array_push($this->openAPINullablesSetToNull, 'created_by');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('created_by', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['created_by'] = $created_by;
 
         return $this;
     }
