@@ -2614,7 +2614,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets service_provider
      *
-     * @param \Idealogic\RegistrationAPI\Model\OrganisationDTO|null $service_provider The company that provides services to the event, such as registration or timing, and whose fee agreement applies to its income. Optional, with no default. Send it with an id to set it, or null on a full update to clear it; an id that names no organisation is refused with 400. Read back with its id and name.
+     * @param \Idealogic\RegistrationAPI\Model\OrganisationDTO|null $service_provider The company that provides services to the event, such as registration or timing, and whose fee agreement applies to its income. Optional, with no default. Send it with an id to set it, or null to clear it (on a partial update, only when named); an id that names no organisation is refused with 400. Read back with its id and name.
      *
      * @return self
      */
