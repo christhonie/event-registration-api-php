@@ -68,6 +68,7 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'race_category' => 'mixed',
         'source_category' => '\Idealogic\RegistrationAPI\Model\CategoryDTO',
         'product' => '\Idealogic\RegistrationAPI\Model\ProductDTO',
+        'product_non_affiliated' => '\Idealogic\RegistrationAPI\Model\ProductDTO',
         'series_category' => '\Idealogic\RegistrationAPI\Model\EventCategoryDTO',
         'feeder_categories' => 'mixed',
         'series' => '\Idealogic\RegistrationAPI\Model\SeriesDTO',
@@ -108,6 +109,7 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'race_category' => null,
         'source_category' => null,
         'product' => null,
+        'product_non_affiliated' => null,
         'series_category' => null,
         'feeder_categories' => null,
         'series' => null,
@@ -146,6 +148,7 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'race_category' => true,
         'source_category' => false,
         'product' => false,
+        'product_non_affiliated' => false,
         'series_category' => false,
         'feeder_categories' => true,
         'series' => false,
@@ -264,6 +267,7 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'race_category' => 'raceCategory',
         'source_category' => 'sourceCategory',
         'product' => 'product',
+        'product_non_affiliated' => 'productNonAffiliated',
         'series_category' => 'seriesCategory',
         'feeder_categories' => 'feederCategories',
         'series' => 'series',
@@ -302,6 +306,7 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'race_category' => 'setRaceCategory',
         'source_category' => 'setSourceCategory',
         'product' => 'setProduct',
+        'product_non_affiliated' => 'setProductNonAffiliated',
         'series_category' => 'setSeriesCategory',
         'feeder_categories' => 'setFeederCategories',
         'series' => 'setSeries',
@@ -340,6 +345,7 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'race_category' => 'getRaceCategory',
         'source_category' => 'getSourceCategory',
         'product' => 'getProduct',
+        'product_non_affiliated' => 'getProductNonAffiliated',
         'series_category' => 'getSeriesCategory',
         'feeder_categories' => 'getFeederCategories',
         'series' => 'getSeries',
@@ -615,6 +621,7 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('race_category', $data ?? [], null);
         $this->setIfExists('source_category', $data ?? [], null);
         $this->setIfExists('product', $data ?? [], null);
+        $this->setIfExists('product_non_affiliated', $data ?? [], null);
         $this->setIfExists('series_category', $data ?? [], null);
         $this->setIfExists('feeder_categories', $data ?? [], null);
         $this->setIfExists('series', $data ?? [], null);
@@ -1086,6 +1093,33 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable product cannot be null');
         }
         $this->container['product'] = $product;
+
+        return $this;
+    }
+
+    /**
+     * Gets product_non_affiliated
+     *
+     * @return \Idealogic\RegistrationAPI\Model\ProductDTO|null
+     */
+    public function getProductNonAffiliated()
+    {
+        return $this->container['product_non_affiliated'];
+    }
+
+    /**
+     * Sets product_non_affiliated
+     *
+     * @param \Idealogic\RegistrationAPI\Model\ProductDTO|null $product_non_affiliated The product an entry in this category is priced on when no affiliation verified it. Takes precedence over the event's. Not cascaded from seriesCategory. Read back with its id and name.
+     *
+     * @return self
+     */
+    public function setProductNonAffiliated($product_non_affiliated)
+    {
+        if (is_null($product_non_affiliated)) {
+            throw new \InvalidArgumentException('non-nullable product_non_affiliated cannot be null');
+        }
+        $this->container['product_non_affiliated'] = $product_non_affiliated;
 
         return $this;
     }

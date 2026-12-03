@@ -65,6 +65,8 @@ class CustomList implements ModelInterface, ArrayAccess, \JsonSerializable
         'meta_key' => 'mixed',
         'value_convention' => 'mixed',
         'derived_from' => '\Idealogic\RegistrationAPI\Model\CustomList',
+        'allow_other' => 'mixed',
+        'other_label' => 'mixed',
         'organisation_id' => 'mixed'
     ];
 
@@ -83,6 +85,8 @@ class CustomList implements ModelInterface, ArrayAccess, \JsonSerializable
         'meta_key' => null,
         'value_convention' => null,
         'derived_from' => null,
+        'allow_other' => null,
+        'other_label' => null,
         'organisation_id' => 'int64'
     ];
 
@@ -99,6 +103,8 @@ class CustomList implements ModelInterface, ArrayAccess, \JsonSerializable
         'meta_key' => true,
         'value_convention' => true,
         'derived_from' => false,
+        'allow_other' => true,
+        'other_label' => true,
         'organisation_id' => true
     ];
 
@@ -195,6 +201,8 @@ class CustomList implements ModelInterface, ArrayAccess, \JsonSerializable
         'meta_key' => 'metaKey',
         'value_convention' => 'valueConvention',
         'derived_from' => 'derivedFrom',
+        'allow_other' => 'allowOther',
+        'other_label' => 'otherLabel',
         'organisation_id' => 'organisationId'
     ];
 
@@ -211,6 +219,8 @@ class CustomList implements ModelInterface, ArrayAccess, \JsonSerializable
         'meta_key' => 'setMetaKey',
         'value_convention' => 'setValueConvention',
         'derived_from' => 'setDerivedFrom',
+        'allow_other' => 'setAllowOther',
+        'other_label' => 'setOtherLabel',
         'organisation_id' => 'setOrganisationId'
     ];
 
@@ -227,6 +237,8 @@ class CustomList implements ModelInterface, ArrayAccess, \JsonSerializable
         'meta_key' => 'getMetaKey',
         'value_convention' => 'getValueConvention',
         'derived_from' => 'getDerivedFrom',
+        'allow_other' => 'getAllowOther',
+        'other_label' => 'getOtherLabel',
         'organisation_id' => 'getOrganisationId'
     ];
 
@@ -309,6 +321,8 @@ class CustomList implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('meta_key', $data ?? [], null);
         $this->setIfExists('value_convention', $data ?? [], null);
         $this->setIfExists('derived_from', $data ?? [], null);
+        $this->setIfExists('allow_other', $data ?? [], null);
+        $this->setIfExists('other_label', $data ?? [], null);
         $this->setIfExists('organisation_id', $data ?? [], null);
     }
 
@@ -379,6 +393,14 @@ class CustomList implements ModelInterface, ArrayAccess, \JsonSerializable
                 $this->container['value_convention'],
                 implode("', '", $allowedValues)
             );
+        }
+
+        if (!is_null($this->container['other_label']) && (mb_strlen($this->container['other_label']) > 50)) {
+            $invalidProperties[] = "invalid value for 'other_label', the character length must be smaller than or equal to 50.";
+        }
+
+        if (!is_null($this->container['other_label']) && (mb_strlen($this->container['other_label']) < 0)) {
+            $invalidProperties[] = "invalid value for 'other_label', the character length must be bigger than or equal to 0.";
         }
 
         return $invalidProperties;
@@ -654,6 +676,81 @@ class CustomList implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable derived_from cannot be null');
         }
         $this->container['derived_from'] = $derived_from;
+
+        return $this;
+    }
+
+    /**
+     * Gets allow_other
+     *
+     * @return mixed|null
+     */
+    public function getAllowOther()
+    {
+        return $this->container['allow_other'];
+    }
+
+    /**
+     * Sets allow_other
+     *
+     * @param mixed|null $allow_other allow_other
+     *
+     * @return self
+     */
+    public function setAllowOther($allow_other)
+    {
+        if (is_null($allow_other)) {
+            array_push($this->openAPINullablesSetToNull, 'allow_other');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('allow_other', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['allow_other'] = $allow_other;
+
+        return $this;
+    }
+
+    /**
+     * Gets other_label
+     *
+     * @return mixed|null
+     */
+    public function getOtherLabel()
+    {
+        return $this->container['other_label'];
+    }
+
+    /**
+     * Sets other_label
+     *
+     * @param mixed|null $other_label other_label
+     *
+     * @return self
+     */
+    public function setOtherLabel($other_label)
+    {
+        if (is_null($other_label)) {
+            array_push($this->openAPINullablesSetToNull, 'other_label');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('other_label', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($other_label) && (mb_strlen($other_label) > 50)) {
+            throw new \InvalidArgumentException('invalid length for $other_label when calling CustomList., must be smaller than or equal to 50.');
+        }
+        if (!is_null($other_label) && (mb_strlen($other_label) < 0)) {
+            throw new \InvalidArgumentException('invalid length for $other_label when calling CustomList., must be bigger than or equal to 0.');
+        }
+
+        $this->container['other_label'] = $other_label;
 
         return $this;
     }

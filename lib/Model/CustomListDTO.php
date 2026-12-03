@@ -63,7 +63,9 @@ class CustomListDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'display_name' => 'mixed',
         'display_code' => 'bool',
         'meta_key' => 'mixed',
-        'organisation' => '\Idealogic\RegistrationAPI\Model\OrganisationDTO'
+        'organisation' => '\Idealogic\RegistrationAPI\Model\OrganisationDTO',
+        'allow_other' => 'mixed',
+        'other_label' => 'mixed'
     ];
 
     /**
@@ -79,7 +81,9 @@ class CustomListDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'display_name' => null,
         'display_code' => null,
         'meta_key' => null,
-        'organisation' => null
+        'organisation' => null,
+        'allow_other' => null,
+        'other_label' => null
     ];
 
     /**
@@ -93,7 +97,9 @@ class CustomListDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'display_name' => true,
         'display_code' => false,
         'meta_key' => true,
-        'organisation' => false
+        'organisation' => false,
+        'allow_other' => true,
+        'other_label' => true
     ];
 
     /**
@@ -187,7 +193,9 @@ class CustomListDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'display_name' => 'displayName',
         'display_code' => 'displayCode',
         'meta_key' => 'metaKey',
-        'organisation' => 'organisation'
+        'organisation' => 'organisation',
+        'allow_other' => 'allowOther',
+        'other_label' => 'otherLabel'
     ];
 
     /**
@@ -201,7 +209,9 @@ class CustomListDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'display_name' => 'setDisplayName',
         'display_code' => 'setDisplayCode',
         'meta_key' => 'setMetaKey',
-        'organisation' => 'setOrganisation'
+        'organisation' => 'setOrganisation',
+        'allow_other' => 'setAllowOther',
+        'other_label' => 'setOtherLabel'
     ];
 
     /**
@@ -215,7 +225,9 @@ class CustomListDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'display_name' => 'getDisplayName',
         'display_code' => 'getDisplayCode',
         'meta_key' => 'getMetaKey',
-        'organisation' => 'getOrganisation'
+        'organisation' => 'getOrganisation',
+        'allow_other' => 'getAllowOther',
+        'other_label' => 'getOtherLabel'
     ];
 
     /**
@@ -281,6 +293,8 @@ class CustomListDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('display_code', $data ?? [], null);
         $this->setIfExists('meta_key', $data ?? [], null);
         $this->setIfExists('organisation', $data ?? [], null);
+        $this->setIfExists('allow_other', $data ?? [], null);
+        $this->setIfExists('other_label', $data ?? [], null);
     }
 
     /**
@@ -343,6 +357,14 @@ class CustomListDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['organisation'] === null) {
             $invalidProperties[] = "'organisation' can't be null";
         }
+        if (!is_null($this->container['other_label']) && (mb_strlen($this->container['other_label']) > 50)) {
+            $invalidProperties[] = "invalid value for 'other_label', the character length must be smaller than or equal to 50.";
+        }
+
+        if (!is_null($this->container['other_label']) && (mb_strlen($this->container['other_label']) < 0)) {
+            $invalidProperties[] = "invalid value for 'other_label', the character length must be bigger than or equal to 0.";
+        }
+
         return $invalidProperties;
     }
 
@@ -558,6 +580,81 @@ class CustomListDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable organisation cannot be null');
         }
         $this->container['organisation'] = $organisation;
+
+        return $this;
+    }
+
+    /**
+     * Gets allow_other
+     *
+     * @return mixed|null
+     */
+    public function getAllowOther()
+    {
+        return $this->container['allow_other'];
+    }
+
+    /**
+     * Sets allow_other
+     *
+     * @param mixed|null $allow_other Whether a question on this list offers the choice Other: a choice the list allows, not a value on it. Off by default. A full update that omits it keeps the stored setting.
+     *
+     * @return self
+     */
+    public function setAllowOther($allow_other)
+    {
+        if (is_null($allow_other)) {
+            array_push($this->openAPINullablesSetToNull, 'allow_other');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('allow_other', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['allow_other'] = $allow_other;
+
+        return $this;
+    }
+
+    /**
+     * Gets other_label
+     *
+     * @return mixed|null
+     */
+    public function getOtherLabel()
+    {
+        return $this->container['other_label'];
+    }
+
+    /**
+     * Sets other_label
+     *
+     * @param mixed|null $other_label What the choice Other is called.
+     *
+     * @return self
+     */
+    public function setOtherLabel($other_label)
+    {
+        if (is_null($other_label)) {
+            array_push($this->openAPINullablesSetToNull, 'other_label');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('other_label', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($other_label) && (mb_strlen($other_label) > 50)) {
+            throw new \InvalidArgumentException('invalid length for $other_label when calling CustomListDTO., must be smaller than or equal to 50.');
+        }
+        if (!is_null($other_label) && (mb_strlen($other_label) < 0)) {
+            throw new \InvalidArgumentException('invalid length for $other_label when calling CustomListDTO., must be bigger than or equal to 0.');
+        }
+
+        $this->container['other_label'] = $other_label;
 
         return $this;
     }

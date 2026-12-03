@@ -62,7 +62,8 @@ class CustomListValue implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'mixed',
         'code' => 'mixed',
         'derived_from' => '\Idealogic\RegistrationAPI\Model\CustomListValue',
-        'excluded' => 'mixed'
+        'excluded' => 'mixed',
+        'organisation' => '\Idealogic\RegistrationAPI\Model\Organisation'
     ];
 
     /**
@@ -77,7 +78,8 @@ class CustomListValue implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => null,
         'code' => null,
         'derived_from' => null,
-        'excluded' => null
+        'excluded' => null,
+        'organisation' => null
     ];
 
     /**
@@ -90,7 +92,8 @@ class CustomListValue implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => true,
         'code' => true,
         'derived_from' => false,
-        'excluded' => true
+        'excluded' => true,
+        'organisation' => false
     ];
 
     /**
@@ -183,7 +186,8 @@ class CustomListValue implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'name',
         'code' => 'code',
         'derived_from' => 'derivedFrom',
-        'excluded' => 'excluded'
+        'excluded' => 'excluded',
+        'organisation' => 'organisation'
     ];
 
     /**
@@ -196,7 +200,8 @@ class CustomListValue implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'setName',
         'code' => 'setCode',
         'derived_from' => 'setDerivedFrom',
-        'excluded' => 'setExcluded'
+        'excluded' => 'setExcluded',
+        'organisation' => 'setOrganisation'
     ];
 
     /**
@@ -209,7 +214,8 @@ class CustomListValue implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'getName',
         'code' => 'getCode',
         'derived_from' => 'getDerivedFrom',
-        'excluded' => 'getExcluded'
+        'excluded' => 'getExcluded',
+        'organisation' => 'getOrganisation'
     ];
 
     /**
@@ -274,6 +280,7 @@ class CustomListValue implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('code', $data ?? [], null);
         $this->setIfExists('derived_from', $data ?? [], null);
         $this->setIfExists('excluded', $data ?? [], null);
+        $this->setIfExists('organisation', $data ?? [], null);
     }
 
     /**
@@ -510,6 +517,33 @@ class CustomListValue implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['excluded'] = $excluded;
+
+        return $this;
+    }
+
+    /**
+     * Gets organisation
+     *
+     * @return \Idealogic\RegistrationAPI\Model\Organisation|null
+     */
+    public function getOrganisation()
+    {
+        return $this->container['organisation'];
+    }
+
+    /**
+     * Sets organisation
+     *
+     * @param \Idealogic\RegistrationAPI\Model\Organisation|null $organisation organisation
+     *
+     * @return self
+     */
+    public function setOrganisation($organisation)
+    {
+        if (is_null($organisation)) {
+            throw new \InvalidArgumentException('non-nullable organisation cannot be null');
+        }
+        $this->container['organisation'] = $organisation;
 
         return $this;
     }

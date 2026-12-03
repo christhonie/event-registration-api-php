@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **day_license_id** | **mixed** | Day-licence id CSA returned on issuance. Null when no licence was issued. Server-owned: ignored on create/update. | [optional] [readonly]
 **day_license_issued_at** | **mixed** | When the day licence was issued at CSA. Non-null exactly when a licence was issued. Server-owned: ignored on create/update. | [optional] [readonly]
 **day_license_failure** | **mixed** | Why a paid day licence was not issued at CSA; pairs with adminReviewReason DAY_LICENSE_NOT_ISSUED. Server-owned: ignored on create/update. | [optional] [readonly]
+**verifying_affiliation_id** | **mixed** | The affiliation that verified the entry&#39;s organisation when the entry was made; null when none did. Server-owned: ignored on create/update. | [optional] [readonly]
 **event** | [**\Idealogic\RegistrationAPI\Model\EventDTO**](EventDTO.md) |  |
 **series** | [**\Idealogic\RegistrationAPI\Model\SeriesDTO**](SeriesDTO.md) |  | [optional]
 **person** | [**\Idealogic\RegistrationAPI\Model\PersonDTO**](PersonDTO.md) |  | [optional]

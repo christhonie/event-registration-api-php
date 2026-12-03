@@ -81,6 +81,7 @@ class EventParticipantDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         'day_license_id' => 'mixed',
         'day_license_issued_at' => 'mixed',
         'day_license_failure' => 'mixed',
+        'verifying_affiliation_id' => 'mixed',
         'event' => '\Idealogic\RegistrationAPI\Model\EventDTO',
         'series' => '\Idealogic\RegistrationAPI\Model\SeriesDTO',
         'person' => '\Idealogic\RegistrationAPI\Model\PersonDTO',
@@ -129,6 +130,7 @@ class EventParticipantDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         'day_license_id' => null,
         'day_license_issued_at' => 'date-time',
         'day_license_failure' => null,
+        'verifying_affiliation_id' => 'int64',
         'event' => null,
         'series' => null,
         'person' => null,
@@ -175,6 +177,7 @@ class EventParticipantDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         'day_license_id' => true,
         'day_license_issued_at' => true,
         'day_license_failure' => true,
+        'verifying_affiliation_id' => true,
         'event' => false,
         'series' => false,
         'person' => false,
@@ -301,6 +304,7 @@ class EventParticipantDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         'day_license_id' => 'dayLicenseId',
         'day_license_issued_at' => 'dayLicenseIssuedAt',
         'day_license_failure' => 'dayLicenseFailure',
+        'verifying_affiliation_id' => 'verifyingAffiliationId',
         'event' => 'event',
         'series' => 'series',
         'person' => 'person',
@@ -347,6 +351,7 @@ class EventParticipantDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         'day_license_id' => 'setDayLicenseId',
         'day_license_issued_at' => 'setDayLicenseIssuedAt',
         'day_license_failure' => 'setDayLicenseFailure',
+        'verifying_affiliation_id' => 'setVerifyingAffiliationId',
         'event' => 'setEvent',
         'series' => 'setSeries',
         'person' => 'setPerson',
@@ -393,6 +398,7 @@ class EventParticipantDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         'day_license_id' => 'getDayLicenseId',
         'day_license_issued_at' => 'getDayLicenseIssuedAt',
         'day_license_failure' => 'getDayLicenseFailure',
+        'verifying_affiliation_id' => 'getVerifyingAffiliationId',
         'event' => 'getEvent',
         'series' => 'getSeries',
         'person' => 'getPerson',
@@ -591,6 +597,7 @@ class EventParticipantDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('day_license_id', $data ?? [], null);
         $this->setIfExists('day_license_issued_at', $data ?? [], null);
         $this->setIfExists('day_license_failure', $data ?? [], null);
+        $this->setIfExists('verifying_affiliation_id', $data ?? [], null);
         $this->setIfExists('event', $data ?? [], null);
         $this->setIfExists('series', $data ?? [], null);
         $this->setIfExists('person', $data ?? [], null);
@@ -1577,6 +1584,40 @@ class EventParticipantDTO implements ModelInterface, ArrayAccess, \JsonSerializa
             );
         }
         $this->container['day_license_failure'] = $day_license_failure;
+
+        return $this;
+    }
+
+    /**
+     * Gets verifying_affiliation_id
+     *
+     * @return mixed|null
+     */
+    public function getVerifyingAffiliationId()
+    {
+        return $this->container['verifying_affiliation_id'];
+    }
+
+    /**
+     * Sets verifying_affiliation_id
+     *
+     * @param mixed|null $verifying_affiliation_id The affiliation that verified the entry's organisation when the entry was made; null when none did. Server-owned: ignored on create/update.
+     *
+     * @return self
+     */
+    public function setVerifyingAffiliationId($verifying_affiliation_id)
+    {
+        if (is_null($verifying_affiliation_id)) {
+            array_push($this->openAPINullablesSetToNull, 'verifying_affiliation_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('verifying_affiliation_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['verifying_affiliation_id'] = $verifying_affiliation_id;
 
         return $this;
     }

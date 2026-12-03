@@ -264,6 +264,7 @@ Class | Method | HTTP request | Description
 - [OrderLineItemDTO](docs/Model/OrderLineItemDTO.md)
 - [OrgPermissionDTO](docs/Model/OrgPermissionDTO.md)
 - [OrgUserDTO](docs/Model/OrgUserDTO.md)
+- [Organisation](docs/Model/Organisation.md)
 - [OrganisationDTO](docs/Model/OrganisationDTO.md)
 - [OrganisationSetDTO](docs/Model/OrganisationSetDTO.md)
 - [OrganisationsOverrideRequestDTO](docs/Model/OrganisationsOverrideRequestDTO.md)

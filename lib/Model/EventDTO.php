@@ -108,6 +108,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'organiser' => '\Idealogic\RegistrationAPI\Model\OrganisationDTO',
         'service_provider' => '\Idealogic\RegistrationAPI\Model\OrganisationDTO',
         'product_default' => '\Idealogic\RegistrationAPI\Model\ProductDTO',
+        'product_non_affiliated' => '\Idealogic\RegistrationAPI\Model\ProductDTO',
         'product_number_add' => '\Idealogic\RegistrationAPI\Model\ProductDTO',
         'product_number_first' => '\Idealogic\RegistrationAPI\Model\ProductDTO',
         'product_tag_add' => '\Idealogic\RegistrationAPI\Model\ProductDTO',
@@ -180,6 +181,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'organiser' => null,
         'service_provider' => null,
         'product_default' => null,
+        'product_non_affiliated' => null,
         'product_number_add' => null,
         'product_number_first' => null,
         'product_tag_add' => null,
@@ -250,6 +252,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'organiser' => false,
         'service_provider' => false,
         'product_default' => false,
+        'product_non_affiliated' => false,
         'product_number_add' => false,
         'product_number_first' => false,
         'product_tag_add' => false,
@@ -400,6 +403,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'organiser' => 'organiser',
         'service_provider' => 'serviceProvider',
         'product_default' => 'productDefault',
+        'product_non_affiliated' => 'productNonAffiliated',
         'product_number_add' => 'productNumberAdd',
         'product_number_first' => 'productNumberFirst',
         'product_tag_add' => 'productTagAdd',
@@ -470,6 +474,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'organiser' => 'setOrganiser',
         'service_provider' => 'setServiceProvider',
         'product_default' => 'setProductDefault',
+        'product_non_affiliated' => 'setProductNonAffiliated',
         'product_number_add' => 'setProductNumberAdd',
         'product_number_first' => 'setProductNumberFirst',
         'product_tag_add' => 'setProductTagAdd',
@@ -540,6 +545,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'organiser' => 'getOrganiser',
         'service_provider' => 'getServiceProvider',
         'product_default' => 'getProductDefault',
+        'product_non_affiliated' => 'getProductNonAffiliated',
         'product_number_add' => 'getProductNumberAdd',
         'product_number_first' => 'getProductNumberFirst',
         'product_tag_add' => 'getProductTagAdd',
@@ -697,6 +703,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('organiser', $data ?? [], null);
         $this->setIfExists('service_provider', $data ?? [], null);
         $this->setIfExists('product_default', $data ?? [], null);
+        $this->setIfExists('product_non_affiliated', $data ?? [], null);
         $this->setIfExists('product_number_add', $data ?? [], null);
         $this->setIfExists('product_number_first', $data ?? [], null);
         $this->setIfExists('product_tag_add', $data ?? [], null);
@@ -2651,6 +2658,33 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable product_default cannot be null');
         }
         $this->container['product_default'] = $product_default;
+
+        return $this;
+    }
+
+    /**
+     * Gets product_non_affiliated
+     *
+     * @return \Idealogic\RegistrationAPI\Model\ProductDTO|null
+     */
+    public function getProductNonAffiliated()
+    {
+        return $this->container['product_non_affiliated'];
+    }
+
+    /**
+     * Sets product_non_affiliated
+     *
+     * @param \Idealogic\RegistrationAPI\Model\ProductDTO|null $product_non_affiliated The product an entry is priced on when no affiliation verified it. The default for the event's categories; a category's own takes precedence. Read back with its id and name.
+     *
+     * @return self
+     */
+    public function setProductNonAffiliated($product_non_affiliated)
+    {
+        if (is_null($product_non_affiliated)) {
+            throw new \InvalidArgumentException('non-nullable product_non_affiliated cannot be null');
+        }
+        $this->container['product_non_affiliated'] = $product_non_affiliated;
 
         return $this;
     }

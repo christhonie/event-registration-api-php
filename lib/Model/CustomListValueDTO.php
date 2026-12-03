@@ -62,7 +62,8 @@ class CustomListValueDTO implements ModelInterface, ArrayAccess, \JsonSerializab
         'name' => 'mixed',
         'code' => 'mixed',
         'excluded' => 'mixed',
-        'list' => '\Idealogic\RegistrationAPI\Model\CustomListDTO'
+        'list' => '\Idealogic\RegistrationAPI\Model\CustomListDTO',
+        'organisation' => '\Idealogic\RegistrationAPI\Model\OrganisationDTO'
     ];
 
     /**
@@ -77,7 +78,8 @@ class CustomListValueDTO implements ModelInterface, ArrayAccess, \JsonSerializab
         'name' => null,
         'code' => null,
         'excluded' => null,
-        'list' => null
+        'list' => null,
+        'organisation' => null
     ];
 
     /**
@@ -90,7 +92,8 @@ class CustomListValueDTO implements ModelInterface, ArrayAccess, \JsonSerializab
         'name' => true,
         'code' => true,
         'excluded' => true,
-        'list' => false
+        'list' => false,
+        'organisation' => false
     ];
 
     /**
@@ -183,7 +186,8 @@ class CustomListValueDTO implements ModelInterface, ArrayAccess, \JsonSerializab
         'name' => 'name',
         'code' => 'code',
         'excluded' => 'excluded',
-        'list' => 'list'
+        'list' => 'list',
+        'organisation' => 'organisation'
     ];
 
     /**
@@ -196,7 +200,8 @@ class CustomListValueDTO implements ModelInterface, ArrayAccess, \JsonSerializab
         'name' => 'setName',
         'code' => 'setCode',
         'excluded' => 'setExcluded',
-        'list' => 'setList'
+        'list' => 'setList',
+        'organisation' => 'setOrganisation'
     ];
 
     /**
@@ -209,7 +214,8 @@ class CustomListValueDTO implements ModelInterface, ArrayAccess, \JsonSerializab
         'name' => 'getName',
         'code' => 'getCode',
         'excluded' => 'getExcluded',
-        'list' => 'getList'
+        'list' => 'getList',
+        'organisation' => 'getOrganisation'
     ];
 
     /**
@@ -274,6 +280,7 @@ class CustomListValueDTO implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->setIfExists('code', $data ?? [], null);
         $this->setIfExists('excluded', $data ?? [], null);
         $this->setIfExists('list', $data ?? [], null);
+        $this->setIfExists('organisation', $data ?? [], null);
     }
 
     /**
@@ -513,6 +520,33 @@ class CustomListValueDTO implements ModelInterface, ArrayAccess, \JsonSerializab
             throw new \InvalidArgumentException('non-nullable list cannot be null');
         }
         $this->container['list'] = $list;
+
+        return $this;
+    }
+
+    /**
+     * Gets organisation
+     *
+     * @return \Idealogic\RegistrationAPI\Model\OrganisationDTO|null
+     */
+    public function getOrganisation()
+    {
+        return $this->container['organisation'];
+    }
+
+    /**
+     * Sets organisation
+     *
+     * @param \Idealogic\RegistrationAPI\Model\OrganisationDTO|null $organisation The organisation the value stands for; absent for a value that is not an organisation, such as Home School. Set by the system when an organisation is registered or seeded. Server-owned: ignored on create/update. Read back with its id and name.
+     *
+     * @return self
+     */
+    public function setOrganisation($organisation)
+    {
+        if (is_null($organisation)) {
+            throw new \InvalidArgumentException('non-nullable organisation cannot be null');
+        }
+        $this->container['organisation'] = $organisation;
 
         return $this;
     }
