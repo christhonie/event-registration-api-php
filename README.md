@@ -222,6 +222,7 @@ Class | Method | HTTP request | Description
 - [FormAnswerOptionDTO](docs/Model/FormAnswerOptionDTO.md)
 - [FormDTO](docs/Model/FormDTO.md)
 - [FormPersonDTO](docs/Model/FormPersonDTO.md)
+- [FormRefusalProblem](docs/Model/FormRefusalProblem.md)
 - [FrameworkStatusDTO](docs/Model/FrameworkStatusDTO.md)
 - [GatewayPaymentDTO](docs/Model/GatewayPaymentDTO.md)
 - [GatewayRefundDTO](docs/Model/GatewayRefundDTO.md)
