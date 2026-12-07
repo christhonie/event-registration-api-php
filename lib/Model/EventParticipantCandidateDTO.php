@@ -1230,6 +1230,7 @@ class EventParticipantCandidateDTO implements ModelInterface, ArrayAccess, \Json
      * Gets paid
      *
      * @return mixed|null
+     * @deprecated
      */
     public function getPaid()
     {
@@ -1239,9 +1240,10 @@ class EventParticipantCandidateDTO implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets paid
      *
-     * @param mixed|null $paid paid
+     * @param mixed|null $paid Retired stored flag. It does not say whether the entry is paid, and it is false for most participants whose entry is paid. An entry is paid when its order line has not been withdrawn and sits on an order whose status is PAID, so read payment state from the participant's orders. The paid filter on the participant list is answered from the orders, not from this value. Ignored on create and update.
      *
      * @return self
+     * @deprecated
      */
     public function setPaid($paid)
     {
