@@ -69,6 +69,7 @@ class ServiceFeeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'percentage' => 'mixed',
         'effective_from' => 'mixed',
         'effective_to' => 'mixed',
+        'default_category' => 'mixed',
         'created_by' => 'mixed',
         'created_date' => 'mixed',
         'last_modified_by' => 'mixed',
@@ -94,6 +95,7 @@ class ServiceFeeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'percentage' => null,
         'effective_from' => 'date',
         'effective_to' => 'date',
+        'default_category' => null,
         'created_by' => null,
         'created_date' => 'date-time',
         'last_modified_by' => null,
@@ -117,6 +119,7 @@ class ServiceFeeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'percentage' => true,
         'effective_from' => true,
         'effective_to' => true,
+        'default_category' => true,
         'created_by' => true,
         'created_date' => true,
         'last_modified_by' => true,
@@ -220,6 +223,7 @@ class ServiceFeeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'percentage' => 'percentage',
         'effective_from' => 'effectiveFrom',
         'effective_to' => 'effectiveTo',
+        'default_category' => 'defaultCategory',
         'created_by' => 'createdBy',
         'created_date' => 'createdDate',
         'last_modified_by' => 'lastModifiedBy',
@@ -243,6 +247,7 @@ class ServiceFeeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'percentage' => 'setPercentage',
         'effective_from' => 'setEffectiveFrom',
         'effective_to' => 'setEffectiveTo',
+        'default_category' => 'setDefaultCategory',
         'created_by' => 'setCreatedBy',
         'created_date' => 'setCreatedDate',
         'last_modified_by' => 'setLastModifiedBy',
@@ -266,6 +271,7 @@ class ServiceFeeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'percentage' => 'getPercentage',
         'effective_from' => 'getEffectiveFrom',
         'effective_to' => 'getEffectiveTo',
+        'default_category' => 'getDefaultCategory',
         'created_by' => 'getCreatedBy',
         'created_date' => 'getCreatedDate',
         'last_modified_by' => 'getLastModifiedBy',
@@ -321,6 +327,18 @@ class ServiceFeeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     public const PROCESSOR_TYPE_CARD_MACHINE = 'CARD_MACHINE';
     public const PROCESSOR_TYPE_BANK_ACCOUNT = 'BANK_ACCOUNT';
     public const PROCESSOR_TYPE_CASH_BOX = 'CASH_BOX';
+    public const DEFAULT_CATEGORY_REGISTRATION = 'REGISTRATION';
+    public const DEFAULT_CATEGORY_TIMING = 'TIMING';
+    public const DEFAULT_CATEGORY_VENUE = 'VENUE';
+    public const DEFAULT_CATEGORY_EQUIPMENT = 'EQUIPMENT';
+    public const DEFAULT_CATEGORY_STAFF = 'STAFF';
+    public const DEFAULT_CATEGORY_COMPLIANCE = 'COMPLIANCE';
+    public const DEFAULT_CATEGORY_AWARDS = 'AWARDS';
+    public const DEFAULT_CATEGORY_PRIZE_MONEY = 'PRIZE_MONEY';
+    public const DEFAULT_CATEGORY_PRINTING = 'PRINTING';
+    public const DEFAULT_CATEGORY_PROCESSING_FEES = 'PROCESSING_FEES';
+    public const DEFAULT_CATEGORY_BAD_DEBT = 'BAD_DEBT';
+    public const DEFAULT_CATEGORY_OTHER = 'OTHER';
 
     /**
      * Gets allowable values of the enum
@@ -353,6 +371,29 @@ class ServiceFeeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getDefaultCategoryAllowableValues()
+    {
+        return [
+            self::DEFAULT_CATEGORY_REGISTRATION,
+            self::DEFAULT_CATEGORY_TIMING,
+            self::DEFAULT_CATEGORY_VENUE,
+            self::DEFAULT_CATEGORY_EQUIPMENT,
+            self::DEFAULT_CATEGORY_STAFF,
+            self::DEFAULT_CATEGORY_COMPLIANCE,
+            self::DEFAULT_CATEGORY_AWARDS,
+            self::DEFAULT_CATEGORY_PRIZE_MONEY,
+            self::DEFAULT_CATEGORY_PRINTING,
+            self::DEFAULT_CATEGORY_PROCESSING_FEES,
+            self::DEFAULT_CATEGORY_BAD_DEBT,
+            self::DEFAULT_CATEGORY_OTHER,
+        ];
+    }
+
+    /**
      * Associative array for storing property values
      *
      * @var mixed[]
@@ -378,6 +419,7 @@ class ServiceFeeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('percentage', $data ?? [], null);
         $this->setIfExists('effective_from', $data ?? [], null);
         $this->setIfExists('effective_to', $data ?? [], null);
+        $this->setIfExists('default_category', $data ?? [], null);
         $this->setIfExists('created_by', $data ?? [], null);
         $this->setIfExists('created_date', $data ?? [], null);
         $this->setIfExists('last_modified_by', $data ?? [], null);
@@ -446,6 +488,15 @@ class ServiceFeeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['effective_from'] === null) {
             $invalidProperties[] = "'effective_from' can't be null";
         }
+        $allowedValues = $this->getDefaultCategoryAllowableValues();
+        if (!is_null($this->container['default_category']) && !in_array($this->container['default_category'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'default_category', must be one of '%s'",
+                $this->container['default_category'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -858,6 +909,50 @@ class ServiceFeeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['effective_to'] = $effective_to;
+
+        return $this;
+    }
+
+    /**
+     * Gets default_category
+     *
+     * @return mixed|null
+     */
+    public function getDefaultCategory()
+    {
+        return $this->container['default_category'];
+    }
+
+    /**
+     * Sets default_category
+     *
+     * @param mixed|null $default_category default_category
+     *
+     * @return self
+     */
+    public function setDefaultCategory($default_category)
+    {
+        if (is_null($default_category)) {
+            array_push($this->openAPINullablesSetToNull, 'default_category');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('default_category', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = $this->getDefaultCategoryAllowableValues();
+        if (!is_null($default_category) && !in_array($default_category, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'default_category', must be one of '%s'",
+                    $default_category,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['default_category'] = $default_category;
 
         return $this;
     }

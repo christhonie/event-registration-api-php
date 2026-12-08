@@ -64,7 +64,8 @@ class EventChargeRequestDTO implements ModelInterface, ArrayAccess, \JsonSeriali
         'amount' => 'mixed',
         'override_reason' => 'mixed',
         'note' => 'mixed',
-        'counts_on' => 'mixed'
+        'counts_on' => 'mixed',
+        'category' => 'mixed'
     ];
 
     /**
@@ -81,7 +82,8 @@ class EventChargeRequestDTO implements ModelInterface, ArrayAccess, \JsonSeriali
         'amount' => null,
         'override_reason' => null,
         'note' => null,
-        'counts_on' => 'date'
+        'counts_on' => 'date',
+        'category' => null
     ];
 
     /**
@@ -96,7 +98,8 @@ class EventChargeRequestDTO implements ModelInterface, ArrayAccess, \JsonSeriali
         'amount' => true,
         'override_reason' => true,
         'note' => true,
-        'counts_on' => true
+        'counts_on' => true,
+        'category' => true
     ];
 
     /**
@@ -191,7 +194,8 @@ class EventChargeRequestDTO implements ModelInterface, ArrayAccess, \JsonSeriali
         'amount' => 'amount',
         'override_reason' => 'overrideReason',
         'note' => 'note',
-        'counts_on' => 'countsOn'
+        'counts_on' => 'countsOn',
+        'category' => 'category'
     ];
 
     /**
@@ -206,7 +210,8 @@ class EventChargeRequestDTO implements ModelInterface, ArrayAccess, \JsonSeriali
         'amount' => 'setAmount',
         'override_reason' => 'setOverrideReason',
         'note' => 'setNote',
-        'counts_on' => 'setCountsOn'
+        'counts_on' => 'setCountsOn',
+        'category' => 'setCategory'
     ];
 
     /**
@@ -221,7 +226,8 @@ class EventChargeRequestDTO implements ModelInterface, ArrayAccess, \JsonSeriali
         'amount' => 'getAmount',
         'override_reason' => 'getOverrideReason',
         'note' => 'getNote',
-        'counts_on' => 'getCountsOn'
+        'counts_on' => 'getCountsOn',
+        'category' => 'getCategory'
     ];
 
     /**
@@ -265,6 +271,41 @@ class EventChargeRequestDTO implements ModelInterface, ArrayAccess, \JsonSeriali
         return self::$openAPIModelName;
     }
 
+    public const CATEGORY_REGISTRATION = 'REGISTRATION';
+    public const CATEGORY_TIMING = 'TIMING';
+    public const CATEGORY_VENUE = 'VENUE';
+    public const CATEGORY_EQUIPMENT = 'EQUIPMENT';
+    public const CATEGORY_STAFF = 'STAFF';
+    public const CATEGORY_COMPLIANCE = 'COMPLIANCE';
+    public const CATEGORY_AWARDS = 'AWARDS';
+    public const CATEGORY_PRIZE_MONEY = 'PRIZE_MONEY';
+    public const CATEGORY_PRINTING = 'PRINTING';
+    public const CATEGORY_PROCESSING_FEES = 'PROCESSING_FEES';
+    public const CATEGORY_BAD_DEBT = 'BAD_DEBT';
+    public const CATEGORY_OTHER = 'OTHER';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getCategoryAllowableValues()
+    {
+        return [
+            self::CATEGORY_REGISTRATION,
+            self::CATEGORY_TIMING,
+            self::CATEGORY_VENUE,
+            self::CATEGORY_EQUIPMENT,
+            self::CATEGORY_STAFF,
+            self::CATEGORY_COMPLIANCE,
+            self::CATEGORY_AWARDS,
+            self::CATEGORY_PRIZE_MONEY,
+            self::CATEGORY_PRINTING,
+            self::CATEGORY_PROCESSING_FEES,
+            self::CATEGORY_BAD_DEBT,
+            self::CATEGORY_OTHER,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -288,6 +329,7 @@ class EventChargeRequestDTO implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('override_reason', $data ?? [], null);
         $this->setIfExists('note', $data ?? [], null);
         $this->setIfExists('counts_on', $data ?? [], null);
+        $this->setIfExists('category', $data ?? [], null);
     }
 
     /**
@@ -339,6 +381,15 @@ class EventChargeRequestDTO implements ModelInterface, ArrayAccess, \JsonSeriali
 
         if (!is_null($this->container['note']) && (mb_strlen($this->container['note']) < 0)) {
             $invalidProperties[] = "invalid value for 'note', the character length must be bigger than or equal to 0.";
+        }
+
+        $allowedValues = $this->getCategoryAllowableValues();
+        if (!is_null($this->container['category']) && !in_array($this->container['category'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'category', must be one of '%s'",
+                $this->container['category'],
+                implode("', '", $allowedValues)
+            );
         }
 
         return $invalidProperties;
@@ -611,6 +662,50 @@ class EventChargeRequestDTO implements ModelInterface, ArrayAccess, \JsonSeriali
             }
         }
         $this->container['counts_on'] = $counts_on;
+
+        return $this;
+    }
+
+    /**
+     * Gets category
+     *
+     * @return mixed|null
+     */
+    public function getCategory()
+    {
+        return $this->container['category'];
+    }
+
+    /**
+     * Sets category
+     *
+     * @param mixed|null $category category
+     *
+     * @return self
+     */
+    public function setCategory($category)
+    {
+        if (is_null($category)) {
+            array_push($this->openAPINullablesSetToNull, 'category');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('category', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = $this->getCategoryAllowableValues();
+        if (!is_null($category) && !in_array($category, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'category', must be one of '%s'",
+                    $category,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['category'] = $category;
 
         return $this;
     }

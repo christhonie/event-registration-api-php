@@ -61,6 +61,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         'category' => 'mixed',
         'name' => 'mixed',
         'subtotal' => 'mixed',
+        'provider_rows' => 'mixed',
         'lines' => 'mixed'
     ];
 
@@ -75,6 +76,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         'category' => null,
         'name' => null,
         'subtotal' => null,
+        'provider_rows' => null,
         'lines' => null
     ];
 
@@ -87,6 +89,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         'category' => true,
         'name' => true,
         'subtotal' => true,
+        'provider_rows' => true,
         'lines' => true
     ];
 
@@ -179,6 +182,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         'category' => 'category',
         'name' => 'name',
         'subtotal' => 'subtotal',
+        'provider_rows' => 'providerRows',
         'lines' => 'lines'
     ];
 
@@ -191,6 +195,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         'category' => 'setCategory',
         'name' => 'setName',
         'subtotal' => 'setSubtotal',
+        'provider_rows' => 'setProviderRows',
         'lines' => 'setLines'
     ];
 
@@ -203,6 +208,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         'category' => 'getCategory',
         'name' => 'getName',
         'subtotal' => 'getSubtotal',
+        'provider_rows' => 'getProviderRows',
         'lines' => 'getLines'
     ];
 
@@ -301,6 +307,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('category', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('subtotal', $data ?? [], null);
+        $this->setIfExists('provider_rows', $data ?? [], null);
         $this->setIfExists('lines', $data ?? [], null);
     }
 
@@ -463,6 +470,40 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['subtotal'] = $subtotal;
+
+        return $this;
+    }
+
+    /**
+     * Gets provider_rows
+     *
+     * @return mixed|null
+     */
+    public function getProviderRows()
+    {
+        return $this->container['provider_rows'];
+    }
+
+    /**
+     * Sets provider_rows
+     *
+     * @param mixed|null $provider_rows provider_rows
+     *
+     * @return self
+     */
+    public function setProviderRows($provider_rows)
+    {
+        if (is_null($provider_rows)) {
+            array_push($this->openAPINullablesSetToNull, 'provider_rows');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('provider_rows', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['provider_rows'] = $provider_rows;
 
         return $this;
     }

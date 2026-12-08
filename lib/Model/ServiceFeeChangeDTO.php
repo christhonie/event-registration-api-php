@@ -60,7 +60,8 @@ class ServiceFeeChangeDTO implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $openAPITypes = [
         'effective_from' => 'mixed',
         'fixed_amount' => 'mixed',
-        'percentage' => 'mixed'
+        'percentage' => 'mixed',
+        'default_category' => 'mixed'
     ];
 
     /**
@@ -73,7 +74,8 @@ class ServiceFeeChangeDTO implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $openAPIFormats = [
         'effective_from' => 'date',
         'fixed_amount' => null,
-        'percentage' => null
+        'percentage' => null,
+        'default_category' => null
     ];
 
     /**
@@ -84,7 +86,8 @@ class ServiceFeeChangeDTO implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static array $openAPINullables = [
         'effective_from' => true,
         'fixed_amount' => true,
-        'percentage' => true
+        'percentage' => true,
+        'default_category' => true
     ];
 
     /**
@@ -175,7 +178,8 @@ class ServiceFeeChangeDTO implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $attributeMap = [
         'effective_from' => 'effectiveFrom',
         'fixed_amount' => 'fixedAmount',
-        'percentage' => 'percentage'
+        'percentage' => 'percentage',
+        'default_category' => 'defaultCategory'
     ];
 
     /**
@@ -186,7 +190,8 @@ class ServiceFeeChangeDTO implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $setters = [
         'effective_from' => 'setEffectiveFrom',
         'fixed_amount' => 'setFixedAmount',
-        'percentage' => 'setPercentage'
+        'percentage' => 'setPercentage',
+        'default_category' => 'setDefaultCategory'
     ];
 
     /**
@@ -197,7 +202,8 @@ class ServiceFeeChangeDTO implements ModelInterface, ArrayAccess, \JsonSerializa
     protected static $getters = [
         'effective_from' => 'getEffectiveFrom',
         'fixed_amount' => 'getFixedAmount',
-        'percentage' => 'getPercentage'
+        'percentage' => 'getPercentage',
+        'default_category' => 'getDefaultCategory'
     ];
 
     /**
@@ -241,6 +247,41 @@ class ServiceFeeChangeDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         return self::$openAPIModelName;
     }
 
+    public const DEFAULT_CATEGORY_REGISTRATION = 'REGISTRATION';
+    public const DEFAULT_CATEGORY_TIMING = 'TIMING';
+    public const DEFAULT_CATEGORY_VENUE = 'VENUE';
+    public const DEFAULT_CATEGORY_EQUIPMENT = 'EQUIPMENT';
+    public const DEFAULT_CATEGORY_STAFF = 'STAFF';
+    public const DEFAULT_CATEGORY_COMPLIANCE = 'COMPLIANCE';
+    public const DEFAULT_CATEGORY_AWARDS = 'AWARDS';
+    public const DEFAULT_CATEGORY_PRIZE_MONEY = 'PRIZE_MONEY';
+    public const DEFAULT_CATEGORY_PRINTING = 'PRINTING';
+    public const DEFAULT_CATEGORY_PROCESSING_FEES = 'PROCESSING_FEES';
+    public const DEFAULT_CATEGORY_BAD_DEBT = 'BAD_DEBT';
+    public const DEFAULT_CATEGORY_OTHER = 'OTHER';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getDefaultCategoryAllowableValues()
+    {
+        return [
+            self::DEFAULT_CATEGORY_REGISTRATION,
+            self::DEFAULT_CATEGORY_TIMING,
+            self::DEFAULT_CATEGORY_VENUE,
+            self::DEFAULT_CATEGORY_EQUIPMENT,
+            self::DEFAULT_CATEGORY_STAFF,
+            self::DEFAULT_CATEGORY_COMPLIANCE,
+            self::DEFAULT_CATEGORY_AWARDS,
+            self::DEFAULT_CATEGORY_PRIZE_MONEY,
+            self::DEFAULT_CATEGORY_PRINTING,
+            self::DEFAULT_CATEGORY_PROCESSING_FEES,
+            self::DEFAULT_CATEGORY_BAD_DEBT,
+            self::DEFAULT_CATEGORY_OTHER,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -260,6 +301,7 @@ class ServiceFeeChangeDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('effective_from', $data ?? [], null);
         $this->setIfExists('fixed_amount', $data ?? [], null);
         $this->setIfExists('percentage', $data ?? [], null);
+        $this->setIfExists('default_category', $data ?? [], null);
     }
 
     /**
@@ -292,6 +334,15 @@ class ServiceFeeChangeDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         if ($this->container['effective_from'] === null) {
             $invalidProperties[] = "'effective_from' can't be null";
         }
+        $allowedValues = $this->getDefaultCategoryAllowableValues();
+        if (!is_null($this->container['default_category']) && !in_array($this->container['default_category'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'default_category', must be one of '%s'",
+                $this->container['default_category'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -405,6 +456,50 @@ class ServiceFeeChangeDTO implements ModelInterface, ArrayAccess, \JsonSerializa
             }
         }
         $this->container['percentage'] = $percentage;
+
+        return $this;
+    }
+
+    /**
+     * Gets default_category
+     *
+     * @return mixed|null
+     */
+    public function getDefaultCategory()
+    {
+        return $this->container['default_category'];
+    }
+
+    /**
+     * Sets default_category
+     *
+     * @param mixed|null $default_category default_category
+     *
+     * @return self
+     */
+    public function setDefaultCategory($default_category)
+    {
+        if (is_null($default_category)) {
+            array_push($this->openAPINullablesSetToNull, 'default_category');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('default_category', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = $this->getDefaultCategoryAllowableValues();
+        if (!is_null($default_category) && !in_array($default_category, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'default_category', must be one of '%s'",
+                    $default_category,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['default_category'] = $default_category;
 
         return $this;
     }

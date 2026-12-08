@@ -24,5 +24,6 @@ Name | Type | Description | Notes
 **created_by** | **mixed** |  | [optional]
 **created_date** | **mixed** |  | [optional]
 **invoice_numbers** | **mixed** |  | [optional]
+**category** | **mixed** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

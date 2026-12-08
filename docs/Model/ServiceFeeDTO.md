@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **percentage** | **mixed** |  | [optional]
 **effective_from** | **mixed** |  |
 **effective_to** | **mixed** |  | [optional]
+**default_category** | **mixed** |  | [optional]
 **created_by** | **mixed** |  | [optional] [readonly]
 **created_date** | **mixed** |  | [optional] [readonly]
 **last_modified_by** | **mixed** |  | [optional] [readonly]

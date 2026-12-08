@@ -68,7 +68,8 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
         'event_ids' => 'mixed',
         'advance' => 'mixed',
         'note' => 'mixed',
-        'invoice_numbers' => 'mixed'
+        'invoice_numbers' => 'mixed',
+        'category' => 'mixed'
     ];
 
     /**
@@ -89,7 +90,8 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
         'event_ids' => null,
         'advance' => null,
         'note' => null,
-        'invoice_numbers' => null
+        'invoice_numbers' => null,
+        'category' => null
     ];
 
     /**
@@ -108,7 +110,8 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
         'event_ids' => true,
         'advance' => true,
         'note' => true,
-        'invoice_numbers' => true
+        'invoice_numbers' => true,
+        'category' => true
     ];
 
     /**
@@ -207,7 +210,8 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
         'event_ids' => 'eventIds',
         'advance' => 'advance',
         'note' => 'note',
-        'invoice_numbers' => 'invoiceNumbers'
+        'invoice_numbers' => 'invoiceNumbers',
+        'category' => 'category'
     ];
 
     /**
@@ -226,7 +230,8 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
         'event_ids' => 'setEventIds',
         'advance' => 'setAdvance',
         'note' => 'setNote',
-        'invoice_numbers' => 'setInvoiceNumbers'
+        'invoice_numbers' => 'setInvoiceNumbers',
+        'category' => 'setCategory'
     ];
 
     /**
@@ -245,7 +250,8 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
         'event_ids' => 'getEventIds',
         'advance' => 'getAdvance',
         'note' => 'getNote',
-        'invoice_numbers' => 'getInvoiceNumbers'
+        'invoice_numbers' => 'getInvoiceNumbers',
+        'category' => 'getCategory'
     ];
 
     /**
@@ -292,6 +298,18 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
     public const KIND_DISBURSEMENT = 'DISBURSEMENT';
     public const KIND_ON_BEHALF = 'ON_BEHALF';
     public const KIND_INVOICE_PAYMENT = 'INVOICE_PAYMENT';
+    public const CATEGORY_REGISTRATION = 'REGISTRATION';
+    public const CATEGORY_TIMING = 'TIMING';
+    public const CATEGORY_VENUE = 'VENUE';
+    public const CATEGORY_EQUIPMENT = 'EQUIPMENT';
+    public const CATEGORY_STAFF = 'STAFF';
+    public const CATEGORY_COMPLIANCE = 'COMPLIANCE';
+    public const CATEGORY_AWARDS = 'AWARDS';
+    public const CATEGORY_PRIZE_MONEY = 'PRIZE_MONEY';
+    public const CATEGORY_PRINTING = 'PRINTING';
+    public const CATEGORY_PROCESSING_FEES = 'PROCESSING_FEES';
+    public const CATEGORY_BAD_DEBT = 'BAD_DEBT';
+    public const CATEGORY_OTHER = 'OTHER';
 
     /**
      * Gets allowable values of the enum
@@ -304,6 +322,29 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
             self::KIND_DISBURSEMENT,
             self::KIND_ON_BEHALF,
             self::KIND_INVOICE_PAYMENT,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getCategoryAllowableValues()
+    {
+        return [
+            self::CATEGORY_REGISTRATION,
+            self::CATEGORY_TIMING,
+            self::CATEGORY_VENUE,
+            self::CATEGORY_EQUIPMENT,
+            self::CATEGORY_STAFF,
+            self::CATEGORY_COMPLIANCE,
+            self::CATEGORY_AWARDS,
+            self::CATEGORY_PRIZE_MONEY,
+            self::CATEGORY_PRINTING,
+            self::CATEGORY_PROCESSING_FEES,
+            self::CATEGORY_BAD_DEBT,
+            self::CATEGORY_OTHER,
         ];
     }
 
@@ -333,6 +374,7 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
         $this->setIfExists('advance', $data ?? [], null);
         $this->setIfExists('note', $data ?? [], null);
         $this->setIfExists('invoice_numbers', $data ?? [], null);
+        $this->setIfExists('category', $data ?? [], null);
     }
 
     /**
@@ -400,6 +442,15 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
 
         if (!is_null($this->container['note']) && (mb_strlen($this->container['note']) < 0)) {
             $invalidProperties[] = "invalid value for 'note', the character length must be bigger than or equal to 0.";
+        }
+
+        $allowedValues = $this->getCategoryAllowableValues();
+        if (!is_null($this->container['category']) && !in_array($this->container['category'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'category', must be one of '%s'",
+                $this->container['category'],
+                implode("', '", $allowedValues)
+            );
         }
 
         return $invalidProperties;
@@ -815,6 +866,50 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
 
 
         $this->container['invoice_numbers'] = $invoice_numbers;
+
+        return $this;
+    }
+
+    /**
+     * Gets category
+     *
+     * @return mixed|null
+     */
+    public function getCategory()
+    {
+        return $this->container['category'];
+    }
+
+    /**
+     * Sets category
+     *
+     * @param mixed|null $category category
+     *
+     * @return self
+     */
+    public function setCategory($category)
+    {
+        if (is_null($category)) {
+            array_push($this->openAPINullablesSetToNull, 'category');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('category', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = $this->getCategoryAllowableValues();
+        if (!is_null($category) && !in_array($category, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'category', must be one of '%s'",
+                    $category,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['category'] = $category;
 
         return $this;
     }
