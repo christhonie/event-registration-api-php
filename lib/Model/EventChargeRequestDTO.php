@@ -63,7 +63,8 @@ class EventChargeRequestDTO implements ModelInterface, ArrayAccess, \JsonSeriali
         'quantity' => 'mixed',
         'amount' => 'mixed',
         'override_reason' => 'mixed',
-        'note' => 'mixed'
+        'note' => 'mixed',
+        'counts_on' => 'mixed'
     ];
 
     /**
@@ -79,7 +80,8 @@ class EventChargeRequestDTO implements ModelInterface, ArrayAccess, \JsonSeriali
         'quantity' => null,
         'amount' => null,
         'override_reason' => null,
-        'note' => null
+        'note' => null,
+        'counts_on' => 'date'
     ];
 
     /**
@@ -93,7 +95,8 @@ class EventChargeRequestDTO implements ModelInterface, ArrayAccess, \JsonSeriali
         'quantity' => true,
         'amount' => true,
         'override_reason' => true,
-        'note' => true
+        'note' => true,
+        'counts_on' => true
     ];
 
     /**
@@ -187,7 +190,8 @@ class EventChargeRequestDTO implements ModelInterface, ArrayAccess, \JsonSeriali
         'quantity' => 'quantity',
         'amount' => 'amount',
         'override_reason' => 'overrideReason',
-        'note' => 'note'
+        'note' => 'note',
+        'counts_on' => 'countsOn'
     ];
 
     /**
@@ -201,7 +205,8 @@ class EventChargeRequestDTO implements ModelInterface, ArrayAccess, \JsonSeriali
         'quantity' => 'setQuantity',
         'amount' => 'setAmount',
         'override_reason' => 'setOverrideReason',
-        'note' => 'setNote'
+        'note' => 'setNote',
+        'counts_on' => 'setCountsOn'
     ];
 
     /**
@@ -215,7 +220,8 @@ class EventChargeRequestDTO implements ModelInterface, ArrayAccess, \JsonSeriali
         'quantity' => 'getQuantity',
         'amount' => 'getAmount',
         'override_reason' => 'getOverrideReason',
-        'note' => 'getNote'
+        'note' => 'getNote',
+        'counts_on' => 'getCountsOn'
     ];
 
     /**
@@ -281,6 +287,7 @@ class EventChargeRequestDTO implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('amount', $data ?? [], null);
         $this->setIfExists('override_reason', $data ?? [], null);
         $this->setIfExists('note', $data ?? [], null);
+        $this->setIfExists('counts_on', $data ?? [], null);
     }
 
     /**
@@ -570,6 +577,40 @@ class EventChargeRequestDTO implements ModelInterface, ArrayAccess, \JsonSeriali
         }
 
         $this->container['note'] = $note;
+
+        return $this;
+    }
+
+    /**
+     * Gets counts_on
+     *
+     * @return mixed|null
+     */
+    public function getCountsOn()
+    {
+        return $this->container['counts_on'];
+    }
+
+    /**
+     * Sets counts_on
+     *
+     * @param mixed|null $counts_on counts_on
+     *
+     * @return self
+     */
+    public function setCountsOn($counts_on)
+    {
+        if (is_null($counts_on)) {
+            array_push($this->openAPINullablesSetToNull, 'counts_on');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('counts_on', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['counts_on'] = $counts_on;
 
         return $this;
     }

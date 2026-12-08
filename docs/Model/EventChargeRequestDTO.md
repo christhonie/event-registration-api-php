@@ -10,5 +10,6 @@ Name | Type | Description | Notes
 **amount** | **mixed** |  | [optional]
 **override_reason** | **mixed** |  | [optional]
 **note** | **mixed** |  | [optional]
+**counts_on** | **mixed** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
