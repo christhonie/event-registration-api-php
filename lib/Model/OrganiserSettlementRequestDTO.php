@@ -67,7 +67,8 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
         'bank_reference' => 'mixed',
         'event_ids' => 'mixed',
         'advance' => 'mixed',
-        'note' => 'mixed'
+        'note' => 'mixed',
+        'invoice_numbers' => 'mixed'
     ];
 
     /**
@@ -87,7 +88,8 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
         'bank_reference' => null,
         'event_ids' => null,
         'advance' => null,
-        'note' => null
+        'note' => null,
+        'invoice_numbers' => null
     ];
 
     /**
@@ -105,7 +107,8 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
         'bank_reference' => true,
         'event_ids' => true,
         'advance' => true,
-        'note' => true
+        'note' => true,
+        'invoice_numbers' => true
     ];
 
     /**
@@ -203,7 +206,8 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
         'bank_reference' => 'bankReference',
         'event_ids' => 'eventIds',
         'advance' => 'advance',
-        'note' => 'note'
+        'note' => 'note',
+        'invoice_numbers' => 'invoiceNumbers'
     ];
 
     /**
@@ -221,7 +225,8 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
         'bank_reference' => 'setBankReference',
         'event_ids' => 'setEventIds',
         'advance' => 'setAdvance',
-        'note' => 'setNote'
+        'note' => 'setNote',
+        'invoice_numbers' => 'setInvoiceNumbers'
     ];
 
     /**
@@ -239,7 +244,8 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
         'bank_reference' => 'getBankReference',
         'event_ids' => 'getEventIds',
         'advance' => 'getAdvance',
-        'note' => 'getNote'
+        'note' => 'getNote',
+        'invoice_numbers' => 'getInvoiceNumbers'
     ];
 
     /**
@@ -285,6 +291,7 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
 
     public const KIND_DISBURSEMENT = 'DISBURSEMENT';
     public const KIND_ON_BEHALF = 'ON_BEHALF';
+    public const KIND_INVOICE_PAYMENT = 'INVOICE_PAYMENT';
 
     /**
      * Gets allowable values of the enum
@@ -296,6 +303,7 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
         return [
             self::KIND_DISBURSEMENT,
             self::KIND_ON_BEHALF,
+            self::KIND_INVOICE_PAYMENT,
         ];
     }
 
@@ -324,6 +332,7 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
         $this->setIfExists('event_ids', $data ?? [], null);
         $this->setIfExists('advance', $data ?? [], null);
         $this->setIfExists('note', $data ?? [], null);
+        $this->setIfExists('invoice_numbers', $data ?? [], null);
     }
 
     /**
@@ -770,6 +779,42 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
         }
 
         $this->container['note'] = $note;
+
+        return $this;
+    }
+
+    /**
+     * Gets invoice_numbers
+     *
+     * @return mixed|null
+     */
+    public function getInvoiceNumbers()
+    {
+        return $this->container['invoice_numbers'];
+    }
+
+    /**
+     * Sets invoice_numbers
+     *
+     * @param mixed|null $invoice_numbers invoice_numbers
+     *
+     * @return self
+     */
+    public function setInvoiceNumbers($invoice_numbers)
+    {
+        if (is_null($invoice_numbers)) {
+            array_push($this->openAPINullablesSetToNull, 'invoice_numbers');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('invoice_numbers', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+
+        $this->container['invoice_numbers'] = $invoice_numbers;
 
         return $this;
     }

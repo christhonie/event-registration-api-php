@@ -72,6 +72,7 @@ class SettlementStatementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'figures' => '\Idealogic\RegistrationAPI\Model\SettlementBalanceDTO',
         'events' => 'mixed',
         'charges' => 'mixed',
+        'invoice_payments' => 'mixed',
         'adjustments' => '\Idealogic\RegistrationAPI\Model\Adjustments'
     ];
 
@@ -97,6 +98,7 @@ class SettlementStatementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'figures' => null,
         'events' => null,
         'charges' => null,
+        'invoice_payments' => null,
         'adjustments' => null
     ];
 
@@ -120,6 +122,7 @@ class SettlementStatementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'figures' => false,
         'events' => true,
         'charges' => true,
+        'invoice_payments' => true,
         'adjustments' => false
     ];
 
@@ -223,6 +226,7 @@ class SettlementStatementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'figures' => 'figures',
         'events' => 'events',
         'charges' => 'charges',
+        'invoice_payments' => 'invoicePayments',
         'adjustments' => 'adjustments'
     ];
 
@@ -246,6 +250,7 @@ class SettlementStatementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'figures' => 'setFigures',
         'events' => 'setEvents',
         'charges' => 'setCharges',
+        'invoice_payments' => 'setInvoicePayments',
         'adjustments' => 'setAdjustments'
     ];
 
@@ -269,6 +274,7 @@ class SettlementStatementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'figures' => 'getFigures',
         'events' => 'getEvents',
         'charges' => 'getCharges',
+        'invoice_payments' => 'getInvoicePayments',
         'adjustments' => 'getAdjustments'
     ];
 
@@ -343,6 +349,7 @@ class SettlementStatementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         $this->setIfExists('figures', $data ?? [], null);
         $this->setIfExists('events', $data ?? [], null);
         $this->setIfExists('charges', $data ?? [], null);
+        $this->setIfExists('invoice_payments', $data ?? [], null);
         $this->setIfExists('adjustments', $data ?? [], null);
     }
 
@@ -839,6 +846,40 @@ class SettlementStatementDTO implements ModelInterface, ArrayAccess, \JsonSerial
             }
         }
         $this->container['charges'] = $charges;
+
+        return $this;
+    }
+
+    /**
+     * Gets invoice_payments
+     *
+     * @return mixed|null
+     */
+    public function getInvoicePayments()
+    {
+        return $this->container['invoice_payments'];
+    }
+
+    /**
+     * Sets invoice_payments
+     *
+     * @param mixed|null $invoice_payments invoice_payments
+     *
+     * @return self
+     */
+    public function setInvoicePayments($invoice_payments)
+    {
+        if (is_null($invoice_payments)) {
+            array_push($this->openAPINullablesSetToNull, 'invoice_payments');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('invoice_payments', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['invoice_payments'] = $invoice_payments;
 
         return $this;
     }

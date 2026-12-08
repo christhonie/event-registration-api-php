@@ -76,7 +76,8 @@ class OrganiserSettlementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'reversed' => 'mixed',
         'posted' => 'mixed',
         'created_by' => 'mixed',
-        'created_date' => 'mixed'
+        'created_date' => 'mixed',
+        'invoice_numbers' => 'mixed'
     ];
 
     /**
@@ -105,7 +106,8 @@ class OrganiserSettlementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'reversed' => null,
         'posted' => null,
         'created_by' => null,
-        'created_date' => 'date-time'
+        'created_date' => 'date-time',
+        'invoice_numbers' => null
     ];
 
     /**
@@ -132,7 +134,8 @@ class OrganiserSettlementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'reversed' => true,
         'posted' => true,
         'created_by' => true,
-        'created_date' => true
+        'created_date' => true,
+        'invoice_numbers' => true
     ];
 
     /**
@@ -239,7 +242,8 @@ class OrganiserSettlementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'reversed' => 'reversed',
         'posted' => 'posted',
         'created_by' => 'createdBy',
-        'created_date' => 'createdDate'
+        'created_date' => 'createdDate',
+        'invoice_numbers' => 'invoiceNumbers'
     ];
 
     /**
@@ -266,7 +270,8 @@ class OrganiserSettlementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'reversed' => 'setReversed',
         'posted' => 'setPosted',
         'created_by' => 'setCreatedBy',
-        'created_date' => 'setCreatedDate'
+        'created_date' => 'setCreatedDate',
+        'invoice_numbers' => 'setInvoiceNumbers'
     ];
 
     /**
@@ -293,7 +298,8 @@ class OrganiserSettlementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'reversed' => 'getReversed',
         'posted' => 'getPosted',
         'created_by' => 'getCreatedBy',
-        'created_date' => 'getCreatedDate'
+        'created_date' => 'getCreatedDate',
+        'invoice_numbers' => 'getInvoiceNumbers'
     ];
 
     /**
@@ -339,6 +345,7 @@ class OrganiserSettlementDTO implements ModelInterface, ArrayAccess, \JsonSerial
 
     public const KIND_DISBURSEMENT = 'DISBURSEMENT';
     public const KIND_ON_BEHALF = 'ON_BEHALF';
+    public const KIND_INVOICE_PAYMENT = 'INVOICE_PAYMENT';
 
     /**
      * Gets allowable values of the enum
@@ -350,6 +357,7 @@ class OrganiserSettlementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         return [
             self::KIND_DISBURSEMENT,
             self::KIND_ON_BEHALF,
+            self::KIND_INVOICE_PAYMENT,
         ];
     }
 
@@ -387,6 +395,7 @@ class OrganiserSettlementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         $this->setIfExists('posted', $data ?? [], null);
         $this->setIfExists('created_by', $data ?? [], null);
         $this->setIfExists('created_date', $data ?? [], null);
+        $this->setIfExists('invoice_numbers', $data ?? [], null);
     }
 
     /**
@@ -1092,6 +1101,40 @@ class OrganiserSettlementDTO implements ModelInterface, ArrayAccess, \JsonSerial
             }
         }
         $this->container['created_date'] = $created_date;
+
+        return $this;
+    }
+
+    /**
+     * Gets invoice_numbers
+     *
+     * @return mixed|null
+     */
+    public function getInvoiceNumbers()
+    {
+        return $this->container['invoice_numbers'];
+    }
+
+    /**
+     * Sets invoice_numbers
+     *
+     * @param mixed|null $invoice_numbers invoice_numbers
+     *
+     * @return self
+     */
+    public function setInvoiceNumbers($invoice_numbers)
+    {
+        if (is_null($invoice_numbers)) {
+            array_push($this->openAPINullablesSetToNull, 'invoice_numbers');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('invoice_numbers', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['invoice_numbers'] = $invoice_numbers;
 
         return $this;
     }

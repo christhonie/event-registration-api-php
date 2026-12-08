@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **figures** | [**\Idealogic\RegistrationAPI\Model\SettlementBalanceDTO**](SettlementBalanceDTO.md) |  | [optional]
 **events** | **mixed** |  | [optional]
 **charges** | **mixed** |  | [optional]
+**invoice_payments** | **mixed** |  | [optional]
 **adjustments** | [**\Idealogic\RegistrationAPI\Model\Adjustments**](Adjustments.md) |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

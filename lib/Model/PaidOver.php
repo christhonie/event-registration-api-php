@@ -36,7 +36,7 @@ use \Idealogic\RegistrationAPI\ObjectSerializer;
  * PaidOver Class Doc Comment
  *
  * @category Class
- * @description What the provider has paid out against the balance; a deposit from the organiser reduces it.
+ * @description What has been paid between the two against the balance: paid out by the provider, less what the organiser paid it against its invoices. disbursed + onBehalf - byOrganiser &#x3D; total.
  * @package  Idealogic\RegistrationAPI
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -61,6 +61,7 @@ class PaidOver implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'disbursed' => 'mixed',
         'on_behalf' => 'mixed',
+        'by_organiser' => 'mixed',
         'total' => 'mixed'
     ];
 
@@ -74,6 +75,7 @@ class PaidOver implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'disbursed' => null,
         'on_behalf' => null,
+        'by_organiser' => null,
         'total' => null
     ];
 
@@ -85,6 +87,7 @@ class PaidOver implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'disbursed' => true,
         'on_behalf' => true,
+        'by_organiser' => true,
         'total' => true
     ];
 
@@ -176,6 +179,7 @@ class PaidOver implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'disbursed' => 'disbursed',
         'on_behalf' => 'onBehalf',
+        'by_organiser' => 'byOrganiser',
         'total' => 'total'
     ];
 
@@ -187,6 +191,7 @@ class PaidOver implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'disbursed' => 'setDisbursed',
         'on_behalf' => 'setOnBehalf',
+        'by_organiser' => 'setByOrganiser',
         'total' => 'setTotal'
     ];
 
@@ -198,6 +203,7 @@ class PaidOver implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'disbursed' => 'getDisbursed',
         'on_behalf' => 'getOnBehalf',
+        'by_organiser' => 'getByOrganiser',
         'total' => 'getTotal'
     ];
 
@@ -260,6 +266,7 @@ class PaidOver implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('disbursed', $data ?? [], null);
         $this->setIfExists('on_behalf', $data ?? [], null);
+        $this->setIfExists('by_organiser', $data ?? [], null);
         $this->setIfExists('total', $data ?? [], null);
     }
 
@@ -318,7 +325,7 @@ class PaidOver implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets disbursed
      *
-     * @param mixed|null $disbursed disbursed
+     * @param mixed|null $disbursed Paid over into the organiser's bank accounts.
      *
      * @return self
      */
@@ -352,7 +359,7 @@ class PaidOver implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets on_behalf
      *
-     * @param mixed|null $on_behalf on_behalf
+     * @param mixed|null $on_behalf Paid to suppliers on the organiser's behalf.
      *
      * @return self
      */
@@ -369,6 +376,40 @@ class PaidOver implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['on_behalf'] = $on_behalf;
+
+        return $this;
+    }
+
+    /**
+     * Gets by_organiser
+     *
+     * @return mixed|null
+     */
+    public function getByOrganiser()
+    {
+        return $this->container['by_organiser'];
+    }
+
+    /**
+     * Sets by_organiser
+     *
+     * @param mixed|null $by_organiser Paid by the organiser against the provider's invoices: reduces what is paid over.
+     *
+     * @return self
+     */
+    public function setByOrganiser($by_organiser)
+    {
+        if (is_null($by_organiser)) {
+            array_push($this->openAPINullablesSetToNull, 'by_organiser');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('by_organiser', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['by_organiser'] = $by_organiser;
 
         return $this;
     }

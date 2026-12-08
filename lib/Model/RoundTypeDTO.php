@@ -62,10 +62,9 @@ class RoundTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'mixed',
         'qualification_rule' => 'mixed',
         'seq' => 'int',
-        'race_type' => '\Idealogic\RegistrationAPI\Model\RaceTypeDTO',
+        'race_type' => 'mixed',
         'config' => '\Idealogic\RegistrationAPI\Model\RaceTypeConfigDTO',
-        'parent' => '\Idealogic\RegistrationAPI\Model\RoundTypeDTO',
-        'result_meta_types' => 'mixed'
+        'parent' => '\Idealogic\RegistrationAPI\Model\RoundTypeDTO'
     ];
 
     /**
@@ -82,8 +81,7 @@ class RoundTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'seq' => 'int32',
         'race_type' => null,
         'config' => null,
-        'parent' => null,
-        'result_meta_types' => null
+        'parent' => null
     ];
 
     /**
@@ -96,10 +94,9 @@ class RoundTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => true,
         'qualification_rule' => true,
         'seq' => false,
-        'race_type' => false,
+        'race_type' => true,
         'config' => false,
-        'parent' => false,
-        'result_meta_types' => true
+        'parent' => false
     ];
 
     /**
@@ -194,8 +191,7 @@ class RoundTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'seq' => 'seq',
         'race_type' => 'raceType',
         'config' => 'config',
-        'parent' => 'parent',
-        'result_meta_types' => 'resultMetaTypes'
+        'parent' => 'parent'
     ];
 
     /**
@@ -210,8 +206,7 @@ class RoundTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'seq' => 'setSeq',
         'race_type' => 'setRaceType',
         'config' => 'setConfig',
-        'parent' => 'setParent',
-        'result_meta_types' => 'setResultMetaTypes'
+        'parent' => 'setParent'
     ];
 
     /**
@@ -226,8 +221,7 @@ class RoundTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'seq' => 'getSeq',
         'race_type' => 'getRaceType',
         'config' => 'getConfig',
-        'parent' => 'getParent',
-        'result_meta_types' => 'getResultMetaTypes'
+        'parent' => 'getParent'
     ];
 
     /**
@@ -294,7 +288,6 @@ class RoundTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('race_type', $data ?? [], null);
         $this->setIfExists('config', $data ?? [], null);
         $this->setIfExists('parent', $data ?? [], null);
-        $this->setIfExists('result_meta_types', $data ?? [], null);
     }
 
     /**
@@ -503,7 +496,7 @@ class RoundTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets race_type
      *
-     * @return \Idealogic\RegistrationAPI\Model\RaceTypeDTO
+     * @return mixed
      */
     public function getRaceType()
     {
@@ -513,14 +506,21 @@ class RoundTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets race_type
      *
-     * @param \Idealogic\RegistrationAPI\Model\RaceTypeDTO $race_type race_type
+     * @param mixed $race_type Defines the standard race types. This will determine how the event is configured.
      *
      * @return self
      */
     public function setRaceType($race_type)
     {
         if (is_null($race_type)) {
-            throw new \InvalidArgumentException('non-nullable race_type cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'race_type');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('race_type', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['race_type'] = $race_type;
 
@@ -577,42 +577,6 @@ class RoundTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable parent cannot be null');
         }
         $this->container['parent'] = $parent;
-
-        return $this;
-    }
-
-    /**
-     * Gets result_meta_types
-     *
-     * @return mixed|null
-     */
-    public function getResultMetaTypes()
-    {
-        return $this->container['result_meta_types'];
-    }
-
-    /**
-     * Sets result_meta_types
-     *
-     * @param mixed|null $result_meta_types result_meta_types
-     *
-     * @return self
-     */
-    public function setResultMetaTypes($result_meta_types)
-    {
-        if (is_null($result_meta_types)) {
-            array_push($this->openAPINullablesSetToNull, 'result_meta_types');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('result_meta_types', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-
-
-        $this->container['result_meta_types'] = $result_meta_types;
 
         return $this;
     }

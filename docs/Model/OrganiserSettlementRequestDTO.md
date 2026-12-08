@@ -14,5 +14,6 @@ Name | Type | Description | Notes
 **event_ids** | **mixed** |  | [optional]
 **advance** | **mixed** |  | [optional]
 **note** | **mixed** |  | [optional]
+**invoice_numbers** | **mixed** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
