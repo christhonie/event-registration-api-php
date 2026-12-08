@@ -64,9 +64,9 @@ class DeliveryResult implements ModelInterface, ArrayAccess, \JsonSerializable
         'already_sent' => 'mixed',
         'message_id' => 'mixed',
         'relay_response' => 'mixed',
+        'success' => 'mixed',
         'in_doubt' => 'mixed',
-        'permanent_failure' => 'mixed',
-        'success' => 'mixed'
+        'permanent_failure' => 'mixed'
     ];
 
     /**
@@ -83,9 +83,9 @@ class DeliveryResult implements ModelInterface, ArrayAccess, \JsonSerializable
         'already_sent' => null,
         'message_id' => null,
         'relay_response' => null,
+        'success' => null,
         'in_doubt' => null,
-        'permanent_failure' => null,
-        'success' => null
+        'permanent_failure' => null
     ];
 
     /**
@@ -100,9 +100,9 @@ class DeliveryResult implements ModelInterface, ArrayAccess, \JsonSerializable
         'already_sent' => true,
         'message_id' => true,
         'relay_response' => true,
+        'success' => true,
         'in_doubt' => true,
-        'permanent_failure' => true,
-        'success' => true
+        'permanent_failure' => true
     ];
 
     /**
@@ -197,9 +197,9 @@ class DeliveryResult implements ModelInterface, ArrayAccess, \JsonSerializable
         'already_sent' => 'alreadySent',
         'message_id' => 'messageId',
         'relay_response' => 'relayResponse',
+        'success' => 'success',
         'in_doubt' => 'inDoubt',
-        'permanent_failure' => 'permanentFailure',
-        'success' => 'success'
+        'permanent_failure' => 'permanentFailure'
     ];
 
     /**
@@ -214,9 +214,9 @@ class DeliveryResult implements ModelInterface, ArrayAccess, \JsonSerializable
         'already_sent' => 'setAlreadySent',
         'message_id' => 'setMessageId',
         'relay_response' => 'setRelayResponse',
+        'success' => 'setSuccess',
         'in_doubt' => 'setInDoubt',
-        'permanent_failure' => 'setPermanentFailure',
-        'success' => 'setSuccess'
+        'permanent_failure' => 'setPermanentFailure'
     ];
 
     /**
@@ -231,9 +231,9 @@ class DeliveryResult implements ModelInterface, ArrayAccess, \JsonSerializable
         'already_sent' => 'getAlreadySent',
         'message_id' => 'getMessageId',
         'relay_response' => 'getRelayResponse',
+        'success' => 'getSuccess',
         'in_doubt' => 'getInDoubt',
-        'permanent_failure' => 'getPermanentFailure',
-        'success' => 'getSuccess'
+        'permanent_failure' => 'getPermanentFailure'
     ];
 
     /**
@@ -320,9 +320,9 @@ class DeliveryResult implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('already_sent', $data ?? [], null);
         $this->setIfExists('message_id', $data ?? [], null);
         $this->setIfExists('relay_response', $data ?? [], null);
+        $this->setIfExists('success', $data ?? [], null);
         $this->setIfExists('in_doubt', $data ?? [], null);
         $this->setIfExists('permanent_failure', $data ?? [], null);
-        $this->setIfExists('success', $data ?? [], null);
     }
 
     /**
@@ -584,6 +584,40 @@ class DeliveryResult implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets success
+     *
+     * @return mixed|null
+     */
+    public function getSuccess()
+    {
+        return $this->container['success'];
+    }
+
+    /**
+     * Sets success
+     *
+     * @param mixed|null $success success
+     *
+     * @return self
+     */
+    public function setSuccess($success)
+    {
+        if (is_null($success)) {
+            array_push($this->openAPINullablesSetToNull, 'success');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('success', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['success'] = $success;
+
+        return $this;
+    }
+
+    /**
      * Gets in_doubt
      *
      * @return mixed|null
@@ -647,40 +681,6 @@ class DeliveryResult implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['permanent_failure'] = $permanent_failure;
-
-        return $this;
-    }
-
-    /**
-     * Gets success
-     *
-     * @return mixed|null
-     */
-    public function getSuccess()
-    {
-        return $this->container['success'];
-    }
-
-    /**
-     * Sets success
-     *
-     * @param mixed|null $success success
-     *
-     * @return self
-     */
-    public function setSuccess($success)
-    {
-        if (is_null($success)) {
-            array_push($this->openAPINullablesSetToNull, 'success');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('success', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['success'] = $success;
 
         return $this;
     }
