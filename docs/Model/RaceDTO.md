@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **min_entries** | **mixed** | Configuration: Minimum number of entries required to host this race. | [optional]
 **max_entries** | **mixed** | Configuration: Maximum number of entries for this race. | [optional]
 **distance_meters** | **mixed** | Distance of this race. | [optional]
+**laps** | **mixed** | How many laps the race covers on a lapped course; null on a course that is not lapped. The race&#39;s distance is its laps times the course&#39;s lap length (the course&#39;s distanceMeters). Omitted on a full or partial update keeps the stored laps; null clears them. | [optional]
 **duration_seconds** | **mixed** | Duration of this race. This is an estimation prior to the race and the actual after the race. | [optional]
 **active** | **mixed** | Indicate if this race is going to happen or has happened. |
 **status** | **mixed** | Race lifecycle status. |

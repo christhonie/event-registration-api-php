@@ -64,6 +64,7 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'min_entries' => 'mixed',
         'max_entries' => 'mixed',
         'distance_meters' => 'mixed',
+        'laps' => 'mixed',
         'duration_seconds' => 'mixed',
         'active' => 'mixed',
         'status' => 'mixed',
@@ -90,6 +91,7 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'min_entries' => 'int32',
         'max_entries' => 'int32',
         'distance_meters' => 'int32',
+        'laps' => 'int32',
         'duration_seconds' => 'int32',
         'active' => null,
         'status' => null,
@@ -114,6 +116,7 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'min_entries' => true,
         'max_entries' => true,
         'distance_meters' => true,
+        'laps' => true,
         'duration_seconds' => true,
         'active' => true,
         'status' => true,
@@ -218,6 +221,7 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'min_entries' => 'minEntries',
         'max_entries' => 'maxEntries',
         'distance_meters' => 'distanceMeters',
+        'laps' => 'laps',
         'duration_seconds' => 'durationSeconds',
         'active' => 'active',
         'status' => 'status',
@@ -242,6 +246,7 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'min_entries' => 'setMinEntries',
         'max_entries' => 'setMaxEntries',
         'distance_meters' => 'setDistanceMeters',
+        'laps' => 'setLaps',
         'duration_seconds' => 'setDurationSeconds',
         'active' => 'setActive',
         'status' => 'setStatus',
@@ -266,6 +271,7 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'min_entries' => 'getMinEntries',
         'max_entries' => 'getMaxEntries',
         'distance_meters' => 'getDistanceMeters',
+        'laps' => 'getLaps',
         'duration_seconds' => 'getDurationSeconds',
         'active' => 'getActive',
         'status' => 'getStatus',
@@ -362,6 +368,7 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('min_entries', $data ?? [], null);
         $this->setIfExists('max_entries', $data ?? [], null);
         $this->setIfExists('distance_meters', $data ?? [], null);
+        $this->setIfExists('laps', $data ?? [], null);
         $this->setIfExists('duration_seconds', $data ?? [], null);
         $this->setIfExists('active', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
@@ -407,6 +414,10 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (!is_null($this->container['name']) && (mb_strlen($this->container['name']) < 0)) {
             $invalidProperties[] = "invalid value for 'name', the character length must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['laps']) && ($this->container['laps'] < 1)) {
+            $invalidProperties[] = "invalid value for 'laps', must be bigger than or equal to 1.";
         }
 
         if ($this->container['active'] === null) {
@@ -648,6 +659,45 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['distance_meters'] = $distance_meters;
+
+        return $this;
+    }
+
+    /**
+     * Gets laps
+     *
+     * @return mixed|null
+     */
+    public function getLaps()
+    {
+        return $this->container['laps'];
+    }
+
+    /**
+     * Sets laps
+     *
+     * @param mixed|null $laps How many laps the race covers on a lapped course; null on a course that is not lapped. The race's distance is its laps times the course's lap length (the course's distanceMeters). Omitted on a full or partial update keeps the stored laps; null clears them.
+     *
+     * @return self
+     */
+    public function setLaps($laps)
+    {
+        if (is_null($laps)) {
+            array_push($this->openAPINullablesSetToNull, 'laps');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('laps', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($laps) && ($laps < 1)) {
+            throw new \InvalidArgumentException('invalid value for $laps when calling RaceDTO., must be bigger than or equal to 1.');
+        }
+
+        $this->container['laps'] = $laps;
 
         return $this;
     }

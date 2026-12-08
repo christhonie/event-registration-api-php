@@ -62,6 +62,7 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'mixed',
         'display_name' => 'mixed',
         'distance_meters' => 'mixed',
+        'lapped' => 'mixed',
         'event' => '\Idealogic\RegistrationAPI\Model\EventDTO',
         'type' => '\Idealogic\RegistrationAPI\Model\CourseTypeDTO'
     ];
@@ -78,6 +79,7 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => null,
         'display_name' => null,
         'distance_meters' => 'int32',
+        'lapped' => null,
         'event' => null,
         'type' => null
     ];
@@ -92,6 +94,7 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => true,
         'display_name' => true,
         'distance_meters' => true,
+        'lapped' => true,
         'event' => false,
         'type' => false
     ];
@@ -186,6 +189,7 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'name',
         'display_name' => 'displayName',
         'distance_meters' => 'distanceMeters',
+        'lapped' => 'lapped',
         'event' => 'event',
         'type' => 'type'
     ];
@@ -200,6 +204,7 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'setName',
         'display_name' => 'setDisplayName',
         'distance_meters' => 'setDistanceMeters',
+        'lapped' => 'setLapped',
         'event' => 'setEvent',
         'type' => 'setType'
     ];
@@ -214,6 +219,7 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'getName',
         'display_name' => 'getDisplayName',
         'distance_meters' => 'getDistanceMeters',
+        'lapped' => 'getLapped',
         'event' => 'getEvent',
         'type' => 'getType'
     ];
@@ -279,6 +285,7 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('display_name', $data ?? [], null);
         $this->setIfExists('distance_meters', $data ?? [], null);
+        $this->setIfExists('lapped', $data ?? [], null);
         $this->setIfExists('event', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
     }
@@ -476,7 +483,7 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets distance_meters
      *
-     * @param mixed|null $distance_meters distance_meters
+     * @param mixed|null $distance_meters The distance of the course in metres. On a lapped course this is the length of one lap; there is no separate lap-length field, and the lap count is on each race.
      *
      * @return self
      */
@@ -493,6 +500,40 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['distance_meters'] = $distance_meters;
+
+        return $this;
+    }
+
+    /**
+     * Gets lapped
+     *
+     * @return mixed|null
+     */
+    public function getLapped()
+    {
+        return $this->container['lapped'];
+    }
+
+    /**
+     * Sets lapped
+     *
+     * @param mixed|null $lapped Whether the course is ridden in laps (a velodrome) or once (a route). On a lapped course distanceMeters is the lap length and each race holds its laps. Omitted on a full update keeps the stored value; omitted on create means false.
+     *
+     * @return self
+     */
+    public function setLapped($lapped)
+    {
+        if (is_null($lapped)) {
+            array_push($this->openAPINullablesSetToNull, 'lapped');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('lapped', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['lapped'] = $lapped;
 
         return $this;
     }
