@@ -62,6 +62,8 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'mixed',
         'display_name' => 'mixed',
         'distance_meters' => 'mixed',
+        'code' => 'mixed',
+        'effective_code' => 'mixed',
         'lapped' => 'mixed',
         'event' => '\Idealogic\RegistrationAPI\Model\EventDTO',
         'type' => '\Idealogic\RegistrationAPI\Model\CourseTypeDTO'
@@ -79,6 +81,8 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => null,
         'display_name' => null,
         'distance_meters' => 'int32',
+        'code' => null,
+        'effective_code' => null,
         'lapped' => null,
         'event' => null,
         'type' => null
@@ -94,6 +98,8 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => true,
         'display_name' => true,
         'distance_meters' => true,
+        'code' => true,
+        'effective_code' => true,
         'lapped' => true,
         'event' => false,
         'type' => false
@@ -189,6 +195,8 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'name',
         'display_name' => 'displayName',
         'distance_meters' => 'distanceMeters',
+        'code' => 'code',
+        'effective_code' => 'effectiveCode',
         'lapped' => 'lapped',
         'event' => 'event',
         'type' => 'type'
@@ -204,6 +212,8 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'setName',
         'display_name' => 'setDisplayName',
         'distance_meters' => 'setDistanceMeters',
+        'code' => 'setCode',
+        'effective_code' => 'setEffectiveCode',
         'lapped' => 'setLapped',
         'event' => 'setEvent',
         'type' => 'setType'
@@ -219,6 +229,8 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'getName',
         'display_name' => 'getDisplayName',
         'distance_meters' => 'getDistanceMeters',
+        'code' => 'getCode',
+        'effective_code' => 'getEffectiveCode',
         'lapped' => 'getLapped',
         'event' => 'getEvent',
         'type' => 'getType'
@@ -285,6 +297,8 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('display_name', $data ?? [], null);
         $this->setIfExists('distance_meters', $data ?? [], null);
+        $this->setIfExists('code', $data ?? [], null);
+        $this->setIfExists('effective_code', $data ?? [], null);
         $this->setIfExists('lapped', $data ?? [], null);
         $this->setIfExists('event', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
@@ -334,6 +348,14 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (!is_null($this->container['display_name']) && (mb_strlen($this->container['display_name']) < 0)) {
             $invalidProperties[] = "invalid value for 'display_name', the character length must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['code']) && (mb_strlen($this->container['code']) > 4)) {
+            $invalidProperties[] = "invalid value for 'code', the character length must be smaller than or equal to 4.";
+        }
+
+        if (!is_null($this->container['code']) && (mb_strlen($this->container['code']) < 0)) {
+            $invalidProperties[] = "invalid value for 'code', the character length must be bigger than or equal to 0.";
         }
 
         if ($this->container['event'] === null) {
@@ -500,6 +522,81 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['distance_meters'] = $distance_meters;
+
+        return $this;
+    }
+
+    /**
+     * Gets code
+     *
+     * @return mixed|null
+     */
+    public function getCode()
+    {
+        return $this->container['code'];
+    }
+
+    /**
+     * Sets code
+     *
+     * @param mixed|null $code Short code shown on the race matrix (ADO #2302); unique within the event, stored upper case. Send null to clear it; leave it out of an update to keep it.
+     *
+     * @return self
+     */
+    public function setCode($code)
+    {
+        if (is_null($code)) {
+            array_push($this->openAPINullablesSetToNull, 'code');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('code', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($code) && (mb_strlen($code) > 4)) {
+            throw new \InvalidArgumentException('invalid length for $code when calling CourseDTO., must be smaller than or equal to 4.');
+        }
+        if (!is_null($code) && (mb_strlen($code) < 0)) {
+            throw new \InvalidArgumentException('invalid length for $code when calling CourseDTO., must be bigger than or equal to 0.');
+        }
+
+        $this->container['code'] = $code;
+
+        return $this;
+    }
+
+    /**
+     * Gets effective_code
+     *
+     * @return mixed|null
+     */
+    public function getEffectiveCode()
+    {
+        return $this->container['effective_code'];
+    }
+
+    /**
+     * Sets effective_code
+     *
+     * @param mixed|null $effective_code The code to show for this course: the stored code, else one derived from the name. A derived code is not stored and not guaranteed unique within the event.
+     *
+     * @return self
+     */
+    public function setEffectiveCode($effective_code)
+    {
+        if (is_null($effective_code)) {
+            array_push($this->openAPINullablesSetToNull, 'effective_code');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('effective_code', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['effective_code'] = $effective_code;
 
         return $this;
     }

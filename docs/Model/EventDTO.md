@@ -22,10 +22,6 @@ Name | Type | Description | Notes
 **end_date_time** | **\DateTime** |  |
 **all_day** | **bool** |  |
 **ticket_url** | **mixed** |  | [optional]
-**cost** | **mixed** |  | [optional]
-**result_time_rounding** | **int** |  | [optional]
-**mobii_race_id** | **mixed** |  | [optional]
-**calendar_type** | **mixed** | Product/component used to visualise the calendar listing. | [optional]
 **csa_membership_required** | **mixed** | Should CSA Membership checking be enabled for this event? If set it overrides the value set in the Series. |
 **csa_license_required** | **mixed** | Should CSA License checking be enabled for this event? If set it overrides the value set in the Series. |
 **csa_strict_registration** | **mixed** | Set to TRUE if CSA membership and license checking cannot be skipped during registration. If set it overrides the value set in the Series. |
@@ -33,9 +29,9 @@ Name | Type | Description | Notes
 **csa_event_id** | **mixed** | CSA&#39;s own identifier for this event, sent with CSA membership and licence checks and required to issue a day licence. Event-level only: no Series value and no global fallback. Null when not configured. | [optional]
 **allow_uci_license** | **mixed** | Accept a UCI (international) licence in place of a CSA licence. Event default; a category may override it. Omitted on a full update keeps the stored value; omitted on create means false. | [optional]
 **auto_assign_numbers_on_registration** | **mixed** | Assign a race number to a participant as their registration completes. Needs a number type: turning it on without one is refused with 400. Omitted on a full update keeps the stored value; omitted on create means false. | [optional]
+**sessions_enabled** | **mixed** | Split the programme into sessions on each day (E19). Turning it on puts every programme item in no session into the event&#39;s first session, which is created on the event&#39;s first day if the event has none. Omitted on a full update keeps the stored value; omitted on create means false. | [optional]
 **resolved_day_license_product** | [**\Idealogic\RegistrationAPI\Model\ProductDTO**](ProductDTO.md) | The day-licence product registration bills: the event&#39;s own productDayLicense, else the series&#39;. Filled on GET /events/{id} only; null elsewhere. Read-only: change it on the event or the series. | [optional] [readonly]
 **age_calculation_date** | **mixed** | The date every age for this event is calculated on, e.g. 31 December of the race year under CSA rules. Null keeps each path&#39;s historical rule: today for category eligibility, 31 December of the event&#39;s start year for stored ages and import matching. | [optional]
-**form_id** | **mixed** | Set the Person questionnaire form to be used during registration. If set it overrides the value set in the Series. | [optional]
 **product_mode** | **mixed** | Determines how category products will be handled. If set it overrides the value set in the Series. |
 **custom_list1_required** | **bool** |  |
 **custom_list2_required** | **bool** |  |

@@ -15,5 +15,6 @@ Name | Type | Description | Notes
 **next** | [**\Idealogic\RegistrationAPI\Model\ProgramEntryDTO**](ProgramEntryDTO.md) | The next related event in the program, i.e. for multi-round races. | [optional]
 **prev** | [**\Idealogic\RegistrationAPI\Model\ProgramEntryDTO**](ProgramEntryDTO.md) | The previous related event in the program, i.e. for multi-round races. | [optional]
 **event** | [**\Idealogic\RegistrationAPI\Model\EventDTO**](EventDTO.md) | The Event this ProgramEntry item is related to. | [optional]
+**program_session** | [**\Idealogic\RegistrationAPI\Model\ProgramEntrySession**](ProgramEntrySession.md) | The session the item is in, or null. On a write only id is read, and the session must belong to the item&#39;s event. Omitted on a full or partial update keeps the stored session; null takes the item out of its session. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

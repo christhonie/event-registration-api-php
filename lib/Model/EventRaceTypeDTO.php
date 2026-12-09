@@ -60,6 +60,8 @@ class EventRaceTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'id' => 'mixed',
         'name' => 'mixed',
+        'code' => 'mixed',
+        'effective_code' => 'mixed',
         'race_type' => '\Idealogic\RegistrationAPI\Model\RaceTypeDTO',
         'event' => '\Idealogic\RegistrationAPI\Model\EventDTO',
         'event_participants' => 'mixed'
@@ -75,6 +77,8 @@ class EventRaceTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'id' => 'int64',
         'name' => null,
+        'code' => null,
+        'effective_code' => null,
         'race_type' => null,
         'event' => null,
         'event_participants' => null
@@ -88,6 +92,8 @@ class EventRaceTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'id' => true,
         'name' => true,
+        'code' => true,
+        'effective_code' => true,
         'race_type' => false,
         'event' => false,
         'event_participants' => true
@@ -181,6 +187,8 @@ class EventRaceTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'id' => 'id',
         'name' => 'name',
+        'code' => 'code',
+        'effective_code' => 'effectiveCode',
         'race_type' => 'raceType',
         'event' => 'event',
         'event_participants' => 'eventParticipants'
@@ -194,6 +202,8 @@ class EventRaceTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'id' => 'setId',
         'name' => 'setName',
+        'code' => 'setCode',
+        'effective_code' => 'setEffectiveCode',
         'race_type' => 'setRaceType',
         'event' => 'setEvent',
         'event_participants' => 'setEventParticipants'
@@ -207,6 +217,8 @@ class EventRaceTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'id' => 'getId',
         'name' => 'getName',
+        'code' => 'getCode',
+        'effective_code' => 'getEffectiveCode',
         'race_type' => 'getRaceType',
         'event' => 'getEvent',
         'event_participants' => 'getEventParticipants'
@@ -271,6 +283,8 @@ class EventRaceTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('code', $data ?? [], null);
+        $this->setIfExists('effective_code', $data ?? [], null);
         $this->setIfExists('race_type', $data ?? [], null);
         $this->setIfExists('event', $data ?? [], null);
         $this->setIfExists('event_participants', $data ?? [], null);
@@ -309,6 +323,14 @@ class EventRaceTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (!is_null($this->container['name']) && (mb_strlen($this->container['name']) < 0)) {
             $invalidProperties[] = "invalid value for 'name', the character length must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['code']) && (mb_strlen($this->container['code']) > 4)) {
+            $invalidProperties[] = "invalid value for 'code', the character length must be smaller than or equal to 4.";
+        }
+
+        if (!is_null($this->container['code']) && (mb_strlen($this->container['code']) < 0)) {
+            $invalidProperties[] = "invalid value for 'code', the character length must be bigger than or equal to 0.";
         }
 
         if ($this->container['race_type'] === null) {
@@ -403,6 +425,81 @@ class EventRaceTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['name'] = $name;
+
+        return $this;
+    }
+
+    /**
+     * Gets code
+     *
+     * @return mixed|null
+     */
+    public function getCode()
+    {
+        return $this->container['code'];
+    }
+
+    /**
+     * Sets code
+     *
+     * @param mixed|null $code Short code shown on the race matrix (ADO #2302); unique within the event, stored upper case. Send null to clear it; leave it out of an update to keep it.
+     *
+     * @return self
+     */
+    public function setCode($code)
+    {
+        if (is_null($code)) {
+            array_push($this->openAPINullablesSetToNull, 'code');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('code', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($code) && (mb_strlen($code) > 4)) {
+            throw new \InvalidArgumentException('invalid length for $code when calling EventRaceTypeDTO., must be smaller than or equal to 4.');
+        }
+        if (!is_null($code) && (mb_strlen($code) < 0)) {
+            throw new \InvalidArgumentException('invalid length for $code when calling EventRaceTypeDTO., must be bigger than or equal to 0.');
+        }
+
+        $this->container['code'] = $code;
+
+        return $this;
+    }
+
+    /**
+     * Gets effective_code
+     *
+     * @return mixed|null
+     */
+    public function getEffectiveCode()
+    {
+        return $this->container['effective_code'];
+    }
+
+    /**
+     * Sets effective_code
+     *
+     * @param mixed|null $effective_code The code to show for this race type: the stored code, else one derived from this event race type's name, else, when that name is blank, from the race type's name. A derived code is not stored and not guaranteed unique within the event.
+     *
+     * @return self
+     */
+    public function setEffectiveCode($effective_code)
+    {
+        if (is_null($effective_code)) {
+            array_push($this->openAPINullablesSetToNull, 'effective_code');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('effective_code', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['effective_code'] = $effective_code;
 
         return $this;
     }

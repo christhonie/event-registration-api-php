@@ -74,6 +74,16 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'series' => '\Idealogic\RegistrationAPI\Model\SeriesDTO',
         'event' => '\Idealogic\RegistrationAPI\Model\EventDTO',
         'target_categories' => 'mixed',
+        'csa_membership_required' => 'mixed',
+        'csa_license_required' => 'mixed',
+        'allow_uci_license' => 'mixed',
+        'default_number_sub_type' => '\Idealogic\RegistrationAPI\Model\NumberTypeDTO',
+        'default_number_sub_type2' => '\Idealogic\RegistrationAPI\Model\NumberTypeDTO',
+        'default_number_sub_type_local' => '\Idealogic\RegistrationAPI\Model\NumberTypeDTO',
+        'default_number_sub_type_origin' => 'mixed',
+        'default_number_sub_type2_local' => '\Idealogic\RegistrationAPI\Model\NumberTypeDTO',
+        'default_number_sub_type2_origin' => 'mixed',
+        'participant_count' => 'mixed',
         'name_local' => 'mixed',
         'name_origin' => 'mixed',
         'min_age_local' => 'mixed',
@@ -115,6 +125,16 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'series' => null,
         'event' => null,
         'target_categories' => null,
+        'csa_membership_required' => null,
+        'csa_license_required' => null,
+        'allow_uci_license' => null,
+        'default_number_sub_type' => null,
+        'default_number_sub_type2' => null,
+        'default_number_sub_type_local' => null,
+        'default_number_sub_type_origin' => null,
+        'default_number_sub_type2_local' => null,
+        'default_number_sub_type2_origin' => null,
+        'participant_count' => 'int64',
         'name_local' => null,
         'name_origin' => null,
         'min_age_local' => 'int32',
@@ -154,6 +174,16 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'series' => false,
         'event' => false,
         'target_categories' => true,
+        'csa_membership_required' => true,
+        'csa_license_required' => true,
+        'allow_uci_license' => true,
+        'default_number_sub_type' => false,
+        'default_number_sub_type2' => false,
+        'default_number_sub_type_local' => false,
+        'default_number_sub_type_origin' => true,
+        'default_number_sub_type2_local' => false,
+        'default_number_sub_type2_origin' => true,
+        'participant_count' => true,
         'name_local' => true,
         'name_origin' => true,
         'min_age_local' => true,
@@ -273,6 +303,16 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'series' => 'series',
         'event' => 'event',
         'target_categories' => 'targetCategories',
+        'csa_membership_required' => 'csaMembershipRequired',
+        'csa_license_required' => 'csaLicenseRequired',
+        'allow_uci_license' => 'allowUciLicense',
+        'default_number_sub_type' => 'defaultNumberSubType',
+        'default_number_sub_type2' => 'defaultNumberSubType2',
+        'default_number_sub_type_local' => 'defaultNumberSubTypeLocal',
+        'default_number_sub_type_origin' => 'defaultNumberSubTypeOrigin',
+        'default_number_sub_type2_local' => 'defaultNumberSubType2Local',
+        'default_number_sub_type2_origin' => 'defaultNumberSubType2Origin',
+        'participant_count' => 'participantCount',
         'name_local' => 'nameLocal',
         'name_origin' => 'nameOrigin',
         'min_age_local' => 'minAgeLocal',
@@ -312,6 +352,16 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'series' => 'setSeries',
         'event' => 'setEvent',
         'target_categories' => 'setTargetCategories',
+        'csa_membership_required' => 'setCsaMembershipRequired',
+        'csa_license_required' => 'setCsaLicenseRequired',
+        'allow_uci_license' => 'setAllowUciLicense',
+        'default_number_sub_type' => 'setDefaultNumberSubType',
+        'default_number_sub_type2' => 'setDefaultNumberSubType2',
+        'default_number_sub_type_local' => 'setDefaultNumberSubTypeLocal',
+        'default_number_sub_type_origin' => 'setDefaultNumberSubTypeOrigin',
+        'default_number_sub_type2_local' => 'setDefaultNumberSubType2Local',
+        'default_number_sub_type2_origin' => 'setDefaultNumberSubType2Origin',
+        'participant_count' => 'setParticipantCount',
         'name_local' => 'setNameLocal',
         'name_origin' => 'setNameOrigin',
         'min_age_local' => 'setMinAgeLocal',
@@ -351,6 +401,16 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'series' => 'getSeries',
         'event' => 'getEvent',
         'target_categories' => 'getTargetCategories',
+        'csa_membership_required' => 'getCsaMembershipRequired',
+        'csa_license_required' => 'getCsaLicenseRequired',
+        'allow_uci_license' => 'getAllowUciLicense',
+        'default_number_sub_type' => 'getDefaultNumberSubType',
+        'default_number_sub_type2' => 'getDefaultNumberSubType2',
+        'default_number_sub_type_local' => 'getDefaultNumberSubTypeLocal',
+        'default_number_sub_type_origin' => 'getDefaultNumberSubTypeOrigin',
+        'default_number_sub_type2_local' => 'getDefaultNumberSubType2Local',
+        'default_number_sub_type2_origin' => 'getDefaultNumberSubType2Origin',
+        'participant_count' => 'getParticipantCount',
         'name_local' => 'getNameLocal',
         'name_origin' => 'getNameOrigin',
         'min_age_local' => 'getMinAgeLocal',
@@ -413,6 +473,14 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     public const GENDER_UNKNOWN = 'UNKNOWN';
     public const GENDER_MALE = 'MALE';
     public const GENDER_FEMALE = 'FEMALE';
+    public const DEFAULT_NUMBER_SUB_TYPE_ORIGIN_LOCAL = 'LOCAL';
+    public const DEFAULT_NUMBER_SUB_TYPE_ORIGIN_SERIES = 'SERIES';
+    public const DEFAULT_NUMBER_SUB_TYPE_ORIGIN_CATEGORY = 'CATEGORY';
+    public const DEFAULT_NUMBER_SUB_TYPE_ORIGIN_NONE = 'NONE';
+    public const DEFAULT_NUMBER_SUB_TYPE2_ORIGIN_LOCAL = 'LOCAL';
+    public const DEFAULT_NUMBER_SUB_TYPE2_ORIGIN_SERIES = 'SERIES';
+    public const DEFAULT_NUMBER_SUB_TYPE2_ORIGIN_CATEGORY = 'CATEGORY';
+    public const DEFAULT_NUMBER_SUB_TYPE2_ORIGIN_NONE = 'NONE';
     public const NAME_ORIGIN_LOCAL = 'LOCAL';
     public const NAME_ORIGIN_SERIES = 'SERIES';
     public const NAME_ORIGIN_CATEGORY = 'CATEGORY';
@@ -460,6 +528,36 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             self::GENDER_UNKNOWN,
             self::GENDER_MALE,
             self::GENDER_FEMALE,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getDefaultNumberSubTypeOriginAllowableValues()
+    {
+        return [
+            self::DEFAULT_NUMBER_SUB_TYPE_ORIGIN_LOCAL,
+            self::DEFAULT_NUMBER_SUB_TYPE_ORIGIN_SERIES,
+            self::DEFAULT_NUMBER_SUB_TYPE_ORIGIN_CATEGORY,
+            self::DEFAULT_NUMBER_SUB_TYPE_ORIGIN_NONE,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getDefaultNumberSubType2OriginAllowableValues()
+    {
+        return [
+            self::DEFAULT_NUMBER_SUB_TYPE2_ORIGIN_LOCAL,
+            self::DEFAULT_NUMBER_SUB_TYPE2_ORIGIN_SERIES,
+            self::DEFAULT_NUMBER_SUB_TYPE2_ORIGIN_CATEGORY,
+            self::DEFAULT_NUMBER_SUB_TYPE2_ORIGIN_NONE,
         ];
     }
 
@@ -627,6 +725,16 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('series', $data ?? [], null);
         $this->setIfExists('event', $data ?? [], null);
         $this->setIfExists('target_categories', $data ?? [], null);
+        $this->setIfExists('csa_membership_required', $data ?? [], null);
+        $this->setIfExists('csa_license_required', $data ?? [], null);
+        $this->setIfExists('allow_uci_license', $data ?? [], null);
+        $this->setIfExists('default_number_sub_type', $data ?? [], null);
+        $this->setIfExists('default_number_sub_type2', $data ?? [], null);
+        $this->setIfExists('default_number_sub_type_local', $data ?? [], null);
+        $this->setIfExists('default_number_sub_type_origin', $data ?? [], null);
+        $this->setIfExists('default_number_sub_type2_local', $data ?? [], null);
+        $this->setIfExists('default_number_sub_type2_origin', $data ?? [], null);
+        $this->setIfExists('participant_count', $data ?? [], null);
         $this->setIfExists('name_local', $data ?? [], null);
         $this->setIfExists('name_origin', $data ?? [], null);
         $this->setIfExists('min_age_local', $data ?? [], null);
@@ -688,6 +796,24 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'gender', must be one of '%s'",
                 $this->container['gender'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getDefaultNumberSubTypeOriginAllowableValues();
+        if (!is_null($this->container['default_number_sub_type_origin']) && !in_array($this->container['default_number_sub_type_origin'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'default_number_sub_type_origin', must be one of '%s'",
+                $this->container['default_number_sub_type_origin'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getDefaultNumberSubType2OriginAllowableValues();
+        if (!is_null($this->container['default_number_sub_type2_origin']) && !in_array($this->container['default_number_sub_type2_origin'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'default_number_sub_type2_origin', must be one of '%s'",
+                $this->container['default_number_sub_type2_origin'],
                 implode("', '", $allowedValues)
             );
         }
@@ -1254,7 +1380,7 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets target_categories
      *
-     * @param mixed|null $target_categories target_categories
+     * @param mixed|null $target_categories Race categories that draw from this category (the reverse of feederCategories), with id and name, so the Categories page can list what this category feeds. Read-only: change it on the race category's feederCategories.
      *
      * @return self
      */
@@ -1273,6 +1399,338 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
         $this->container['target_categories'] = $target_categories;
+
+        return $this;
+    }
+
+    /**
+     * Gets csa_membership_required
+     *
+     * @return mixed|null
+     */
+    public function getCsaMembershipRequired()
+    {
+        return $this->container['csa_membership_required'];
+    }
+
+    /**
+     * Sets csa_membership_required
+     *
+     * @param mixed|null $csa_membership_required Category override of the event's CSA membership requirement. Null: the category follows the event.
+     *
+     * @return self
+     */
+    public function setCsaMembershipRequired($csa_membership_required)
+    {
+        if (is_null($csa_membership_required)) {
+            array_push($this->openAPINullablesSetToNull, 'csa_membership_required');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('csa_membership_required', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['csa_membership_required'] = $csa_membership_required;
+
+        return $this;
+    }
+
+    /**
+     * Gets csa_license_required
+     *
+     * @return mixed|null
+     */
+    public function getCsaLicenseRequired()
+    {
+        return $this->container['csa_license_required'];
+    }
+
+    /**
+     * Sets csa_license_required
+     *
+     * @param mixed|null $csa_license_required Category override of the event's CSA licence requirement. Null: the category follows the event.
+     *
+     * @return self
+     */
+    public function setCsaLicenseRequired($csa_license_required)
+    {
+        if (is_null($csa_license_required)) {
+            array_push($this->openAPINullablesSetToNull, 'csa_license_required');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('csa_license_required', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['csa_license_required'] = $csa_license_required;
+
+        return $this;
+    }
+
+    /**
+     * Gets allow_uci_license
+     *
+     * @return mixed|null
+     */
+    public function getAllowUciLicense()
+    {
+        return $this->container['allow_uci_license'];
+    }
+
+    /**
+     * Sets allow_uci_license
+     *
+     * @param mixed|null $allow_uci_license Category override of whether a UCI licence is accepted. Null: the category follows the event.
+     *
+     * @return self
+     */
+    public function setAllowUciLicense($allow_uci_license)
+    {
+        if (is_null($allow_uci_license)) {
+            array_push($this->openAPINullablesSetToNull, 'allow_uci_license');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('allow_uci_license', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['allow_uci_license'] = $allow_uci_license;
+
+        return $this;
+    }
+
+    /**
+     * Gets default_number_sub_type
+     *
+     * @return \Idealogic\RegistrationAPI\Model\NumberTypeDTO|null
+     */
+    public function getDefaultNumberSubType()
+    {
+        return $this->container['default_number_sub_type'];
+    }
+
+    /**
+     * Sets default_number_sub_type
+     *
+     * @param \Idealogic\RegistrationAPI\Model\NumberTypeDTO|null $default_number_sub_type Effective primary number sub-type for automatic assignment, cascaded from the series category if not set locally. Null: numbers come from the event's number type with no sub-type filter. Set null on write to clear the local value and re-inherit.
+     *
+     * @return self
+     */
+    public function setDefaultNumberSubType($default_number_sub_type)
+    {
+        if (is_null($default_number_sub_type)) {
+            throw new \InvalidArgumentException('non-nullable default_number_sub_type cannot be null');
+        }
+        $this->container['default_number_sub_type'] = $default_number_sub_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets default_number_sub_type2
+     *
+     * @return \Idealogic\RegistrationAPI\Model\NumberTypeDTO|null
+     */
+    public function getDefaultNumberSubType2()
+    {
+        return $this->container['default_number_sub_type2'];
+    }
+
+    /**
+     * Sets default_number_sub_type2
+     *
+     * @param \Idealogic\RegistrationAPI\Model\NumberTypeDTO|null $default_number_sub_type2 Effective secondary number sub-type, cascaded from the series category if not set locally. Set null on write to clear the local value and re-inherit.
+     *
+     * @return self
+     */
+    public function setDefaultNumberSubType2($default_number_sub_type2)
+    {
+        if (is_null($default_number_sub_type2)) {
+            throw new \InvalidArgumentException('non-nullable default_number_sub_type2 cannot be null');
+        }
+        $this->container['default_number_sub_type2'] = $default_number_sub_type2;
+
+        return $this;
+    }
+
+    /**
+     * Gets default_number_sub_type_local
+     *
+     * @return \Idealogic\RegistrationAPI\Model\NumberTypeDTO|null
+     */
+    public function getDefaultNumberSubTypeLocal()
+    {
+        return $this->container['default_number_sub_type_local'];
+    }
+
+    /**
+     * Sets default_number_sub_type_local
+     *
+     * @param \Idealogic\RegistrationAPI\Model\NumberTypeDTO|null $default_number_sub_type_local Raw primary sub-type column (null = inherited).
+     *
+     * @return self
+     */
+    public function setDefaultNumberSubTypeLocal($default_number_sub_type_local)
+    {
+        if (is_null($default_number_sub_type_local)) {
+            throw new \InvalidArgumentException('non-nullable default_number_sub_type_local cannot be null');
+        }
+        $this->container['default_number_sub_type_local'] = $default_number_sub_type_local;
+
+        return $this;
+    }
+
+    /**
+     * Gets default_number_sub_type_origin
+     *
+     * @return mixed|null
+     */
+    public function getDefaultNumberSubTypeOrigin()
+    {
+        return $this->container['default_number_sub_type_origin'];
+    }
+
+    /**
+     * Sets default_number_sub_type_origin
+     *
+     * @param mixed|null $default_number_sub_type_origin Where the effective primary sub-type came from.
+     *
+     * @return self
+     */
+    public function setDefaultNumberSubTypeOrigin($default_number_sub_type_origin)
+    {
+        if (is_null($default_number_sub_type_origin)) {
+            array_push($this->openAPINullablesSetToNull, 'default_number_sub_type_origin');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('default_number_sub_type_origin', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = $this->getDefaultNumberSubTypeOriginAllowableValues();
+        if (!is_null($default_number_sub_type_origin) && !in_array($default_number_sub_type_origin, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'default_number_sub_type_origin', must be one of '%s'",
+                    $default_number_sub_type_origin,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['default_number_sub_type_origin'] = $default_number_sub_type_origin;
+
+        return $this;
+    }
+
+    /**
+     * Gets default_number_sub_type2_local
+     *
+     * @return \Idealogic\RegistrationAPI\Model\NumberTypeDTO|null
+     */
+    public function getDefaultNumberSubType2Local()
+    {
+        return $this->container['default_number_sub_type2_local'];
+    }
+
+    /**
+     * Sets default_number_sub_type2_local
+     *
+     * @param \Idealogic\RegistrationAPI\Model\NumberTypeDTO|null $default_number_sub_type2_local Raw secondary sub-type column (null = inherited).
+     *
+     * @return self
+     */
+    public function setDefaultNumberSubType2Local($default_number_sub_type2_local)
+    {
+        if (is_null($default_number_sub_type2_local)) {
+            throw new \InvalidArgumentException('non-nullable default_number_sub_type2_local cannot be null');
+        }
+        $this->container['default_number_sub_type2_local'] = $default_number_sub_type2_local;
+
+        return $this;
+    }
+
+    /**
+     * Gets default_number_sub_type2_origin
+     *
+     * @return mixed|null
+     */
+    public function getDefaultNumberSubType2Origin()
+    {
+        return $this->container['default_number_sub_type2_origin'];
+    }
+
+    /**
+     * Sets default_number_sub_type2_origin
+     *
+     * @param mixed|null $default_number_sub_type2_origin Where the effective secondary sub-type came from.
+     *
+     * @return self
+     */
+    public function setDefaultNumberSubType2Origin($default_number_sub_type2_origin)
+    {
+        if (is_null($default_number_sub_type2_origin)) {
+            array_push($this->openAPINullablesSetToNull, 'default_number_sub_type2_origin');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('default_number_sub_type2_origin', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = $this->getDefaultNumberSubType2OriginAllowableValues();
+        if (!is_null($default_number_sub_type2_origin) && !in_array($default_number_sub_type2_origin, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'default_number_sub_type2_origin', must be one of '%s'",
+                    $default_number_sub_type2_origin,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['default_number_sub_type2_origin'] = $default_number_sub_type2_origin;
+
+        return $this;
+    }
+
+    /**
+     * Gets participant_count
+     *
+     * @return mixed|null
+     */
+    public function getParticipantCount()
+    {
+        return $this->container['participant_count'];
+    }
+
+    /**
+     * Sets participant_count
+     *
+     * @param mixed|null $participant_count Active participants in this category. Filled on the category list and single read; ignored on write.
+     *
+     * @return self
+     */
+    public function setParticipantCount($participant_count)
+    {
+        if (is_null($participant_count)) {
+            array_push($this->openAPINullablesSetToNull, 'participant_count');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('participant_count', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['participant_count'] = $participant_count;
 
         return $this;
     }

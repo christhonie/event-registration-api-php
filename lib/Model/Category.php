@@ -62,6 +62,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'mixed',
         'subtotal' => 'mixed',
         'provider_rows' => 'mixed',
+        'processing_fees' => 'mixed',
         'lines' => 'mixed'
     ];
 
@@ -77,6 +78,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => null,
         'subtotal' => null,
         'provider_rows' => null,
+        'processing_fees' => null,
         'lines' => null
     ];
 
@@ -90,6 +92,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => true,
         'subtotal' => true,
         'provider_rows' => true,
+        'processing_fees' => true,
         'lines' => true
     ];
 
@@ -183,6 +186,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'name',
         'subtotal' => 'subtotal',
         'provider_rows' => 'providerRows',
+        'processing_fees' => 'processingFees',
         'lines' => 'lines'
     ];
 
@@ -196,6 +200,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'setName',
         'subtotal' => 'setSubtotal',
         'provider_rows' => 'setProviderRows',
+        'processing_fees' => 'setProcessingFees',
         'lines' => 'setLines'
     ];
 
@@ -209,6 +214,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         'name' => 'getName',
         'subtotal' => 'getSubtotal',
         'provider_rows' => 'getProviderRows',
+        'processing_fees' => 'getProcessingFees',
         'lines' => 'getLines'
     ];
 
@@ -308,6 +314,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('subtotal', $data ?? [], null);
         $this->setIfExists('provider_rows', $data ?? [], null);
+        $this->setIfExists('processing_fees', $data ?? [], null);
         $this->setIfExists('lines', $data ?? [], null);
     }
 
@@ -504,6 +511,40 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['provider_rows'] = $provider_rows;
+
+        return $this;
+    }
+
+    /**
+     * Gets processing_fees
+     *
+     * @return mixed|null
+     */
+    public function getProcessingFees()
+    {
+        return $this->container['processing_fees'];
+    }
+
+    /**
+     * Sets processing_fees
+     *
+     * @param mixed|null $processing_fees processing_fees
+     *
+     * @return self
+     */
+    public function setProcessingFees($processing_fees)
+    {
+        if (is_null($processing_fees)) {
+            array_push($this->openAPINullablesSetToNull, 'processing_fees');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('processing_fees', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['processing_fees'] = $processing_fees;
 
         return $this;
     }

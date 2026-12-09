@@ -77,10 +77,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'end_date_time' => '\DateTime',
         'all_day' => 'bool',
         'ticket_url' => 'mixed',
-        'cost' => 'mixed',
-        'result_time_rounding' => 'int',
-        'mobii_race_id' => 'mixed',
-        'calendar_type' => 'mixed',
         'csa_membership_required' => 'mixed',
         'csa_license_required' => 'mixed',
         'csa_strict_registration' => 'mixed',
@@ -88,9 +84,9 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'csa_event_id' => 'mixed',
         'allow_uci_license' => 'mixed',
         'auto_assign_numbers_on_registration' => 'mixed',
+        'sessions_enabled' => 'mixed',
         'resolved_day_license_product' => '\Idealogic\RegistrationAPI\Model\ProductDTO',
         'age_calculation_date' => 'mixed',
-        'form_id' => 'mixed',
         'product_mode' => 'mixed',
         'custom_list1_required' => 'bool',
         'custom_list2_required' => 'bool',
@@ -150,10 +146,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'end_date_time' => 'date-time',
         'all_day' => null,
         'ticket_url' => null,
-        'cost' => null,
-        'result_time_rounding' => 'int32',
-        'mobii_race_id' => null,
-        'calendar_type' => null,
         'csa_membership_required' => null,
         'csa_license_required' => null,
         'csa_strict_registration' => null,
@@ -161,9 +153,9 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'csa_event_id' => null,
         'allow_uci_license' => null,
         'auto_assign_numbers_on_registration' => null,
+        'sessions_enabled' => null,
         'resolved_day_license_product' => null,
         'age_calculation_date' => 'date',
-        'form_id' => 'int64',
         'product_mode' => null,
         'custom_list1_required' => null,
         'custom_list2_required' => null,
@@ -221,10 +213,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'end_date_time' => false,
         'all_day' => false,
         'ticket_url' => true,
-        'cost' => true,
-        'result_time_rounding' => false,
-        'mobii_race_id' => true,
-        'calendar_type' => true,
         'csa_membership_required' => true,
         'csa_license_required' => true,
         'csa_strict_registration' => true,
@@ -232,9 +220,9 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'csa_event_id' => true,
         'allow_uci_license' => true,
         'auto_assign_numbers_on_registration' => true,
+        'sessions_enabled' => true,
         'resolved_day_license_product' => false,
         'age_calculation_date' => true,
-        'form_id' => true,
         'product_mode' => true,
         'custom_list1_required' => false,
         'custom_list2_required' => false,
@@ -372,10 +360,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'end_date_time' => 'endDateTime',
         'all_day' => 'allDay',
         'ticket_url' => 'ticketURL',
-        'cost' => 'cost',
-        'result_time_rounding' => 'resultTimeRounding',
-        'mobii_race_id' => 'mobiiRaceId',
-        'calendar_type' => 'calendarType',
         'csa_membership_required' => 'csaMembershipRequired',
         'csa_license_required' => 'csaLicenseRequired',
         'csa_strict_registration' => 'csaStrictRegistration',
@@ -383,9 +367,9 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'csa_event_id' => 'csaEventId',
         'allow_uci_license' => 'allowUciLicense',
         'auto_assign_numbers_on_registration' => 'autoAssignNumbersOnRegistration',
+        'sessions_enabled' => 'sessionsEnabled',
         'resolved_day_license_product' => 'resolvedDayLicenseProduct',
         'age_calculation_date' => 'ageCalculationDate',
-        'form_id' => 'formId',
         'product_mode' => 'productMode',
         'custom_list1_required' => 'customList1Required',
         'custom_list2_required' => 'customList2Required',
@@ -443,10 +427,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'end_date_time' => 'setEndDateTime',
         'all_day' => 'setAllDay',
         'ticket_url' => 'setTicketUrl',
-        'cost' => 'setCost',
-        'result_time_rounding' => 'setResultTimeRounding',
-        'mobii_race_id' => 'setMobiiRaceId',
-        'calendar_type' => 'setCalendarType',
         'csa_membership_required' => 'setCsaMembershipRequired',
         'csa_license_required' => 'setCsaLicenseRequired',
         'csa_strict_registration' => 'setCsaStrictRegistration',
@@ -454,9 +434,9 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'csa_event_id' => 'setCsaEventId',
         'allow_uci_license' => 'setAllowUciLicense',
         'auto_assign_numbers_on_registration' => 'setAutoAssignNumbersOnRegistration',
+        'sessions_enabled' => 'setSessionsEnabled',
         'resolved_day_license_product' => 'setResolvedDayLicenseProduct',
         'age_calculation_date' => 'setAgeCalculationDate',
-        'form_id' => 'setFormId',
         'product_mode' => 'setProductMode',
         'custom_list1_required' => 'setCustomList1Required',
         'custom_list2_required' => 'setCustomList2Required',
@@ -514,10 +494,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'end_date_time' => 'getEndDateTime',
         'all_day' => 'getAllDay',
         'ticket_url' => 'getTicketUrl',
-        'cost' => 'getCost',
-        'result_time_rounding' => 'getResultTimeRounding',
-        'mobii_race_id' => 'getMobiiRaceId',
-        'calendar_type' => 'getCalendarType',
         'csa_membership_required' => 'getCsaMembershipRequired',
         'csa_license_required' => 'getCsaLicenseRequired',
         'csa_strict_registration' => 'getCsaStrictRegistration',
@@ -525,9 +501,9 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'csa_event_id' => 'getCsaEventId',
         'allow_uci_license' => 'getAllowUciLicense',
         'auto_assign_numbers_on_registration' => 'getAutoAssignNumbersOnRegistration',
+        'sessions_enabled' => 'getSessionsEnabled',
         'resolved_day_license_product' => 'getResolvedDayLicenseProduct',
         'age_calculation_date' => 'getAgeCalculationDate',
-        'form_id' => 'getFormId',
         'product_mode' => 'getProductMode',
         'custom_list1_required' => 'getCustomList1Required',
         'custom_list2_required' => 'getCustomList2Required',
@@ -672,10 +648,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('end_date_time', $data ?? [], null);
         $this->setIfExists('all_day', $data ?? [], null);
         $this->setIfExists('ticket_url', $data ?? [], null);
-        $this->setIfExists('cost', $data ?? [], null);
-        $this->setIfExists('result_time_rounding', $data ?? [], null);
-        $this->setIfExists('mobii_race_id', $data ?? [], null);
-        $this->setIfExists('calendar_type', $data ?? [], null);
         $this->setIfExists('csa_membership_required', $data ?? [], null);
         $this->setIfExists('csa_license_required', $data ?? [], null);
         $this->setIfExists('csa_strict_registration', $data ?? [], null);
@@ -683,9 +655,9 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('csa_event_id', $data ?? [], null);
         $this->setIfExists('allow_uci_license', $data ?? [], null);
         $this->setIfExists('auto_assign_numbers_on_registration', $data ?? [], null);
+        $this->setIfExists('sessions_enabled', $data ?? [], null);
         $this->setIfExists('resolved_day_license_product', $data ?? [], null);
         $this->setIfExists('age_calculation_date', $data ?? [], null);
-        $this->setIfExists('form_id', $data ?? [], null);
         $this->setIfExists('product_mode', $data ?? [], null);
         $this->setIfExists('custom_list1_required', $data ?? [], null);
         $this->setIfExists('custom_list2_required', $data ?? [], null);
@@ -855,30 +827,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (!is_null($this->container['ticket_url']) && (mb_strlen($this->container['ticket_url']) < 0)) {
             $invalidProperties[] = "invalid value for 'ticket_url', the character length must be bigger than or equal to 0.";
-        }
-
-        if (!is_null($this->container['cost']) && (mb_strlen($this->container['cost']) > 20)) {
-            $invalidProperties[] = "invalid value for 'cost', the character length must be smaller than or equal to 20.";
-        }
-
-        if (!is_null($this->container['cost']) && (mb_strlen($this->container['cost']) < 0)) {
-            $invalidProperties[] = "invalid value for 'cost', the character length must be bigger than or equal to 0.";
-        }
-
-        if (!is_null($this->container['mobii_race_id']) && (mb_strlen($this->container['mobii_race_id']) > 50)) {
-            $invalidProperties[] = "invalid value for 'mobii_race_id', the character length must be smaller than or equal to 50.";
-        }
-
-        if (!is_null($this->container['mobii_race_id']) && (mb_strlen($this->container['mobii_race_id']) < 0)) {
-            $invalidProperties[] = "invalid value for 'mobii_race_id', the character length must be bigger than or equal to 0.";
-        }
-
-        if (!is_null($this->container['calendar_type']) && (mb_strlen($this->container['calendar_type']) > 200)) {
-            $invalidProperties[] = "invalid value for 'calendar_type', the character length must be smaller than or equal to 200.";
-        }
-
-        if (!is_null($this->container['calendar_type']) && (mb_strlen($this->container['calendar_type']) < 0)) {
-            $invalidProperties[] = "invalid value for 'calendar_type', the character length must be bigger than or equal to 0.";
         }
 
         if ($this->container['csa_membership_required'] === null) {
@@ -1631,156 +1579,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets cost
-     *
-     * @return mixed|null
-     */
-    public function getCost()
-    {
-        return $this->container['cost'];
-    }
-
-    /**
-     * Sets cost
-     *
-     * @param mixed|null $cost cost
-     *
-     * @return self
-     */
-    public function setCost($cost)
-    {
-        if (is_null($cost)) {
-            array_push($this->openAPINullablesSetToNull, 'cost');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('cost', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        if (!is_null($cost) && (mb_strlen($cost) > 20)) {
-            throw new \InvalidArgumentException('invalid length for $cost when calling EventDTO., must be smaller than or equal to 20.');
-        }
-        if (!is_null($cost) && (mb_strlen($cost) < 0)) {
-            throw new \InvalidArgumentException('invalid length for $cost when calling EventDTO., must be bigger than or equal to 0.');
-        }
-
-        $this->container['cost'] = $cost;
-
-        return $this;
-    }
-
-    /**
-     * Gets result_time_rounding
-     *
-     * @return int|null
-     */
-    public function getResultTimeRounding()
-    {
-        return $this->container['result_time_rounding'];
-    }
-
-    /**
-     * Sets result_time_rounding
-     *
-     * @param int|null $result_time_rounding result_time_rounding
-     *
-     * @return self
-     */
-    public function setResultTimeRounding($result_time_rounding)
-    {
-        if (is_null($result_time_rounding)) {
-            throw new \InvalidArgumentException('non-nullable result_time_rounding cannot be null');
-        }
-        $this->container['result_time_rounding'] = $result_time_rounding;
-
-        return $this;
-    }
-
-    /**
-     * Gets mobii_race_id
-     *
-     * @return mixed|null
-     */
-    public function getMobiiRaceId()
-    {
-        return $this->container['mobii_race_id'];
-    }
-
-    /**
-     * Sets mobii_race_id
-     *
-     * @param mixed|null $mobii_race_id mobii_race_id
-     *
-     * @return self
-     */
-    public function setMobiiRaceId($mobii_race_id)
-    {
-        if (is_null($mobii_race_id)) {
-            array_push($this->openAPINullablesSetToNull, 'mobii_race_id');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('mobii_race_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        if (!is_null($mobii_race_id) && (mb_strlen($mobii_race_id) > 50)) {
-            throw new \InvalidArgumentException('invalid length for $mobii_race_id when calling EventDTO., must be smaller than or equal to 50.');
-        }
-        if (!is_null($mobii_race_id) && (mb_strlen($mobii_race_id) < 0)) {
-            throw new \InvalidArgumentException('invalid length for $mobii_race_id when calling EventDTO., must be bigger than or equal to 0.');
-        }
-
-        $this->container['mobii_race_id'] = $mobii_race_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets calendar_type
-     *
-     * @return mixed|null
-     */
-    public function getCalendarType()
-    {
-        return $this->container['calendar_type'];
-    }
-
-    /**
-     * Sets calendar_type
-     *
-     * @param mixed|null $calendar_type Product/component used to visualise the calendar listing.
-     *
-     * @return self
-     */
-    public function setCalendarType($calendar_type)
-    {
-        if (is_null($calendar_type)) {
-            array_push($this->openAPINullablesSetToNull, 'calendar_type');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('calendar_type', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        if (!is_null($calendar_type) && (mb_strlen($calendar_type) > 200)) {
-            throw new \InvalidArgumentException('invalid length for $calendar_type when calling EventDTO., must be smaller than or equal to 200.');
-        }
-        if (!is_null($calendar_type) && (mb_strlen($calendar_type) < 0)) {
-            throw new \InvalidArgumentException('invalid length for $calendar_type when calling EventDTO., must be bigger than or equal to 0.');
-        }
-
-        $this->container['calendar_type'] = $calendar_type;
-
-        return $this;
-    }
-
-    /**
      * Gets csa_membership_required
      *
      * @return mixed
@@ -2026,6 +1824,40 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets sessions_enabled
+     *
+     * @return mixed|null
+     */
+    public function getSessionsEnabled()
+    {
+        return $this->container['sessions_enabled'];
+    }
+
+    /**
+     * Sets sessions_enabled
+     *
+     * @param mixed|null $sessions_enabled Split the programme into sessions on each day (E19). Turning it on puts every programme item in no session into the event's first session, which is created on the event's first day if the event has none. Omitted on a full update keeps the stored value; omitted on create means false.
+     *
+     * @return self
+     */
+    public function setSessionsEnabled($sessions_enabled)
+    {
+        if (is_null($sessions_enabled)) {
+            array_push($this->openAPINullablesSetToNull, 'sessions_enabled');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('sessions_enabled', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['sessions_enabled'] = $sessions_enabled;
+
+        return $this;
+    }
+
+    /**
      * Gets resolved_day_license_product
      *
      * @return \Idealogic\RegistrationAPI\Model\ProductDTO|null
@@ -2082,40 +1914,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['age_calculation_date'] = $age_calculation_date;
-
-        return $this;
-    }
-
-    /**
-     * Gets form_id
-     *
-     * @return mixed|null
-     */
-    public function getFormId()
-    {
-        return $this->container['form_id'];
-    }
-
-    /**
-     * Sets form_id
-     *
-     * @param mixed|null $form_id Set the Person questionnaire form to be used during registration. If set it overrides the value set in the Series.
-     *
-     * @return self
-     */
-    public function setFormId($form_id)
-    {
-        if (is_null($form_id)) {
-            array_push($this->openAPINullablesSetToNull, 'form_id');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('form_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['form_id'] = $form_id;
 
         return $this;
     }
@@ -2639,6 +2437,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
      * Gets product_default
      *
      * @return \Idealogic\RegistrationAPI\Model\ProductDTO|null
+     * @deprecated
      */
     public function getProductDefault()
     {
@@ -2651,6 +2450,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
      * @param \Idealogic\RegistrationAPI\Model\ProductDTO|null $product_default The default Product to apply when entering for the event. If set it overrides the value set in the Series.
      *
      * @return self
+     * @deprecated
      */
     public function setProductDefault($product_default)
     {
@@ -2666,6 +2466,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
      * Gets product_non_affiliated
      *
      * @return \Idealogic\RegistrationAPI\Model\ProductDTO|null
+     * @deprecated
      */
     public function getProductNonAffiliated()
     {
@@ -2678,6 +2479,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
      * @param \Idealogic\RegistrationAPI\Model\ProductDTO|null $product_non_affiliated The product an entry is priced on when no affiliation verified it. The default for the event's categories; a category's own takes precedence. Read back with its id and name.
      *
      * @return self
+     * @deprecated
      */
     public function setProductNonAffiliated($product_non_affiliated)
     {
@@ -2693,6 +2495,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
      * Gets product_number_add
      *
      * @return \Idealogic\RegistrationAPI\Model\ProductDTO|null
+     * @deprecated
      */
     public function getProductNumberAdd()
     {
@@ -2705,6 +2508,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
      * @param \Idealogic\RegistrationAPI\Model\ProductDTO|null $product_number_add The product to use when adding an additional number. If set it overrides the value set in the Series.
      *
      * @return self
+     * @deprecated
      */
     public function setProductNumberAdd($product_number_add)
     {
@@ -2720,6 +2524,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
      * Gets product_number_first
      *
      * @return \Idealogic\RegistrationAPI\Model\ProductDTO|null
+     * @deprecated
      */
     public function getProductNumberFirst()
     {
@@ -2732,6 +2537,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
      * @param \Idealogic\RegistrationAPI\Model\ProductDTO|null $product_number_first The product to use when adding the first number. If set it overrides the value set in the Series.
      *
      * @return self
+     * @deprecated
      */
     public function setProductNumberFirst($product_number_first)
     {
@@ -2747,6 +2553,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
      * Gets product_tag_add
      *
      * @return \Idealogic\RegistrationAPI\Model\ProductDTO|null
+     * @deprecated
      */
     public function getProductTagAdd()
     {
@@ -2759,6 +2566,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
      * @param \Idealogic\RegistrationAPI\Model\ProductDTO|null $product_tag_add The product to use when adding an additional tag. If set it overrides the value set in the Series.
      *
      * @return self
+     * @deprecated
      */
     public function setProductTagAdd($product_tag_add)
     {
@@ -2774,6 +2582,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
      * Gets product_tag_first
      *
      * @return \Idealogic\RegistrationAPI\Model\ProductDTO|null
+     * @deprecated
      */
     public function getProductTagFirst()
     {
@@ -2786,6 +2595,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
      * @param \Idealogic\RegistrationAPI\Model\ProductDTO|null $product_tag_first The product to use when adding the first tag. If set it overrides the value set in the Series.
      *
      * @return self
+     * @deprecated
      */
     public function setProductTagFirst($product_tag_first)
     {
@@ -2801,6 +2611,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
      * Gets product_day_license
      *
      * @return \Idealogic\RegistrationAPI\Model\ProductDTO|null
+     * @deprecated
      */
     public function getProductDayLicense()
     {
@@ -2813,6 +2624,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
      * @param \Idealogic\RegistrationAPI\Model\ProductDTO|null $product_day_license The product billed for a CSA day licence. If set it overrides the value set in the Series.
      *
      * @return self
+     * @deprecated
      */
     public function setProductDayLicense($product_day_license)
     {

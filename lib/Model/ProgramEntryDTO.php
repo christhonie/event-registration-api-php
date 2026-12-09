@@ -68,7 +68,8 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'date_time' => 'mixed',
         'next' => '\Idealogic\RegistrationAPI\Model\ProgramEntryDTO',
         'prev' => '\Idealogic\RegistrationAPI\Model\ProgramEntryDTO',
-        'event' => '\Idealogic\RegistrationAPI\Model\EventDTO'
+        'event' => '\Idealogic\RegistrationAPI\Model\EventDTO',
+        'program_session' => '\Idealogic\RegistrationAPI\Model\ProgramEntrySession'
     ];
 
     /**
@@ -89,7 +90,8 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'date_time' => 'date-time',
         'next' => null,
         'prev' => null,
-        'event' => null
+        'event' => null,
+        'program_session' => null
     ];
 
     /**
@@ -108,7 +110,8 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'date_time' => true,
         'next' => false,
         'prev' => false,
-        'event' => false
+        'event' => false,
+        'program_session' => false
     ];
 
     /**
@@ -207,7 +210,8 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'date_time' => 'dateTime',
         'next' => 'next',
         'prev' => 'prev',
-        'event' => 'event'
+        'event' => 'event',
+        'program_session' => 'programSession'
     ];
 
     /**
@@ -226,7 +230,8 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'date_time' => 'setDateTime',
         'next' => 'setNext',
         'prev' => 'setPrev',
-        'event' => 'setEvent'
+        'event' => 'setEvent',
+        'program_session' => 'setProgramSession'
     ];
 
     /**
@@ -245,7 +250,8 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'date_time' => 'getDateTime',
         'next' => 'getNext',
         'prev' => 'getPrev',
-        'event' => 'getEvent'
+        'event' => 'getEvent',
+        'program_session' => 'getProgramSession'
     ];
 
     /**
@@ -335,6 +341,7 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('next', $data ?? [], null);
         $this->setIfExists('prev', $data ?? [], null);
         $this->setIfExists('event', $data ?? [], null);
+        $this->setIfExists('program_session', $data ?? [], null);
     }
 
     /**
@@ -768,6 +775,33 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable event cannot be null');
         }
         $this->container['event'] = $event;
+
+        return $this;
+    }
+
+    /**
+     * Gets program_session
+     *
+     * @return \Idealogic\RegistrationAPI\Model\ProgramEntrySession|null
+     */
+    public function getProgramSession()
+    {
+        return $this->container['program_session'];
+    }
+
+    /**
+     * Sets program_session
+     *
+     * @param \Idealogic\RegistrationAPI\Model\ProgramEntrySession|null $program_session The session the item is in, or null. On a write only id is read, and the session must belong to the item's event. Omitted on a full or partial update keeps the stored session; null takes the item out of its session.
+     *
+     * @return self
+     */
+    public function setProgramSession($program_session)
+    {
+        if (is_null($program_session)) {
+            throw new \InvalidArgumentException('non-nullable program_session cannot be null');
+        }
+        $this->container['program_session'] = $program_session;
 
         return $this;
     }
