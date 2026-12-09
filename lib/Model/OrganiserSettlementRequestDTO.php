@@ -883,7 +883,7 @@ class OrganiserSettlementRequestDTO implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets category
      *
-     * @param mixed|null $category category
+     * @param mixed|null $category A payment on the organiser's behalf (ON_BEHALF): the expense category it falls under in the organiser's books. Required for ON_BEHALF, refused as error.onbehalfcategory without one; ignored for the other kinds.
      *
      * @return self
      */
