@@ -14,6 +14,8 @@ Name | Type | Description | Notes
 **country** | **mixed** |  | [optional]
 **latitude** | **float** |  | [optional]
 **longitude** | **float** |  | [optional]
+**place_id** | **mixed** | Google place id the venue was filled from by the address search (GET /api/address/places/{placeId}). The Basics page shows a Verified address mark while it is set. Saving a change to an address field without a new place id clears it; the coordinates and the map picture are kept. Contract for a partial update: send placeId only with the venue fields of a place just chosen in the address search, never as a value echoed from the event as read. A placeId in a PATCH vouches for the address fields it comes with, even when it is the place already stored, so those fields keep the Verified mark; a form that sends back the stored placeId with fields typed by hand would keep the mark on an address Google never gave. Send null to clear it. A full update (PUT) carries the stored place along and keeps it only while no address field changes. | [optional]
+**map_zoom** | **mixed** | Google map zoom of the event&#39;s map picture, 0 (the world) to 21 (a building). Saving a venue with coordinates draws the picture at this zoom, served at GET /api/public/events/{id}/map.png; with none set, the default zoom. Outside 0 to 21 the save is refused with 400 and error.mapZoomInvalid. | [optional]
 **contact_email** | **mixed** |  | [optional]
 **contact_name** | **mixed** |  | [optional]
 **contact_url** | **mixed** |  | [optional]

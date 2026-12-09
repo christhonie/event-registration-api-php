@@ -121,6 +121,8 @@ Class | Method | HTTP request | Description
 - [AcceptOnAccountRequestDTO](docs/Model/AcceptOnAccountRequestDTO.md)
 - [AccessUpgradeRequest](docs/Model/AccessUpgradeRequest.md)
 - [AccessUpgradeResponse](docs/Model/AccessUpgradeResponse.md)
+- [AddressSearchStatusDTO](docs/Model/AddressSearchStatusDTO.md)
+- [AddressSuggestionDTO](docs/Model/AddressSuggestionDTO.md)
 - [Adjustment](docs/Model/Adjustment.md)
 - [Adjustments](docs/Model/Adjustments.md)
 - [AffiliateCriteriaDTO](docs/Model/AffiliateCriteriaDTO.md)
@@ -143,6 +145,7 @@ Class | Method | HTTP request | Description
 - [AffiliationStatusChangeDTO](docs/Model/AffiliationStatusChangeDTO.md)
 - [AffiliationTotalsDTO](docs/Model/AffiliationTotalsDTO.md)
 - [AssignableNumbersDTO](docs/Model/AssignableNumbersDTO.md)
+- [Attribution](docs/Model/Attribution.md)
 - [AutoAssignResultDTO](docs/Model/AutoAssignResultDTO.md)
 - [BankingDetailsDTO](docs/Model/BankingDetailsDTO.md)
 - [BarcodeDTO](docs/Model/BarcodeDTO.md)
@@ -470,6 +473,7 @@ Class | Method | HTTP request | Description
 - [UnresolvedEp](docs/Model/UnresolvedEp.md)
 - [UserAccessibleOrgDTO](docs/Model/UserAccessibleOrgDTO.md)
 - [ValidVariablesResponse](docs/Model/ValidVariablesResponse.md)
+- [VenuePlaceDTO](docs/Model/VenuePlaceDTO.md)
 - [WordpressPaymentCallbackDTO](docs/Model/WordpressPaymentCallbackDTO.md)
 
 ## Authorization

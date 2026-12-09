@@ -69,6 +69,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'country' => 'mixed',
         'latitude' => 'float',
         'longitude' => 'float',
+        'place_id' => 'mixed',
+        'map_zoom' => 'mixed',
         'contact_email' => 'mixed',
         'contact_name' => 'mixed',
         'contact_url' => 'mixed',
@@ -144,6 +146,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'country' => null,
         'latitude' => null,
         'longitude' => null,
+        'place_id' => null,
+        'map_zoom' => 'int32',
         'contact_email' => null,
         'contact_name' => null,
         'contact_url' => null,
@@ -217,6 +221,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'country' => true,
         'latitude' => false,
         'longitude' => false,
+        'place_id' => true,
+        'map_zoom' => true,
         'contact_email' => true,
         'contact_name' => true,
         'contact_url' => true,
@@ -370,6 +376,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'country' => 'country',
         'latitude' => 'latitude',
         'longitude' => 'longitude',
+        'place_id' => 'placeId',
+        'map_zoom' => 'mapZoom',
         'contact_email' => 'contactEmail',
         'contact_name' => 'contactName',
         'contact_url' => 'contactURL',
@@ -443,6 +451,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'country' => 'setCountry',
         'latitude' => 'setLatitude',
         'longitude' => 'setLongitude',
+        'place_id' => 'setPlaceId',
+        'map_zoom' => 'setMapZoom',
         'contact_email' => 'setContactEmail',
         'contact_name' => 'setContactName',
         'contact_url' => 'setContactUrl',
@@ -516,6 +526,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'country' => 'getCountry',
         'latitude' => 'getLatitude',
         'longitude' => 'getLongitude',
+        'place_id' => 'getPlaceId',
+        'map_zoom' => 'getMapZoom',
         'contact_email' => 'getContactEmail',
         'contact_name' => 'getContactName',
         'contact_url' => 'getContactUrl',
@@ -712,6 +724,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('country', $data ?? [], null);
         $this->setIfExists('latitude', $data ?? [], null);
         $this->setIfExists('longitude', $data ?? [], null);
+        $this->setIfExists('place_id', $data ?? [], null);
+        $this->setIfExists('map_zoom', $data ?? [], null);
         $this->setIfExists('contact_email', $data ?? [], null);
         $this->setIfExists('contact_name', $data ?? [], null);
         $this->setIfExists('contact_url', $data ?? [], null);
@@ -853,6 +867,22 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (!is_null($this->container['country']) && (mb_strlen($this->container['country']) < 0)) {
             $invalidProperties[] = "invalid value for 'country', the character length must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['place_id']) && (mb_strlen($this->container['place_id']) > 300)) {
+            $invalidProperties[] = "invalid value for 'place_id', the character length must be smaller than or equal to 300.";
+        }
+
+        if (!is_null($this->container['place_id']) && (mb_strlen($this->container['place_id']) < 0)) {
+            $invalidProperties[] = "invalid value for 'place_id', the character length must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['map_zoom']) && ($this->container['map_zoom'] > 21)) {
+            $invalidProperties[] = "invalid value for 'map_zoom', must be smaller than or equal to 21.";
+        }
+
+        if (!is_null($this->container['map_zoom']) && ($this->container['map_zoom'] < 0)) {
+            $invalidProperties[] = "invalid value for 'map_zoom', must be bigger than or equal to 0.";
         }
 
         if (!is_null($this->container['contact_email']) && (mb_strlen($this->container['contact_email']) > 100)) {
@@ -1384,6 +1414,89 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable longitude cannot be null');
         }
         $this->container['longitude'] = $longitude;
+
+        return $this;
+    }
+
+    /**
+     * Gets place_id
+     *
+     * @return mixed|null
+     */
+    public function getPlaceId()
+    {
+        return $this->container['place_id'];
+    }
+
+    /**
+     * Sets place_id
+     *
+     * @param mixed|null $place_id Google place id the venue was filled from by the address search (GET /api/address/places/{placeId}). The Basics page shows a Verified address mark while it is set. Saving a change to an address field without a new place id clears it; the coordinates and the map picture are kept. Contract for a partial update: send placeId only with the venue fields of a place just chosen in the address search, never as a value echoed from the event as read. A placeId in a PATCH vouches for the address fields it comes with, even when it is the place already stored, so those fields keep the Verified mark; a form that sends back the stored placeId with fields typed by hand would keep the mark on an address Google never gave. Send null to clear it. A full update (PUT) carries the stored place along and keeps it only while no address field changes.
+     *
+     * @return self
+     */
+    public function setPlaceId($place_id)
+    {
+        if (is_null($place_id)) {
+            array_push($this->openAPINullablesSetToNull, 'place_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('place_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($place_id) && (mb_strlen($place_id) > 300)) {
+            throw new \InvalidArgumentException('invalid length for $place_id when calling EventDTO., must be smaller than or equal to 300.');
+        }
+        if (!is_null($place_id) && (mb_strlen($place_id) < 0)) {
+            throw new \InvalidArgumentException('invalid length for $place_id when calling EventDTO., must be bigger than or equal to 0.');
+        }
+
+        $this->container['place_id'] = $place_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets map_zoom
+     *
+     * @return mixed|null
+     */
+    public function getMapZoom()
+    {
+        return $this->container['map_zoom'];
+    }
+
+    /**
+     * Sets map_zoom
+     *
+     * @param mixed|null $map_zoom Google map zoom of the event's map picture, 0 (the world) to 21 (a building). Saving a venue with coordinates draws the picture at this zoom, served at GET /api/public/events/{id}/map.png; with none set, the default zoom. Outside 0 to 21 the save is refused with 400 and error.mapZoomInvalid.
+     *
+     * @return self
+     */
+    public function setMapZoom($map_zoom)
+    {
+        if (is_null($map_zoom)) {
+            array_push($this->openAPINullablesSetToNull, 'map_zoom');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('map_zoom', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+
+        if (!is_null($map_zoom) && ($map_zoom > 21)) {
+            throw new \InvalidArgumentException('invalid value for $map_zoom when calling EventDTO., must be smaller than or equal to 21.');
+        }
+        if (!is_null($map_zoom) && ($map_zoom < 0)) {
+            throw new \InvalidArgumentException('invalid value for $map_zoom when calling EventDTO., must be bigger than or equal to 0.');
+        }
+
+        $this->container['map_zoom'] = $map_zoom;
 
         return $this;
     }
