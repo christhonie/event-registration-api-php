@@ -69,7 +69,8 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'next' => '\Idealogic\RegistrationAPI\Model\ProgramEntryDTO',
         'prev' => '\Idealogic\RegistrationAPI\Model\ProgramEntryDTO',
         'event' => '\Idealogic\RegistrationAPI\Model\EventDTO',
-        'program_session' => '\Idealogic\RegistrationAPI\Model\ProgramEntrySession'
+        'program_session' => '\Idealogic\RegistrationAPI\Model\ProgramEntrySession',
+        'races' => 'mixed'
     ];
 
     /**
@@ -91,7 +92,8 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'next' => null,
         'prev' => null,
         'event' => null,
-        'program_session' => null
+        'program_session' => null,
+        'races' => null
     ];
 
     /**
@@ -111,7 +113,8 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'next' => false,
         'prev' => false,
         'event' => false,
-        'program_session' => false
+        'program_session' => false,
+        'races' => true
     ];
 
     /**
@@ -211,7 +214,8 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'next' => 'next',
         'prev' => 'prev',
         'event' => 'event',
-        'program_session' => 'programSession'
+        'program_session' => 'programSession',
+        'races' => 'races'
     ];
 
     /**
@@ -231,7 +235,8 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'next' => 'setNext',
         'prev' => 'setPrev',
         'event' => 'setEvent',
-        'program_session' => 'setProgramSession'
+        'program_session' => 'setProgramSession',
+        'races' => 'setRaces'
     ];
 
     /**
@@ -251,7 +256,8 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'next' => 'getNext',
         'prev' => 'getPrev',
         'event' => 'getEvent',
-        'program_session' => 'getProgramSession'
+        'program_session' => 'getProgramSession',
+        'races' => 'getRaces'
     ];
 
     /**
@@ -299,6 +305,7 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     public const TYPE_INTERVAL = 'INTERVAL';
     public const TYPE_PRIZE_GIVING = 'PRIZE_GIVING';
     public const TYPE_CLOSE_OF_DAY = 'CLOSE_OF_DAY';
+    public const TYPE_PRACTICE = 'PRACTICE';
 
     /**
      * Gets allowable values of the enum
@@ -312,6 +319,7 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             self::TYPE_INTERVAL,
             self::TYPE_PRIZE_GIVING,
             self::TYPE_CLOSE_OF_DAY,
+            self::TYPE_PRACTICE,
         ];
     }
 
@@ -342,6 +350,7 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('prev', $data ?? [], null);
         $this->setIfExists('event', $data ?? [], null);
         $this->setIfExists('program_session', $data ?? [], null);
+        $this->setIfExists('races', $data ?? [], null);
     }
 
     /**
@@ -497,7 +506,7 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets type
      *
-     * @param mixed $type type
+     * @param mixed $type EVENT starts races and is numbered; INTERVAL (shown as Break), PRIZE_GIVING, CLOSE_OF_DAY and PRACTICE are not races and are not numbered.
      *
      * @return self
      */
@@ -802,6 +811,40 @@ class ProgramEntryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable program_session cannot be null');
         }
         $this->container['program_session'] = $program_session;
+
+        return $this;
+    }
+
+    /**
+     * Gets races
+     *
+     * @return mixed|null
+     */
+    public function getRaces()
+    {
+        return $this->container['races'];
+    }
+
+    /**
+     * Sets races
+     *
+     * @param mixed|null $races The races the item starts, with category, race type code and entries; several races here start together and are judged separately. Filled on GET; empty on an item that is not a race. Ignored on write.
+     *
+     * @return self
+     */
+    public function setRaces($races)
+    {
+        if (is_null($races)) {
+            array_push($this->openAPINullablesSetToNull, 'races');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('races', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['races'] = $races;
 
         return $this;
     }

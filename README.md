@@ -362,6 +362,7 @@ Class | Method | HTTP request | Description
 - [Product](docs/Model/Product.md)
 - [ProductDTO](docs/Model/ProductDTO.md)
 - [ProgramEntryDTO](docs/Model/ProgramEntryDTO.md)
+- [ProgramEntryRaceDTO](docs/Model/ProgramEntryRaceDTO.md)
 - [ProgramEntrySession](docs/Model/ProgramEntrySession.md)
 - [ProgramSessionDTO](docs/Model/ProgramSessionDTO.md)
 - [ProgressiveMatchRequest](docs/Model/ProgressiveMatchRequest.md)
