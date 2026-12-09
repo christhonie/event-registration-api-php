@@ -102,7 +102,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'registration_hard_closes_at' => 'mixed',
         'lifecycle_stage' => 'mixed',
         'source_registration_system' => '\Idealogic\RegistrationAPI\Model\RegistrationSystemDTO',
-        'timing_provider' => 'mixed',
         'number_type' => '\Idealogic\RegistrationAPI\Model\NumberTypeDTO',
         'tag_type' => '\Idealogic\RegistrationAPI\Model\TagTypeDTO',
         'series' => '\Idealogic\RegistrationAPI\Model\SeriesDTO',
@@ -177,7 +176,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'registration_hard_closes_at' => 'date-time',
         'lifecycle_stage' => null,
         'source_registration_system' => null,
-        'timing_provider' => null,
         'number_type' => null,
         'tag_type' => null,
         'series' => null,
@@ -250,7 +248,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'registration_hard_closes_at' => true,
         'lifecycle_stage' => true,
         'source_registration_system' => false,
-        'timing_provider' => true,
         'number_type' => false,
         'tag_type' => false,
         'series' => false,
@@ -403,7 +400,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'registration_hard_closes_at' => 'registrationHardClosesAt',
         'lifecycle_stage' => 'lifecycleStage',
         'source_registration_system' => 'sourceRegistrationSystem',
-        'timing_provider' => 'timingProvider',
         'number_type' => 'numberType',
         'tag_type' => 'tagType',
         'series' => 'series',
@@ -476,7 +472,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'registration_hard_closes_at' => 'setRegistrationHardClosesAt',
         'lifecycle_stage' => 'setLifecycleStage',
         'source_registration_system' => 'setSourceRegistrationSystem',
-        'timing_provider' => 'setTimingProvider',
         'number_type' => 'setNumberType',
         'tag_type' => 'setTagType',
         'series' => 'setSeries',
@@ -549,7 +544,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'registration_hard_closes_at' => 'getRegistrationHardClosesAt',
         'lifecycle_stage' => 'getLifecycleStage',
         'source_registration_system' => 'getSourceRegistrationSystem',
-        'timing_provider' => 'getTimingProvider',
         'number_type' => 'getNumberType',
         'tag_type' => 'getTagType',
         'series' => 'getSeries',
@@ -627,7 +621,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     public const LIFECYCLE_STAGE_CLOSED = 'CLOSED';
     public const LIFECYCLE_STAGE_IN_PROGRESS = 'IN_PROGRESS';
     public const LIFECYCLE_STAGE_COMPLETED = 'COMPLETED';
-    public const TIMING_PROVIDER_RACEDAY_SCORING = 'RACEDAY_SCORING';
 
     /**
      * Gets allowable values of the enum
@@ -672,18 +665,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             self::LIFECYCLE_STAGE_CLOSED,
             self::LIFECYCLE_STAGE_IN_PROGRESS,
             self::LIFECYCLE_STAGE_COMPLETED,
-        ];
-    }
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getTimingProviderAllowableValues()
-    {
-        return [
-            self::TIMING_PROVIDER_RACEDAY_SCORING,
         ];
     }
 
@@ -745,7 +726,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('registration_hard_closes_at', $data ?? [], null);
         $this->setIfExists('lifecycle_stage', $data ?? [], null);
         $this->setIfExists('source_registration_system', $data ?? [], null);
-        $this->setIfExists('timing_provider', $data ?? [], null);
         $this->setIfExists('number_type', $data ?? [], null);
         $this->setIfExists('tag_type', $data ?? [], null);
         $this->setIfExists('series', $data ?? [], null);
@@ -986,15 +966,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'lifecycle_stage', must be one of '%s'",
                 $this->container['lifecycle_stage'],
-                implode("', '", $allowedValues)
-            );
-        }
-
-        $allowedValues = $this->getTimingProviderAllowableValues();
-        if (!is_null($this->container['timing_provider']) && !in_array($this->container['timing_provider'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'timing_provider', must be one of '%s'",
-                $this->container['timing_provider'],
                 implode("', '", $allowedValues)
             );
         }
@@ -2319,7 +2290,7 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets preferred_timing_identifier_locked_at
      *
-     * @param mixed|null $preferred_timing_identifier_locked_at When the first timing export locked preferredTimingIdentifier. Once set, an update that changes the identifier is refused with 409; POST /api/events/{id}/timing-identifier/override changes it with a reason and keeps the lock and this date. Set only by the export; ignored on write.
+     * @param mixed|null $preferred_timing_identifier_locked_at First-export timestamp; UI gates preferredTimingIdentifier as read-only-with-override after this is set.
      *
      * @return self
      */
@@ -2543,50 +2514,6 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable source_registration_system cannot be null');
         }
         $this->container['source_registration_system'] = $source_registration_system;
-
-        return $this;
-    }
-
-    /**
-     * Gets timing_provider
-     *
-     * @return mixed|null
-     */
-    public function getTimingProvider()
-    {
-        return $this->container['timing_provider'];
-    }
-
-    /**
-     * Sets timing_provider
-     *
-     * @param mixed|null $timing_provider The company or system that times the event (E16). Optional: send null to clear it (on a partial update, only when named).
-     *
-     * @return self
-     */
-    public function setTimingProvider($timing_provider)
-    {
-        if (is_null($timing_provider)) {
-            array_push($this->openAPINullablesSetToNull, 'timing_provider');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('timing_provider', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $allowedValues = $this->getTimingProviderAllowableValues();
-        if (!is_null($timing_provider) && !in_array($timing_provider, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'timing_provider', must be one of '%s'",
-                    $timing_provider,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
-        $this->container['timing_provider'] = $timing_provider;
 
         return $this;
     }

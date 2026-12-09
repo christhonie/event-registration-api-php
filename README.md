@@ -442,7 +442,6 @@ Class | Method | HTTP request | Description
 - [TagTypeDTO](docs/Model/TagTypeDTO.md)
 - [TemplateMapping](docs/Model/TemplateMapping.md)
 - [TestDTO](docs/Model/TestDTO.md)
-- [TimingIdentifierOverrideDTO](docs/Model/TimingIdentifierOverrideDTO.md)
 - [Total](docs/Model/Total.md)
 - [TristateFlagDTO](docs/Model/TristateFlagDTO.md)
 - [UnfitNumber](docs/Model/UnfitNumber.md)
