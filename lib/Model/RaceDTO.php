@@ -74,7 +74,8 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'event_race_type' => '\Idealogic\RegistrationAPI\Model\EventRaceTypeDTO',
         'course' => '\Idealogic\RegistrationAPI\Model\CourseDTO',
         'event_category' => '\Idealogic\RegistrationAPI\Model\EventCategoryDTO',
-        'config' => '\Idealogic\RegistrationAPI\Model\RaceTypeConfigDTO'
+        'config' => '\Idealogic\RegistrationAPI\Model\RaceTypeConfigDTO',
+        'moved' => 'mixed'
     ];
 
     /**
@@ -101,7 +102,8 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'event_race_type' => null,
         'course' => null,
         'event_category' => null,
-        'config' => null
+        'config' => null,
+        'moved' => 'int64'
     ];
 
     /**
@@ -126,7 +128,8 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'event_race_type' => false,
         'course' => false,
         'event_category' => false,
-        'config' => false
+        'config' => false,
+        'moved' => true
     ];
 
     /**
@@ -231,7 +234,8 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'event_race_type' => 'eventRaceType',
         'course' => 'course',
         'event_category' => 'eventCategory',
-        'config' => 'config'
+        'config' => 'config',
+        'moved' => 'moved'
     ];
 
     /**
@@ -256,7 +260,8 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'event_race_type' => 'setEventRaceType',
         'course' => 'setCourse',
         'event_category' => 'setEventCategory',
-        'config' => 'setConfig'
+        'config' => 'setConfig',
+        'moved' => 'setMoved'
     ];
 
     /**
@@ -281,7 +286,8 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'event_race_type' => 'getEventRaceType',
         'course' => 'getCourse',
         'event_category' => 'getEventCategory',
-        'config' => 'getConfig'
+        'config' => 'getConfig',
+        'moved' => 'getMoved'
     ];
 
     /**
@@ -379,6 +385,7 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('course', $data ?? [], null);
         $this->setIfExists('event_category', $data ?? [], null);
         $this->setIfExists('config', $data ?? [], null);
+        $this->setIfExists('moved', $data ?? [], null);
     }
 
     /**
@@ -1020,6 +1027,40 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable config cannot be null');
         }
         $this->container['config'] = $config;
+
+        return $this;
+    }
+
+    /**
+     * Gets moved
+     *
+     * @return mixed|null
+     */
+    public function getMoved()
+    {
+        return $this->container['moved'];
+    }
+
+    /**
+     * Sets moved
+     *
+     * @param mixed|null $moved Set only in the response to adding a race: how many participants moved to another start group when the race was added (ADO #2554).
+     *
+     * @return self
+     */
+    public function setMoved($moved)
+    {
+        if (is_null($moved)) {
+            array_push($this->openAPINullablesSetToNull, 'moved');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('moved', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['moved'] = $moved;
 
         return $this;
     }

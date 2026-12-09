@@ -21,5 +21,6 @@ Name | Type | Description | Notes
 **course** | [**\Idealogic\RegistrationAPI\Model\CourseDTO**](CourseDTO.md) |  |
 **event_category** | [**\Idealogic\RegistrationAPI\Model\EventCategoryDTO**](EventCategoryDTO.md) |  |
 **config** | [**\Idealogic\RegistrationAPI\Model\RaceTypeConfigDTO**](RaceTypeConfigDTO.md) | The configuration to be used for this race | [optional]
+**moved** | **mixed** | Set only in the response to adding a race: how many participants moved to another start group when the race was added (ADO #2554). | [optional] [readonly]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

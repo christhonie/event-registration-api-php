@@ -96,6 +96,11 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'custom_list3_name' => 'mixed',
         'preferred_timing_identifier' => 'mixed',
         'preferred_timing_identifier_locked_at' => 'mixed',
+        'published_at' => 'mixed',
+        'registration_opens_at' => 'mixed',
+        'registration_closes_at' => 'mixed',
+        'registration_hard_closes_at' => 'mixed',
+        'lifecycle_stage' => 'mixed',
         'source_registration_system' => '\Idealogic\RegistrationAPI\Model\RegistrationSystemDTO',
         'number_type' => '\Idealogic\RegistrationAPI\Model\NumberTypeDTO',
         'tag_type' => '\Idealogic\RegistrationAPI\Model\TagTypeDTO',
@@ -165,6 +170,11 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'custom_list3_name' => null,
         'preferred_timing_identifier' => null,
         'preferred_timing_identifier_locked_at' => 'date-time',
+        'published_at' => 'date-time',
+        'registration_opens_at' => 'date-time',
+        'registration_closes_at' => 'date-time',
+        'registration_hard_closes_at' => 'date-time',
+        'lifecycle_stage' => null,
         'source_registration_system' => null,
         'number_type' => null,
         'tag_type' => null,
@@ -232,6 +242,11 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'custom_list3_name' => true,
         'preferred_timing_identifier' => true,
         'preferred_timing_identifier_locked_at' => true,
+        'published_at' => true,
+        'registration_opens_at' => true,
+        'registration_closes_at' => true,
+        'registration_hard_closes_at' => true,
+        'lifecycle_stage' => true,
         'source_registration_system' => false,
         'number_type' => false,
         'tag_type' => false,
@@ -379,6 +394,11 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'custom_list3_name' => 'customList3Name',
         'preferred_timing_identifier' => 'preferredTimingIdentifier',
         'preferred_timing_identifier_locked_at' => 'preferredTimingIdentifierLockedAt',
+        'published_at' => 'publishedAt',
+        'registration_opens_at' => 'registrationOpensAt',
+        'registration_closes_at' => 'registrationClosesAt',
+        'registration_hard_closes_at' => 'registrationHardClosesAt',
+        'lifecycle_stage' => 'lifecycleStage',
         'source_registration_system' => 'sourceRegistrationSystem',
         'number_type' => 'numberType',
         'tag_type' => 'tagType',
@@ -446,6 +466,11 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'custom_list3_name' => 'setCustomList3Name',
         'preferred_timing_identifier' => 'setPreferredTimingIdentifier',
         'preferred_timing_identifier_locked_at' => 'setPreferredTimingIdentifierLockedAt',
+        'published_at' => 'setPublishedAt',
+        'registration_opens_at' => 'setRegistrationOpensAt',
+        'registration_closes_at' => 'setRegistrationClosesAt',
+        'registration_hard_closes_at' => 'setRegistrationHardClosesAt',
+        'lifecycle_stage' => 'setLifecycleStage',
         'source_registration_system' => 'setSourceRegistrationSystem',
         'number_type' => 'setNumberType',
         'tag_type' => 'setTagType',
@@ -513,6 +538,11 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'custom_list3_name' => 'getCustomList3Name',
         'preferred_timing_identifier' => 'getPreferredTimingIdentifier',
         'preferred_timing_identifier_locked_at' => 'getPreferredTimingIdentifierLockedAt',
+        'published_at' => 'getPublishedAt',
+        'registration_opens_at' => 'getRegistrationOpensAt',
+        'registration_closes_at' => 'getRegistrationClosesAt',
+        'registration_hard_closes_at' => 'getRegistrationHardClosesAt',
+        'lifecycle_stage' => 'getLifecycleStage',
         'source_registration_system' => 'getSourceRegistrationSystem',
         'number_type' => 'getNumberType',
         'tag_type' => 'getTagType',
@@ -585,6 +615,12 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     public const PREFERRED_TIMING_IDENTIFIER_PERSON_ID = 'PERSON_ID';
     public const PREFERRED_TIMING_IDENTIFIER_REGISTRATION_ID = 'REGISTRATION_ID';
     public const PREFERRED_TIMING_IDENTIFIER_EXTERNAL_PERSON_UID = 'EXTERNAL_PERSON_UID';
+    public const LIFECYCLE_STAGE_DRAFT = 'DRAFT';
+    public const LIFECYCLE_STAGE_PUBLISHED = 'PUBLISHED';
+    public const LIFECYCLE_STAGE_OPEN = 'OPEN';
+    public const LIFECYCLE_STAGE_CLOSED = 'CLOSED';
+    public const LIFECYCLE_STAGE_IN_PROGRESS = 'IN_PROGRESS';
+    public const LIFECYCLE_STAGE_COMPLETED = 'COMPLETED';
 
     /**
      * Gets allowable values of the enum
@@ -612,6 +648,23 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             self::PREFERRED_TIMING_IDENTIFIER_PERSON_ID,
             self::PREFERRED_TIMING_IDENTIFIER_REGISTRATION_ID,
             self::PREFERRED_TIMING_IDENTIFIER_EXTERNAL_PERSON_UID,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getLifecycleStageAllowableValues()
+    {
+        return [
+            self::LIFECYCLE_STAGE_DRAFT,
+            self::LIFECYCLE_STAGE_PUBLISHED,
+            self::LIFECYCLE_STAGE_OPEN,
+            self::LIFECYCLE_STAGE_CLOSED,
+            self::LIFECYCLE_STAGE_IN_PROGRESS,
+            self::LIFECYCLE_STAGE_COMPLETED,
         ];
     }
 
@@ -667,6 +720,11 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('custom_list3_name', $data ?? [], null);
         $this->setIfExists('preferred_timing_identifier', $data ?? [], null);
         $this->setIfExists('preferred_timing_identifier_locked_at', $data ?? [], null);
+        $this->setIfExists('published_at', $data ?? [], null);
+        $this->setIfExists('registration_opens_at', $data ?? [], null);
+        $this->setIfExists('registration_closes_at', $data ?? [], null);
+        $this->setIfExists('registration_hard_closes_at', $data ?? [], null);
+        $this->setIfExists('lifecycle_stage', $data ?? [], null);
         $this->setIfExists('source_registration_system', $data ?? [], null);
         $this->setIfExists('number_type', $data ?? [], null);
         $this->setIfExists('tag_type', $data ?? [], null);
@@ -899,6 +957,15 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'preferred_timing_identifier', must be one of '%s'",
                 $this->container['preferred_timing_identifier'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getLifecycleStageAllowableValues();
+        if (!is_null($this->container['lifecycle_stage']) && !in_array($this->container['lifecycle_stage'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'lifecycle_stage', must be one of '%s'",
+                $this->container['lifecycle_stage'],
                 implode("', '", $allowedValues)
             );
         }
@@ -2240,6 +2307,186 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['preferred_timing_identifier_locked_at'] = $preferred_timing_identifier_locked_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets published_at
+     *
+     * @return mixed|null
+     */
+    public function getPublishedAt()
+    {
+        return $this->container['published_at'];
+    }
+
+    /**
+     * Sets published_at
+     *
+     * @param mixed|null $published_at When the event becomes public. Null: a draft. Omitted on a full update keeps the stored value; sent as null clears it.
+     *
+     * @return self
+     */
+    public function setPublishedAt($published_at)
+    {
+        if (is_null($published_at)) {
+            array_push($this->openAPINullablesSetToNull, 'published_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('published_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['published_at'] = $published_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets registration_opens_at
+     *
+     * @return mixed|null
+     */
+    public function getRegistrationOpensAt()
+    {
+        return $this->container['registration_opens_at'];
+    }
+
+    /**
+     * Sets registration_opens_at
+     *
+     * @param mixed|null $registration_opens_at When entries are first accepted. Null: registration is not open, or not offered through this system. Not later than the event end. Omitted on a full update keeps the stored value; sent as null clears it.
+     *
+     * @return self
+     */
+    public function setRegistrationOpensAt($registration_opens_at)
+    {
+        if (is_null($registration_opens_at)) {
+            array_push($this->openAPINullablesSetToNull, 'registration_opens_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('registration_opens_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['registration_opens_at'] = $registration_opens_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets registration_closes_at
+     *
+     * @return mixed|null
+     */
+    public function getRegistrationClosesAt()
+    {
+        return $this->container['registration_closes_at'];
+    }
+
+    /**
+     * Sets registration_closes_at
+     *
+     * @param mixed|null $registration_closes_at When public registration ends. Null: it runs until the hard close. Not before registration opens, not after the hard close or the event end. Omitted on a full update keeps the stored value; sent as null clears it.
+     *
+     * @return self
+     */
+    public function setRegistrationClosesAt($registration_closes_at)
+    {
+        if (is_null($registration_closes_at)) {
+            array_push($this->openAPINullablesSetToNull, 'registration_closes_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('registration_closes_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['registration_closes_at'] = $registration_closes_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets registration_hard_closes_at
+     *
+     * @return mixed|null
+     */
+    public function getRegistrationHardClosesAt()
+    {
+        return $this->container['registration_hard_closes_at'];
+    }
+
+    /**
+     * Sets registration_hard_closes_at
+     *
+     * @param mixed|null $registration_hard_closes_at After this not even an override can enter. Null: the event start. May fall after the event start, for entries taken on the day, but not after the event end. Omitted on a full update keeps the stored value; sent as null clears it.
+     *
+     * @return self
+     */
+    public function setRegistrationHardClosesAt($registration_hard_closes_at)
+    {
+        if (is_null($registration_hard_closes_at)) {
+            array_push($this->openAPINullablesSetToNull, 'registration_hard_closes_at');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('registration_hard_closes_at', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['registration_hard_closes_at'] = $registration_hard_closes_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets lifecycle_stage
+     *
+     * @return mixed|null
+     */
+    public function getLifecycleStage()
+    {
+        return $this->container['lifecycle_stage'];
+    }
+
+    /**
+     * Sets lifecycle_stage
+     *
+     * @param mixed|null $lifecycle_stage Where the event stands, worked out by the service from the lifecycle dates and the event start and end: DRAFT, PUBLISHED, OPEN, CLOSED (by override only until the hard close), IN_PROGRESS, COMPLETED. Read-only; ignored on write.
+     *
+     * @return self
+     */
+    public function setLifecycleStage($lifecycle_stage)
+    {
+        if (is_null($lifecycle_stage)) {
+            array_push($this->openAPINullablesSetToNull, 'lifecycle_stage');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('lifecycle_stage', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = $this->getLifecycleStageAllowableValues();
+        if (!is_null($lifecycle_stage) && !in_array($lifecycle_stage, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'lifecycle_stage', must be one of '%s'",
+                    $lifecycle_stage,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['lifecycle_stage'] = $lifecycle_stage;
 
         return $this;
     }
