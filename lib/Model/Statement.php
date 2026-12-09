@@ -1,6 +1,6 @@
 <?php
 /**
- * ProcessingFee
+ * Statement
  *
  * PHP version 7.4
  *
@@ -33,7 +33,7 @@ use \ArrayAccess;
 use \Idealogic\RegistrationAPI\ObjectSerializer;
 
 /**
- * ProcessingFee Class Doc Comment
+ * Statement Class Doc Comment
  *
  * @category Class
  * @package  Idealogic\RegistrationAPI
@@ -41,7 +41,7 @@ use \Idealogic\RegistrationAPI\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class ProcessingFee implements ModelInterface, ArrayAccess, \JsonSerializable
+class Statement implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class ProcessingFee implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var string
       */
-    protected static $openAPIModelName = 'ProcessingFee';
+    protected static $openAPIModelName = 'Statement';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -58,11 +58,12 @@ class ProcessingFee implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'processor_id' => 'mixed',
-        'processor_name' => 'mixed',
-        'service_providers' => 'mixed',
-        'amount' => 'mixed',
-        'estimated' => 'mixed'
+        'income' => '\Idealogic\RegistrationAPI\Model\Income',
+        'expenses' => 'mixed',
+        'profit' => 'mixed',
+        'categories' => 'mixed',
+        'not_yet_invoiced' => 'mixed',
+        'updating' => 'mixed'
     ];
 
     /**
@@ -73,11 +74,12 @@ class ProcessingFee implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'processor_id' => 'int64',
-        'processor_name' => null,
-        'service_providers' => null,
-        'amount' => null,
-        'estimated' => null
+        'income' => null,
+        'expenses' => null,
+        'profit' => null,
+        'categories' => null,
+        'not_yet_invoiced' => null,
+        'updating' => null
     ];
 
     /**
@@ -86,11 +88,12 @@ class ProcessingFee implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'processor_id' => true,
-        'processor_name' => true,
-        'service_providers' => true,
-        'amount' => true,
-        'estimated' => true
+        'income' => false,
+        'expenses' => true,
+        'profit' => true,
+        'categories' => true,
+        'not_yet_invoiced' => true,
+        'updating' => true
     ];
 
     /**
@@ -179,11 +182,12 @@ class ProcessingFee implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'processor_id' => 'processorId',
-        'processor_name' => 'processorName',
-        'service_providers' => 'serviceProviders',
-        'amount' => 'amount',
-        'estimated' => 'estimated'
+        'income' => 'income',
+        'expenses' => 'expenses',
+        'profit' => 'profit',
+        'categories' => 'categories',
+        'not_yet_invoiced' => 'notYetInvoiced',
+        'updating' => 'updating'
     ];
 
     /**
@@ -192,11 +196,12 @@ class ProcessingFee implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'processor_id' => 'setProcessorId',
-        'processor_name' => 'setProcessorName',
-        'service_providers' => 'setServiceProviders',
-        'amount' => 'setAmount',
-        'estimated' => 'setEstimated'
+        'income' => 'setIncome',
+        'expenses' => 'setExpenses',
+        'profit' => 'setProfit',
+        'categories' => 'setCategories',
+        'not_yet_invoiced' => 'setNotYetInvoiced',
+        'updating' => 'setUpdating'
     ];
 
     /**
@@ -205,11 +210,12 @@ class ProcessingFee implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'processor_id' => 'getProcessorId',
-        'processor_name' => 'getProcessorName',
-        'service_providers' => 'getServiceProviders',
-        'amount' => 'getAmount',
-        'estimated' => 'getEstimated'
+        'income' => 'getIncome',
+        'expenses' => 'getExpenses',
+        'profit' => 'getProfit',
+        'categories' => 'getCategories',
+        'not_yet_invoiced' => 'getNotYetInvoiced',
+        'updating' => 'getUpdating'
     ];
 
     /**
@@ -269,11 +275,12 @@ class ProcessingFee implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(array $data = null)
     {
-        $this->setIfExists('processor_id', $data ?? [], null);
-        $this->setIfExists('processor_name', $data ?? [], null);
-        $this->setIfExists('service_providers', $data ?? [], null);
-        $this->setIfExists('amount', $data ?? [], null);
-        $this->setIfExists('estimated', $data ?? [], null);
+        $this->setIfExists('income', $data ?? [], null);
+        $this->setIfExists('expenses', $data ?? [], null);
+        $this->setIfExists('profit', $data ?? [], null);
+        $this->setIfExists('categories', $data ?? [], null);
+        $this->setIfExists('not_yet_invoiced', $data ?? [], null);
+        $this->setIfExists('updating', $data ?? [], null);
     }
 
     /**
@@ -319,171 +326,198 @@ class ProcessingFee implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
     /**
-     * Gets processor_id
+     * Gets income
      *
-     * @return mixed|null
+     * @return \Idealogic\RegistrationAPI\Model\Income|null
      */
-    public function getProcessorId()
+    public function getIncome()
     {
-        return $this->container['processor_id'];
+        return $this->container['income'];
     }
 
     /**
-     * Sets processor_id
+     * Sets income
      *
-     * @param mixed|null $processor_id processor_id
+     * @param \Idealogic\RegistrationAPI\Model\Income|null $income income
      *
      * @return self
      */
-    public function setProcessorId($processor_id)
+    public function setIncome($income)
     {
-        if (is_null($processor_id)) {
-            array_push($this->openAPINullablesSetToNull, 'processor_id');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('processor_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+        if (is_null($income)) {
+            throw new \InvalidArgumentException('non-nullable income cannot be null');
         }
-        $this->container['processor_id'] = $processor_id;
+        $this->container['income'] = $income;
 
         return $this;
     }
 
     /**
-     * Gets processor_name
+     * Gets expenses
      *
      * @return mixed|null
      */
-    public function getProcessorName()
+    public function getExpenses()
     {
-        return $this->container['processor_name'];
+        return $this->container['expenses'];
     }
 
     /**
-     * Sets processor_name
+     * Sets expenses
      *
-     * @param mixed|null $processor_name processor_name
+     * @param mixed|null $expenses expenses
      *
      * @return self
      */
-    public function setProcessorName($processor_name)
+    public function setExpenses($expenses)
     {
-        if (is_null($processor_name)) {
-            array_push($this->openAPINullablesSetToNull, 'processor_name');
+        if (is_null($expenses)) {
+            array_push($this->openAPINullablesSetToNull, 'expenses');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('processor_name', $nullablesSetToNull);
+            $index = array_search('expenses', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['processor_name'] = $processor_name;
+        $this->container['expenses'] = $expenses;
 
         return $this;
     }
 
     /**
-     * Gets service_providers
+     * Gets profit
      *
      * @return mixed|null
      */
-    public function getServiceProviders()
+    public function getProfit()
     {
-        return $this->container['service_providers'];
+        return $this->container['profit'];
     }
 
     /**
-     * Sets service_providers
+     * Sets profit
      *
-     * @param mixed|null $service_providers service_providers
+     * @param mixed|null $profit profit
      *
      * @return self
      */
-    public function setServiceProviders($service_providers)
+    public function setProfit($profit)
     {
-        if (is_null($service_providers)) {
-            array_push($this->openAPINullablesSetToNull, 'service_providers');
+        if (is_null($profit)) {
+            array_push($this->openAPINullablesSetToNull, 'profit');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('service_providers', $nullablesSetToNull);
+            $index = array_search('profit', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['service_providers'] = $service_providers;
+        $this->container['profit'] = $profit;
 
         return $this;
     }
 
     /**
-     * Gets amount
+     * Gets categories
      *
      * @return mixed|null
      */
-    public function getAmount()
+    public function getCategories()
     {
-        return $this->container['amount'];
+        return $this->container['categories'];
     }
 
     /**
-     * Sets amount
+     * Sets categories
      *
-     * @param mixed|null $amount amount
+     * @param mixed|null $categories categories
      *
      * @return self
      */
-    public function setAmount($amount)
+    public function setCategories($categories)
     {
-        if (is_null($amount)) {
-            array_push($this->openAPINullablesSetToNull, 'amount');
+        if (is_null($categories)) {
+            array_push($this->openAPINullablesSetToNull, 'categories');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('amount', $nullablesSetToNull);
+            $index = array_search('categories', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['amount'] = $amount;
+        $this->container['categories'] = $categories;
 
         return $this;
     }
 
     /**
-     * Gets estimated
+     * Gets not_yet_invoiced
      *
      * @return mixed|null
      */
-    public function getEstimated()
+    public function getNotYetInvoiced()
     {
-        return $this->container['estimated'];
+        return $this->container['not_yet_invoiced'];
     }
 
     /**
-     * Sets estimated
+     * Sets not_yet_invoiced
      *
-     * @param mixed|null $estimated estimated
+     * @param mixed|null $not_yet_invoiced not_yet_invoiced
      *
      * @return self
      */
-    public function setEstimated($estimated)
+    public function setNotYetInvoiced($not_yet_invoiced)
     {
-        if (is_null($estimated)) {
-            array_push($this->openAPINullablesSetToNull, 'estimated');
+        if (is_null($not_yet_invoiced)) {
+            array_push($this->openAPINullablesSetToNull, 'not_yet_invoiced');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('estimated', $nullablesSetToNull);
+            $index = array_search('not_yet_invoiced', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['estimated'] = $estimated;
+        $this->container['not_yet_invoiced'] = $not_yet_invoiced;
+
+        return $this;
+    }
+
+    /**
+     * Gets updating
+     *
+     * @return mixed|null
+     */
+    public function getUpdating()
+    {
+        return $this->container['updating'];
+    }
+
+    /**
+     * Sets updating
+     *
+     * @param mixed|null $updating updating
+     *
+     * @return self
+     */
+    public function setUpdating($updating)
+    {
+        if (is_null($updating)) {
+            array_push($this->openAPINullablesSetToNull, 'updating');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('updating', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['updating'] = $updating;
 
         return $this;
     }

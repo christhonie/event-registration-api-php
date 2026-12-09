@@ -60,10 +60,8 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'category' => 'mixed',
         'name' => 'mixed',
-        'subtotal' => 'mixed',
-        'provider_rows' => 'mixed',
-        'processing_fees' => 'mixed',
-        'lines' => 'mixed'
+        'total' => 'mixed',
+        'items' => 'mixed'
     ];
 
     /**
@@ -76,10 +74,8 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'category' => null,
         'name' => null,
-        'subtotal' => null,
-        'provider_rows' => null,
-        'processing_fees' => null,
-        'lines' => null
+        'total' => null,
+        'items' => null
     ];
 
     /**
@@ -90,10 +86,8 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static array $openAPINullables = [
         'category' => true,
         'name' => true,
-        'subtotal' => true,
-        'provider_rows' => true,
-        'processing_fees' => true,
-        'lines' => true
+        'total' => true,
+        'items' => true
     ];
 
     /**
@@ -184,10 +178,8 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'category' => 'category',
         'name' => 'name',
-        'subtotal' => 'subtotal',
-        'provider_rows' => 'providerRows',
-        'processing_fees' => 'processingFees',
-        'lines' => 'lines'
+        'total' => 'total',
+        'items' => 'items'
     ];
 
     /**
@@ -198,10 +190,8 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'category' => 'setCategory',
         'name' => 'setName',
-        'subtotal' => 'setSubtotal',
-        'provider_rows' => 'setProviderRows',
-        'processing_fees' => 'setProcessingFees',
-        'lines' => 'setLines'
+        'total' => 'setTotal',
+        'items' => 'setItems'
     ];
 
     /**
@@ -212,10 +202,8 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'category' => 'getCategory',
         'name' => 'getName',
-        'subtotal' => 'getSubtotal',
-        'provider_rows' => 'getProviderRows',
-        'processing_fees' => 'getProcessingFees',
-        'lines' => 'getLines'
+        'total' => 'getTotal',
+        'items' => 'getItems'
     ];
 
     /**
@@ -312,10 +300,8 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->setIfExists('category', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
-        $this->setIfExists('subtotal', $data ?? [], null);
-        $this->setIfExists('provider_rows', $data ?? [], null);
-        $this->setIfExists('processing_fees', $data ?? [], null);
-        $this->setIfExists('lines', $data ?? [], null);
+        $this->setIfExists('total', $data ?? [], null);
+        $this->setIfExists('items', $data ?? [], null);
     }
 
     /**
@@ -448,137 +434,69 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets subtotal
+     * Gets total
      *
      * @return mixed|null
      */
-    public function getSubtotal()
+    public function getTotal()
     {
-        return $this->container['subtotal'];
+        return $this->container['total'];
     }
 
     /**
-     * Sets subtotal
+     * Sets total
      *
-     * @param mixed|null $subtotal subtotal
+     * @param mixed|null $total total
      *
      * @return self
      */
-    public function setSubtotal($subtotal)
+    public function setTotal($total)
     {
-        if (is_null($subtotal)) {
-            array_push($this->openAPINullablesSetToNull, 'subtotal');
+        if (is_null($total)) {
+            array_push($this->openAPINullablesSetToNull, 'total');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('subtotal', $nullablesSetToNull);
+            $index = array_search('total', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['subtotal'] = $subtotal;
+        $this->container['total'] = $total;
 
         return $this;
     }
 
     /**
-     * Gets provider_rows
+     * Gets items
      *
      * @return mixed|null
      */
-    public function getProviderRows()
+    public function getItems()
     {
-        return $this->container['provider_rows'];
+        return $this->container['items'];
     }
 
     /**
-     * Sets provider_rows
+     * Sets items
      *
-     * @param mixed|null $provider_rows provider_rows
+     * @param mixed|null $items items
      *
      * @return self
      */
-    public function setProviderRows($provider_rows)
+    public function setItems($items)
     {
-        if (is_null($provider_rows)) {
-            array_push($this->openAPINullablesSetToNull, 'provider_rows');
+        if (is_null($items)) {
+            array_push($this->openAPINullablesSetToNull, 'items');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('provider_rows', $nullablesSetToNull);
+            $index = array_search('items', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['provider_rows'] = $provider_rows;
-
-        return $this;
-    }
-
-    /**
-     * Gets processing_fees
-     *
-     * @return mixed|null
-     */
-    public function getProcessingFees()
-    {
-        return $this->container['processing_fees'];
-    }
-
-    /**
-     * Sets processing_fees
-     *
-     * @param mixed|null $processing_fees processing_fees
-     *
-     * @return self
-     */
-    public function setProcessingFees($processing_fees)
-    {
-        if (is_null($processing_fees)) {
-            array_push($this->openAPINullablesSetToNull, 'processing_fees');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('processing_fees', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['processing_fees'] = $processing_fees;
-
-        return $this;
-    }
-
-    /**
-     * Gets lines
-     *
-     * @return mixed|null
-     */
-    public function getLines()
-    {
-        return $this->container['lines'];
-    }
-
-    /**
-     * Sets lines
-     *
-     * @param mixed|null $lines lines
-     *
-     * @return self
-     */
-    public function setLines($lines)
-    {
-        if (is_null($lines)) {
-            array_push($this->openAPINullablesSetToNull, 'lines');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('lines', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['lines'] = $lines;
+        $this->container['items'] = $items;
 
         return $this;
     }
