@@ -11,5 +11,7 @@ Name | Type | Description | Notes
 **race_type** | [**\Idealogic\RegistrationAPI\Model\RaceTypeDTO**](RaceTypeDTO.md) |  |
 **event** | [**\Idealogic\RegistrationAPI\Model\EventDTO**](EventDTO.md) |  |
 **event_participants** | **mixed** |  | [optional]
+**entries** | **mixed** | The entries in this race type: the active participants who entered it, the footer of the race matrix (ADO #2538). Ignored on write. | [optional] [readonly]
+**category_entries** | **mixed** | The entries per category in this race type, for every category with at least one entry, whether or not it has a race here (ADO #2538). Ignored on write. | [optional] [readonly]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

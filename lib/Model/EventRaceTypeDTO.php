@@ -64,7 +64,9 @@ class EventRaceTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'effective_code' => 'mixed',
         'race_type' => '\Idealogic\RegistrationAPI\Model\RaceTypeDTO',
         'event' => '\Idealogic\RegistrationAPI\Model\EventDTO',
-        'event_participants' => 'mixed'
+        'event_participants' => 'mixed',
+        'entries' => 'mixed',
+        'category_entries' => 'mixed'
     ];
 
     /**
@@ -81,7 +83,9 @@ class EventRaceTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'effective_code' => null,
         'race_type' => null,
         'event' => null,
-        'event_participants' => null
+        'event_participants' => null,
+        'entries' => 'int64',
+        'category_entries' => null
     ];
 
     /**
@@ -96,7 +100,9 @@ class EventRaceTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'effective_code' => true,
         'race_type' => false,
         'event' => false,
-        'event_participants' => true
+        'event_participants' => true,
+        'entries' => true,
+        'category_entries' => true
     ];
 
     /**
@@ -191,7 +197,9 @@ class EventRaceTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'effective_code' => 'effectiveCode',
         'race_type' => 'raceType',
         'event' => 'event',
-        'event_participants' => 'eventParticipants'
+        'event_participants' => 'eventParticipants',
+        'entries' => 'entries',
+        'category_entries' => 'categoryEntries'
     ];
 
     /**
@@ -206,7 +214,9 @@ class EventRaceTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'effective_code' => 'setEffectiveCode',
         'race_type' => 'setRaceType',
         'event' => 'setEvent',
-        'event_participants' => 'setEventParticipants'
+        'event_participants' => 'setEventParticipants',
+        'entries' => 'setEntries',
+        'category_entries' => 'setCategoryEntries'
     ];
 
     /**
@@ -221,7 +231,9 @@ class EventRaceTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'effective_code' => 'getEffectiveCode',
         'race_type' => 'getRaceType',
         'event' => 'getEvent',
-        'event_participants' => 'getEventParticipants'
+        'event_participants' => 'getEventParticipants',
+        'entries' => 'getEntries',
+        'category_entries' => 'getCategoryEntries'
     ];
 
     /**
@@ -288,6 +300,8 @@ class EventRaceTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('race_type', $data ?? [], null);
         $this->setIfExists('event', $data ?? [], null);
         $this->setIfExists('event_participants', $data ?? [], null);
+        $this->setIfExists('entries', $data ?? [], null);
+        $this->setIfExists('category_entries', $data ?? [], null);
     }
 
     /**
@@ -590,6 +604,74 @@ class EventRaceTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
         $this->container['event_participants'] = $event_participants;
+
+        return $this;
+    }
+
+    /**
+     * Gets entries
+     *
+     * @return mixed|null
+     */
+    public function getEntries()
+    {
+        return $this->container['entries'];
+    }
+
+    /**
+     * Sets entries
+     *
+     * @param mixed|null $entries The entries in this race type: the active participants who entered it, the footer of the race matrix (ADO #2538). Ignored on write.
+     *
+     * @return self
+     */
+    public function setEntries($entries)
+    {
+        if (is_null($entries)) {
+            array_push($this->openAPINullablesSetToNull, 'entries');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('entries', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['entries'] = $entries;
+
+        return $this;
+    }
+
+    /**
+     * Gets category_entries
+     *
+     * @return mixed|null
+     */
+    public function getCategoryEntries()
+    {
+        return $this->container['category_entries'];
+    }
+
+    /**
+     * Sets category_entries
+     *
+     * @param mixed|null $category_entries The entries per category in this race type, for every category with at least one entry, whether or not it has a race here (ADO #2538). Ignored on write.
+     *
+     * @return self
+     */
+    public function setCategoryEntries($category_entries)
+    {
+        if (is_null($category_entries)) {
+            array_push($this->openAPINullablesSetToNull, 'category_entries');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('category_entries', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['category_entries'] = $category_entries;
 
         return $this;
     }

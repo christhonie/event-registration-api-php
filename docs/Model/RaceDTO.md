@@ -22,5 +22,6 @@ Name | Type | Description | Notes
 **event_category** | [**\Idealogic\RegistrationAPI\Model\EventCategoryDTO**](EventCategoryDTO.md) |  |
 **config** | [**\Idealogic\RegistrationAPI\Model\RaceTypeConfigDTO**](RaceTypeConfigDTO.md) | The configuration to be used for this race | [optional]
 **moved** | **mixed** | Set only in the response to adding a race: how many participants moved to another start group when the race was added (ADO #2554). | [optional] [readonly]
+**entries** | **mixed** | The race&#39;s entries (ADO #2538): the active participants of its category who entered its race type; for a race category&#39;s race, the sum over the categories it draws from. Set when races are read. Ignored on write. | [optional] [readonly]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
