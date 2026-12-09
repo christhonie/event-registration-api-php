@@ -60,7 +60,8 @@ class CategoryEntriesDTO implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static $openAPITypes = [
         'event_category_id' => 'mixed',
-        'entries' => 'mixed'
+        'entries' => 'mixed',
+        'problem' => 'mixed'
     ];
 
     /**
@@ -72,7 +73,8 @@ class CategoryEntriesDTO implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static $openAPIFormats = [
         'event_category_id' => 'int64',
-        'entries' => 'int64'
+        'entries' => 'int64',
+        'problem' => null
     ];
 
     /**
@@ -82,7 +84,8 @@ class CategoryEntriesDTO implements ModelInterface, ArrayAccess, \JsonSerializab
       */
     protected static array $openAPINullables = [
         'event_category_id' => true,
-        'entries' => true
+        'entries' => true,
+        'problem' => true
     ];
 
     /**
@@ -172,7 +175,8 @@ class CategoryEntriesDTO implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $attributeMap = [
         'event_category_id' => 'eventCategoryId',
-        'entries' => 'entries'
+        'entries' => 'entries',
+        'problem' => 'problem'
     ];
 
     /**
@@ -182,7 +186,8 @@ class CategoryEntriesDTO implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $setters = [
         'event_category_id' => 'setEventCategoryId',
-        'entries' => 'setEntries'
+        'entries' => 'setEntries',
+        'problem' => 'setProblem'
     ];
 
     /**
@@ -192,7 +197,8 @@ class CategoryEntriesDTO implements ModelInterface, ArrayAccess, \JsonSerializab
      */
     protected static $getters = [
         'event_category_id' => 'getEventCategoryId',
-        'entries' => 'getEntries'
+        'entries' => 'getEntries',
+        'problem' => 'getProblem'
     ];
 
     /**
@@ -236,6 +242,21 @@ class CategoryEntriesDTO implements ModelInterface, ArrayAccess, \JsonSerializab
         return self::$openAPIModelName;
     }
 
+    public const PROBLEM_NO_RACE = 'NO_RACE';
+    public const PROBLEM_TWO_RACES = 'TWO_RACES';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getProblemAllowableValues()
+    {
+        return [
+            self::PROBLEM_NO_RACE,
+            self::PROBLEM_TWO_RACES,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -254,6 +275,7 @@ class CategoryEntriesDTO implements ModelInterface, ArrayAccess, \JsonSerializab
     {
         $this->setIfExists('event_category_id', $data ?? [], null);
         $this->setIfExists('entries', $data ?? [], null);
+        $this->setIfExists('problem', $data ?? [], null);
     }
 
     /**
@@ -282,6 +304,15 @@ class CategoryEntriesDTO implements ModelInterface, ArrayAccess, \JsonSerializab
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getProblemAllowableValues();
+        if (!is_null($this->container['problem']) && !in_array($this->container['problem'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'problem', must be one of '%s'",
+                $this->container['problem'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -362,6 +393,50 @@ class CategoryEntriesDTO implements ModelInterface, ArrayAccess, \JsonSerializab
             }
         }
         $this->container['entries'] = $entries;
+
+        return $this;
+    }
+
+    /**
+     * Gets problem
+     *
+     * @return mixed|null
+     */
+    public function getProblem()
+    {
+        return $this->container['problem'];
+    }
+
+    /**
+     * Sets problem
+     *
+     * @param mixed|null $problem The mistake in this cell, as the race problems call reports it (ADO #2323); absent when there is none.
+     *
+     * @return self
+     */
+    public function setProblem($problem)
+    {
+        if (is_null($problem)) {
+            array_push($this->openAPINullablesSetToNull, 'problem');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('problem', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = $this->getProblemAllowableValues();
+        if (!is_null($problem) && !in_array($problem, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'problem', must be one of '%s'",
+                    $problem,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['problem'] = $problem;
 
         return $this;
     }

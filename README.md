@@ -376,6 +376,8 @@ Class | Method | HTTP request | Description
 - [RaceNumberReturnResponseDTO](docs/Model/RaceNumberReturnResponseDTO.md)
 - [RaceNumberStateLogDTO](docs/Model/RaceNumberStateLogDTO.md)
 - [RaceNumberStockBreakdownRowDTO](docs/Model/RaceNumberStockBreakdownRowDTO.md)
+- [RaceProblemDTO](docs/Model/RaceProblemDTO.md)
+- [RaceProblemRace](docs/Model/RaceProblemRace.md)
 - [RaceRef](docs/Model/RaceRef.md)
 - [RaceRemovalDTO](docs/Model/RaceRemovalDTO.md)
 - [RaceResultDTO](docs/Model/RaceResultDTO.md)
