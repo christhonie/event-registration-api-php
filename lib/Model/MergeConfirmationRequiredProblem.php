@@ -1,6 +1,6 @@
 <?php
 /**
- * PersonMergeCandidateBulkApproveResultDTO
+ * MergeConfirmationRequiredProblem
  *
  * PHP version 7.4
  *
@@ -33,15 +33,16 @@ use \ArrayAccess;
 use \Idealogic\RegistrationAPI\ObjectSerializer;
 
 /**
- * PersonMergeCandidateBulkApproveResultDTO Class Doc Comment
+ * MergeConfirmationRequiredProblem Class Doc Comment
  *
  * @category Class
+ * @description A merge was refused because the request did not confirm it. Every merge is checked and confirmed by a person, one pair at a time. The assessment is included so the pair can be shown before the request is resubmitted with confirmed set to true.
  * @package  Idealogic\RegistrationAPI
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class PersonMergeCandidateBulkApproveResultDTO implements ModelInterface, ArrayAccess, \JsonSerializable
+class MergeConfirmationRequiredProblem implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +51,7 @@ class PersonMergeCandidateBulkApproveResultDTO implements ModelInterface, ArrayA
       *
       * @var string
       */
-    protected static $openAPIModelName = 'PersonMergeCandidateBulkApproveResultDTO';
+    protected static $openAPIModelName = 'MergeConfirmationRequiredProblem';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -58,10 +59,15 @@ class PersonMergeCandidateBulkApproveResultDTO implements ModelInterface, ArrayA
       * @var string[]
       */
     protected static $openAPITypes = [
-        'total' => 'mixed',
-        'succeeded' => 'mixed',
-        'failed' => 'mixed',
-        'results' => 'mixed'
+        'type' => 'mixed',
+        'title' => 'mixed',
+        'status' => 'mixed',
+        'detail' => 'mixed',
+        'instance' => 'mixed',
+        'message' => 'mixed',
+        'params' => 'mixed',
+        'path' => 'mixed',
+        'eligibility' => '\Idealogic\RegistrationAPI\Model\PersonMergeEligibilityDTO'
     ];
 
     /**
@@ -72,10 +78,15 @@ class PersonMergeCandidateBulkApproveResultDTO implements ModelInterface, ArrayA
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'total' => 'int32',
-        'succeeded' => 'int32',
-        'failed' => 'int32',
-        'results' => null
+        'type' => 'uri',
+        'title' => null,
+        'status' => 'int32',
+        'detail' => null,
+        'instance' => 'uri',
+        'message' => null,
+        'params' => null,
+        'path' => null,
+        'eligibility' => null
     ];
 
     /**
@@ -84,10 +95,15 @@ class PersonMergeCandidateBulkApproveResultDTO implements ModelInterface, ArrayA
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'total' => true,
-        'succeeded' => true,
-        'failed' => true,
-        'results' => true
+        'type' => true,
+        'title' => true,
+        'status' => true,
+        'detail' => true,
+        'instance' => true,
+        'message' => true,
+        'params' => true,
+        'path' => true,
+        'eligibility' => false
     ];
 
     /**
@@ -176,10 +192,15 @@ class PersonMergeCandidateBulkApproveResultDTO implements ModelInterface, ArrayA
      * @var string[]
      */
     protected static $attributeMap = [
-        'total' => 'total',
-        'succeeded' => 'succeeded',
-        'failed' => 'failed',
-        'results' => 'results'
+        'type' => 'type',
+        'title' => 'title',
+        'status' => 'status',
+        'detail' => 'detail',
+        'instance' => 'instance',
+        'message' => 'message',
+        'params' => 'params',
+        'path' => 'path',
+        'eligibility' => 'eligibility'
     ];
 
     /**
@@ -188,10 +209,15 @@ class PersonMergeCandidateBulkApproveResultDTO implements ModelInterface, ArrayA
      * @var string[]
      */
     protected static $setters = [
-        'total' => 'setTotal',
-        'succeeded' => 'setSucceeded',
-        'failed' => 'setFailed',
-        'results' => 'setResults'
+        'type' => 'setType',
+        'title' => 'setTitle',
+        'status' => 'setStatus',
+        'detail' => 'setDetail',
+        'instance' => 'setInstance',
+        'message' => 'setMessage',
+        'params' => 'setParams',
+        'path' => 'setPath',
+        'eligibility' => 'setEligibility'
     ];
 
     /**
@@ -200,10 +226,15 @@ class PersonMergeCandidateBulkApproveResultDTO implements ModelInterface, ArrayA
      * @var string[]
      */
     protected static $getters = [
-        'total' => 'getTotal',
-        'succeeded' => 'getSucceeded',
-        'failed' => 'getFailed',
-        'results' => 'getResults'
+        'type' => 'getType',
+        'title' => 'getTitle',
+        'status' => 'getStatus',
+        'detail' => 'getDetail',
+        'instance' => 'getInstance',
+        'message' => 'getMessage',
+        'params' => 'getParams',
+        'path' => 'getPath',
+        'eligibility' => 'getEligibility'
     ];
 
     /**
@@ -263,10 +294,15 @@ class PersonMergeCandidateBulkApproveResultDTO implements ModelInterface, ArrayA
      */
     public function __construct(array $data = null)
     {
-        $this->setIfExists('total', $data ?? [], null);
-        $this->setIfExists('succeeded', $data ?? [], null);
-        $this->setIfExists('failed', $data ?? [], null);
-        $this->setIfExists('results', $data ?? [], null);
+        $this->setIfExists('type', $data ?? [], null);
+        $this->setIfExists('title', $data ?? [], null);
+        $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('detail', $data ?? [], null);
+        $this->setIfExists('instance', $data ?? [], null);
+        $this->setIfExists('message', $data ?? [], null);
+        $this->setIfExists('params', $data ?? [], null);
+        $this->setIfExists('path', $data ?? [], null);
+        $this->setIfExists('eligibility', $data ?? [], null);
     }
 
     /**
@@ -296,6 +332,27 @@ class PersonMergeCandidateBulkApproveResultDTO implements ModelInterface, ArrayA
     {
         $invalidProperties = [];
 
+        if ($this->container['title'] === null) {
+            $invalidProperties[] = "'title' can't be null";
+        }
+        if ($this->container['status'] === null) {
+            $invalidProperties[] = "'status' can't be null";
+        }
+        if ($this->container['detail'] === null) {
+            $invalidProperties[] = "'detail' can't be null";
+        }
+        if ($this->container['message'] === null) {
+            $invalidProperties[] = "'message' can't be null";
+        }
+        if ($this->container['params'] === null) {
+            $invalidProperties[] = "'params' can't be null";
+        }
+        if ($this->container['path'] === null) {
+            $invalidProperties[] = "'path' can't be null";
+        }
+        if ($this->container['eligibility'] === null) {
+            $invalidProperties[] = "'eligibility' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -312,137 +369,300 @@ class PersonMergeCandidateBulkApproveResultDTO implements ModelInterface, ArrayA
 
 
     /**
-     * Gets total
+     * Gets type
      *
      * @return mixed|null
      */
-    public function getTotal()
+    public function getType()
     {
-        return $this->container['total'];
+        return $this->container['type'];
     }
 
     /**
-     * Sets total
+     * Sets type
      *
-     * @param mixed|null $total total
+     * @param mixed|null $type type
      *
      * @return self
      */
-    public function setTotal($total)
+    public function setType($type)
     {
-        if (is_null($total)) {
-            array_push($this->openAPINullablesSetToNull, 'total');
+        if (is_null($type)) {
+            array_push($this->openAPINullablesSetToNull, 'type');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('total', $nullablesSetToNull);
+            $index = array_search('type', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['total'] = $total;
+        $this->container['type'] = $type;
 
         return $this;
     }
 
     /**
-     * Gets succeeded
+     * Gets title
      *
-     * @return mixed|null
+     * @return mixed
      */
-    public function getSucceeded()
+    public function getTitle()
     {
-        return $this->container['succeeded'];
+        return $this->container['title'];
     }
 
     /**
-     * Sets succeeded
+     * Sets title
      *
-     * @param mixed|null $succeeded succeeded
+     * @param mixed $title The HTTP status phrase, Conflict.
      *
      * @return self
      */
-    public function setSucceeded($succeeded)
+    public function setTitle($title)
     {
-        if (is_null($succeeded)) {
-            array_push($this->openAPINullablesSetToNull, 'succeeded');
+        if (is_null($title)) {
+            array_push($this->openAPINullablesSetToNull, 'title');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('succeeded', $nullablesSetToNull);
+            $index = array_search('title', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['succeeded'] = $succeeded;
+        $this->container['title'] = $title;
 
         return $this;
     }
 
     /**
-     * Gets failed
+     * Gets status
      *
-     * @return mixed|null
+     * @return mixed
      */
-    public function getFailed()
+    public function getStatus()
     {
-        return $this->container['failed'];
+        return $this->container['status'];
     }
 
     /**
-     * Sets failed
+     * Sets status
      *
-     * @param mixed|null $failed failed
+     * @param mixed $status status
      *
      * @return self
      */
-    public function setFailed($failed)
+    public function setStatus($status)
     {
-        if (is_null($failed)) {
-            array_push($this->openAPINullablesSetToNull, 'failed');
+        if (is_null($status)) {
+            array_push($this->openAPINullablesSetToNull, 'status');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('failed', $nullablesSetToNull);
+            $index = array_search('status', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['failed'] = $failed;
+        $this->container['status'] = $status;
 
         return $this;
     }
 
     /**
-     * Gets results
+     * Gets detail
      *
-     * @return mixed|null
+     * @return mixed
      */
-    public function getResults()
+    public function getDetail()
     {
-        return $this->container['results'];
+        return $this->container['detail'];
     }
 
     /**
-     * Sets results
+     * Sets detail
      *
-     * @param mixed|null $results results
+     * @param mixed $detail Why the merge was refused, written for the operator: every merge is confirmed by a person, and whether the assessment supports this one, with its match score.
      *
      * @return self
      */
-    public function setResults($results)
+    public function setDetail($detail)
     {
-        if (is_null($results)) {
-            array_push($this->openAPINullablesSetToNull, 'results');
+        if (is_null($detail)) {
+            array_push($this->openAPINullablesSetToNull, 'detail');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('results', $nullablesSetToNull);
+            $index = array_search('detail', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['results'] = $results;
+        $this->container['detail'] = $detail;
+
+        return $this;
+    }
+
+    /**
+     * Gets instance
+     *
+     * @return mixed|null
+     */
+    public function getInstance()
+    {
+        return $this->container['instance'];
+    }
+
+    /**
+     * Sets instance
+     *
+     * @param mixed|null $instance instance
+     *
+     * @return self
+     */
+    public function setInstance($instance)
+    {
+        if (is_null($instance)) {
+            array_push($this->openAPINullablesSetToNull, 'instance');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('instance', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['instance'] = $instance;
+
+        return $this;
+    }
+
+    /**
+     * Gets message
+     *
+     * @return mixed
+     */
+    public function getMessage()
+    {
+        return $this->container['message'];
+    }
+
+    /**
+     * Sets message
+     *
+     * @param mixed $message The translation key of the refusal, error.confirmationrequired.
+     *
+     * @return self
+     */
+    public function setMessage($message)
+    {
+        if (is_null($message)) {
+            array_push($this->openAPINullablesSetToNull, 'message');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('message', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['message'] = $message;
+
+        return $this;
+    }
+
+    /**
+     * Gets params
+     *
+     * @return mixed
+     */
+    public function getParams()
+    {
+        return $this->container['params'];
+    }
+
+    /**
+     * Sets params
+     *
+     * @param mixed $params The entity the refusal concerns.
+     *
+     * @return self
+     */
+    public function setParams($params)
+    {
+        if (is_null($params)) {
+            array_push($this->openAPINullablesSetToNull, 'params');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('params', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['params'] = $params;
+
+        return $this;
+    }
+
+    /**
+     * Gets path
+     *
+     * @return mixed
+     */
+    public function getPath()
+    {
+        return $this->container['path'];
+    }
+
+    /**
+     * Sets path
+     *
+     * @param mixed $path The request path.
+     *
+     * @return self
+     */
+    public function setPath($path)
+    {
+        if (is_null($path)) {
+            array_push($this->openAPINullablesSetToNull, 'path');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('path', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['path'] = $path;
+
+        return $this;
+    }
+
+    /**
+     * Gets eligibility
+     *
+     * @return \Idealogic\RegistrationAPI\Model\PersonMergeEligibilityDTO
+     */
+    public function getEligibility()
+    {
+        return $this->container['eligibility'];
+    }
+
+    /**
+     * Sets eligibility
+     *
+     * @param \Idealogic\RegistrationAPI\Model\PersonMergeEligibilityDTO $eligibility The assessment of the pair: whether it is eligible, its match score, and which details agree and which disagree.
+     *
+     * @return self
+     */
+    public function setEligibility($eligibility)
+    {
+        if (is_null($eligibility)) {
+            throw new \InvalidArgumentException('non-nullable eligibility cannot be null');
+        }
+        $this->container['eligibility'] = $eligibility;
 
         return $this;
     }

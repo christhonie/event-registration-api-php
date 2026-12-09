@@ -58,9 +58,10 @@ class PersonMergeEligibilityDTO implements ModelInterface, ArrayAccess, \JsonSer
       * @var string[]
       */
     protected static $openAPITypes = [
-        'source_person_id' => 'mixed',
-        'target_person_id' => 'mixed',
-        'eligible' => 'mixed',
+        'source_person_id' => 'int',
+        'target_person_id' => 'int',
+        'eligible' => 'bool',
+        'score' => 'int',
         'agreeing' => 'mixed',
         'disagreeing' => 'mixed'
     ];
@@ -76,6 +77,7 @@ class PersonMergeEligibilityDTO implements ModelInterface, ArrayAccess, \JsonSer
         'source_person_id' => 'int64',
         'target_person_id' => 'int64',
         'eligible' => null,
+        'score' => 'int32',
         'agreeing' => null,
         'disagreeing' => null
     ];
@@ -86,9 +88,10 @@ class PersonMergeEligibilityDTO implements ModelInterface, ArrayAccess, \JsonSer
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'source_person_id' => true,
-        'target_person_id' => true,
-        'eligible' => true,
+        'source_person_id' => false,
+        'target_person_id' => false,
+        'eligible' => false,
+        'score' => false,
         'agreeing' => true,
         'disagreeing' => true
     ];
@@ -182,6 +185,7 @@ class PersonMergeEligibilityDTO implements ModelInterface, ArrayAccess, \JsonSer
         'source_person_id' => 'sourcePersonId',
         'target_person_id' => 'targetPersonId',
         'eligible' => 'eligible',
+        'score' => 'score',
         'agreeing' => 'agreeing',
         'disagreeing' => 'disagreeing'
     ];
@@ -195,6 +199,7 @@ class PersonMergeEligibilityDTO implements ModelInterface, ArrayAccess, \JsonSer
         'source_person_id' => 'setSourcePersonId',
         'target_person_id' => 'setTargetPersonId',
         'eligible' => 'setEligible',
+        'score' => 'setScore',
         'agreeing' => 'setAgreeing',
         'disagreeing' => 'setDisagreeing'
     ];
@@ -208,6 +213,7 @@ class PersonMergeEligibilityDTO implements ModelInterface, ArrayAccess, \JsonSer
         'source_person_id' => 'getSourcePersonId',
         'target_person_id' => 'getTargetPersonId',
         'eligible' => 'getEligible',
+        'score' => 'getScore',
         'agreeing' => 'getAgreeing',
         'disagreeing' => 'getDisagreeing'
     ];
@@ -272,6 +278,7 @@ class PersonMergeEligibilityDTO implements ModelInterface, ArrayAccess, \JsonSer
         $this->setIfExists('source_person_id', $data ?? [], null);
         $this->setIfExists('target_person_id', $data ?? [], null);
         $this->setIfExists('eligible', $data ?? [], null);
+        $this->setIfExists('score', $data ?? [], null);
         $this->setIfExists('agreeing', $data ?? [], null);
         $this->setIfExists('disagreeing', $data ?? [], null);
     }
@@ -321,7 +328,7 @@ class PersonMergeEligibilityDTO implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets source_person_id
      *
-     * @return mixed|null
+     * @return int|null
      */
     public function getSourcePersonId()
     {
@@ -331,21 +338,14 @@ class PersonMergeEligibilityDTO implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets source_person_id
      *
-     * @param mixed|null $source_person_id source_person_id
+     * @param int|null $source_person_id source_person_id
      *
      * @return self
      */
     public function setSourcePersonId($source_person_id)
     {
         if (is_null($source_person_id)) {
-            array_push($this->openAPINullablesSetToNull, 'source_person_id');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('source_person_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable source_person_id cannot be null');
         }
         $this->container['source_person_id'] = $source_person_id;
 
@@ -355,7 +355,7 @@ class PersonMergeEligibilityDTO implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets target_person_id
      *
-     * @return mixed|null
+     * @return int|null
      */
     public function getTargetPersonId()
     {
@@ -365,21 +365,14 @@ class PersonMergeEligibilityDTO implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets target_person_id
      *
-     * @param mixed|null $target_person_id target_person_id
+     * @param int|null $target_person_id target_person_id
      *
      * @return self
      */
     public function setTargetPersonId($target_person_id)
     {
         if (is_null($target_person_id)) {
-            array_push($this->openAPINullablesSetToNull, 'target_person_id');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('target_person_id', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable target_person_id cannot be null');
         }
         $this->container['target_person_id'] = $target_person_id;
 
@@ -389,7 +382,7 @@ class PersonMergeEligibilityDTO implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Gets eligible
      *
-     * @return mixed|null
+     * @return bool|null
      */
     public function getEligible()
     {
@@ -399,23 +392,43 @@ class PersonMergeEligibilityDTO implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets eligible
      *
-     * @param mixed|null $eligible eligible
+     * @param bool|null $eligible eligible
      *
      * @return self
      */
     public function setEligible($eligible)
     {
         if (is_null($eligible)) {
-            array_push($this->openAPINullablesSetToNull, 'eligible');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('eligible', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable eligible cannot be null');
         }
         $this->container['eligible'] = $eligible;
+
+        return $this;
+    }
+
+    /**
+     * Gets score
+     *
+     * @return int|null
+     */
+    public function getScore()
+    {
+        return $this->container['score'];
+    }
+
+    /**
+     * Sets score
+     *
+     * @param int|null $score score
+     *
+     * @return self
+     */
+    public function setScore($score)
+    {
+        if (is_null($score)) {
+            throw new \InvalidArgumentException('non-nullable score cannot be null');
+        }
+        $this->container['score'] = $score;
 
         return $this;
     }
