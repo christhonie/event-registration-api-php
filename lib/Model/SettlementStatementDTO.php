@@ -71,6 +71,7 @@ class SettlementStatementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'previous' => '\Idealogic\RegistrationAPI\Model\Previous',
         'figures' => '\Idealogic\RegistrationAPI\Model\SettlementBalanceDTO',
         'events' => 'mixed',
+        'not_tied_to_event' => '\Idealogic\RegistrationAPI\Model\NotTiedToEvent',
         'charges' => 'mixed',
         'invoice_payments' => 'mixed',
         'adjustments' => '\Idealogic\RegistrationAPI\Model\Adjustments'
@@ -97,6 +98,7 @@ class SettlementStatementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'previous' => null,
         'figures' => null,
         'events' => null,
+        'not_tied_to_event' => null,
         'charges' => null,
         'invoice_payments' => null,
         'adjustments' => null
@@ -121,6 +123,7 @@ class SettlementStatementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'previous' => false,
         'figures' => false,
         'events' => true,
+        'not_tied_to_event' => false,
         'charges' => true,
         'invoice_payments' => true,
         'adjustments' => false
@@ -225,6 +228,7 @@ class SettlementStatementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'previous' => 'previous',
         'figures' => 'figures',
         'events' => 'events',
+        'not_tied_to_event' => 'notTiedToEvent',
         'charges' => 'charges',
         'invoice_payments' => 'invoicePayments',
         'adjustments' => 'adjustments'
@@ -249,6 +253,7 @@ class SettlementStatementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'previous' => 'setPrevious',
         'figures' => 'setFigures',
         'events' => 'setEvents',
+        'not_tied_to_event' => 'setNotTiedToEvent',
         'charges' => 'setCharges',
         'invoice_payments' => 'setInvoicePayments',
         'adjustments' => 'setAdjustments'
@@ -273,6 +278,7 @@ class SettlementStatementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'previous' => 'getPrevious',
         'figures' => 'getFigures',
         'events' => 'getEvents',
+        'not_tied_to_event' => 'getNotTiedToEvent',
         'charges' => 'getCharges',
         'invoice_payments' => 'getInvoicePayments',
         'adjustments' => 'getAdjustments'
@@ -348,6 +354,7 @@ class SettlementStatementDTO implements ModelInterface, ArrayAccess, \JsonSerial
         $this->setIfExists('previous', $data ?? [], null);
         $this->setIfExists('figures', $data ?? [], null);
         $this->setIfExists('events', $data ?? [], null);
+        $this->setIfExists('not_tied_to_event', $data ?? [], null);
         $this->setIfExists('charges', $data ?? [], null);
         $this->setIfExists('invoice_payments', $data ?? [], null);
         $this->setIfExists('adjustments', $data ?? [], null);
@@ -812,6 +819,33 @@ class SettlementStatementDTO implements ModelInterface, ArrayAccess, \JsonSerial
             }
         }
         $this->container['events'] = $events;
+
+        return $this;
+    }
+
+    /**
+     * Gets not_tied_to_event
+     *
+     * @return \Idealogic\RegistrationAPI\Model\NotTiedToEvent|null
+     */
+    public function getNotTiedToEvent()
+    {
+        return $this->container['not_tied_to_event'];
+    }
+
+    /**
+     * Sets not_tied_to_event
+     *
+     * @param \Idealogic\RegistrationAPI\Model\NotTiedToEvent|null $not_tied_to_event not_tied_to_event
+     *
+     * @return self
+     */
+    public function setNotTiedToEvent($not_tied_to_event)
+    {
+        if (is_null($not_tied_to_event)) {
+            throw new \InvalidArgumentException('non-nullable not_tied_to_event cannot be null');
+        }
+        $this->container['not_tied_to_event'] = $not_tied_to_event;
 
         return $this;
     }

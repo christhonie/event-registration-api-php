@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **previous** | [**\Idealogic\RegistrationAPI\Model\Previous**](Previous.md) |  | [optional]
 **figures** | [**\Idealogic\RegistrationAPI\Model\SettlementBalanceDTO**](SettlementBalanceDTO.md) |  | [optional]
 **events** | **mixed** |  | [optional]
+**not_tied_to_event** | [**\Idealogic\RegistrationAPI\Model\NotTiedToEvent**](NotTiedToEvent.md) |  | [optional]
 **charges** | **mixed** |  | [optional]
 **invoice_payments** | **mixed** |  | [optional]
 **adjustments** | [**\Idealogic\RegistrationAPI\Model\Adjustments**](Adjustments.md) |  | [optional]
