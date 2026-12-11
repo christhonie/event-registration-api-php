@@ -87,6 +87,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'allow_uci_license' => 'mixed',
         'auto_assign_numbers_on_registration' => 'mixed',
         'sessions_enabled' => 'mixed',
+        'team_entry' => 'mixed',
+        'team_list_slot' => 'mixed',
         'resolved_day_license_product' => '\Idealogic\RegistrationAPI\Model\ProductDTO',
         'age_calculation_date' => 'mixed',
         'product_mode' => 'mixed',
@@ -164,6 +166,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'allow_uci_license' => null,
         'auto_assign_numbers_on_registration' => null,
         'sessions_enabled' => null,
+        'team_entry' => null,
+        'team_list_slot' => 'int32',
         'resolved_day_license_product' => null,
         'age_calculation_date' => 'date',
         'product_mode' => null,
@@ -239,6 +243,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'allow_uci_license' => true,
         'auto_assign_numbers_on_registration' => true,
         'sessions_enabled' => true,
+        'team_entry' => true,
+        'team_list_slot' => true,
         'resolved_day_license_product' => false,
         'age_calculation_date' => true,
         'product_mode' => true,
@@ -394,6 +400,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'allow_uci_license' => 'allowUciLicense',
         'auto_assign_numbers_on_registration' => 'autoAssignNumbersOnRegistration',
         'sessions_enabled' => 'sessionsEnabled',
+        'team_entry' => 'teamEntry',
+        'team_list_slot' => 'teamListSlot',
         'resolved_day_license_product' => 'resolvedDayLicenseProduct',
         'age_calculation_date' => 'ageCalculationDate',
         'product_mode' => 'productMode',
@@ -469,6 +477,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'allow_uci_license' => 'setAllowUciLicense',
         'auto_assign_numbers_on_registration' => 'setAutoAssignNumbersOnRegistration',
         'sessions_enabled' => 'setSessionsEnabled',
+        'team_entry' => 'setTeamEntry',
+        'team_list_slot' => 'setTeamListSlot',
         'resolved_day_license_product' => 'setResolvedDayLicenseProduct',
         'age_calculation_date' => 'setAgeCalculationDate',
         'product_mode' => 'setProductMode',
@@ -544,6 +554,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'allow_uci_license' => 'getAllowUciLicense',
         'auto_assign_numbers_on_registration' => 'getAutoAssignNumbersOnRegistration',
         'sessions_enabled' => 'getSessionsEnabled',
+        'team_entry' => 'getTeamEntry',
+        'team_list_slot' => 'getTeamListSlot',
         'resolved_day_license_product' => 'getResolvedDayLicenseProduct',
         'age_calculation_date' => 'getAgeCalculationDate',
         'product_mode' => 'getProductMode',
@@ -742,6 +754,8 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('allow_uci_license', $data ?? [], null);
         $this->setIfExists('auto_assign_numbers_on_registration', $data ?? [], null);
         $this->setIfExists('sessions_enabled', $data ?? [], null);
+        $this->setIfExists('team_entry', $data ?? [], null);
+        $this->setIfExists('team_list_slot', $data ?? [], null);
         $this->setIfExists('resolved_day_license_product', $data ?? [], null);
         $this->setIfExists('age_calculation_date', $data ?? [], null);
         $this->setIfExists('product_mode', $data ?? [], null);
@@ -2062,6 +2076,74 @@ class EventDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['sessions_enabled'] = $sessions_enabled;
+
+        return $this;
+    }
+
+    /**
+     * Gets team_entry
+     *
+     * @return mixed|null
+     */
+    public function getTeamEntry()
+    {
+        return $this->container['team_entry'];
+    }
+
+    /**
+     * Sets team_entry
+     *
+     * @param mixed|null $team_entry Whether the event takes team entries (E15 Team entry). A registration is a team entry only while this is on and the registration process asks the team name and team category questions. Turning it on is refused while the event does not take its entries through this system; turning it off is always accepted. Omitted on a full update keeps the stored value; omitted on create means false.
+     *
+     * @return self
+     */
+    public function setTeamEntry($team_entry)
+    {
+        if (is_null($team_entry)) {
+            array_push($this->openAPINullablesSetToNull, 'team_entry');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('team_entry', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['team_entry'] = $team_entry;
+
+        return $this;
+    }
+
+    /**
+     * Gets team_list_slot
+     *
+     * @return mixed|null
+     */
+    public function getTeamListSlot()
+    {
+        return $this->container['team_list_slot'];
+    }
+
+    /**
+     * Sets team_list_slot
+     *
+     * @param mixed|null $team_list_slot Which of the event's custom lists, 1, 2 or 3, holds the team names (E15 Team entry). Any other value is refused with 400. Null when none is chosen. Omitted on a full update keeps the stored value; sent as null, it is cleared.
+     *
+     * @return self
+     */
+    public function setTeamListSlot($team_list_slot)
+    {
+        if (is_null($team_list_slot)) {
+            array_push($this->openAPINullablesSetToNull, 'team_list_slot');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('team_list_slot', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['team_list_slot'] = $team_list_slot;
 
         return $this;
     }
