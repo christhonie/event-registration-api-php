@@ -64,7 +64,9 @@ class Registration implements ModelInterface, ArrayAccess, \JsonSerializable
         'membership_required' => 'mixed',
         'licence_required' => 'mixed',
         'proof_later_allowed' => 'mixed',
-        'day_licence_allowed' => 'mixed'
+        'day_licence_allowed' => 'mixed',
+        'team_entry' => 'mixed',
+        'team_list_slot' => 'mixed'
     ];
 
     /**
@@ -81,7 +83,9 @@ class Registration implements ModelInterface, ArrayAccess, \JsonSerializable
         'membership_required' => null,
         'licence_required' => null,
         'proof_later_allowed' => null,
-        'day_licence_allowed' => null
+        'day_licence_allowed' => null,
+        'team_entry' => null,
+        'team_list_slot' => 'int32'
     ];
 
     /**
@@ -96,7 +100,9 @@ class Registration implements ModelInterface, ArrayAccess, \JsonSerializable
         'membership_required' => true,
         'licence_required' => true,
         'proof_later_allowed' => true,
-        'day_licence_allowed' => true
+        'day_licence_allowed' => true,
+        'team_entry' => true,
+        'team_list_slot' => true
     ];
 
     /**
@@ -191,7 +197,9 @@ class Registration implements ModelInterface, ArrayAccess, \JsonSerializable
         'membership_required' => 'membershipRequired',
         'licence_required' => 'licenceRequired',
         'proof_later_allowed' => 'proofLaterAllowed',
-        'day_licence_allowed' => 'dayLicenceAllowed'
+        'day_licence_allowed' => 'dayLicenceAllowed',
+        'team_entry' => 'teamEntry',
+        'team_list_slot' => 'teamListSlot'
     ];
 
     /**
@@ -206,7 +214,9 @@ class Registration implements ModelInterface, ArrayAccess, \JsonSerializable
         'membership_required' => 'setMembershipRequired',
         'licence_required' => 'setLicenceRequired',
         'proof_later_allowed' => 'setProofLaterAllowed',
-        'day_licence_allowed' => 'setDayLicenceAllowed'
+        'day_licence_allowed' => 'setDayLicenceAllowed',
+        'team_entry' => 'setTeamEntry',
+        'team_list_slot' => 'setTeamListSlot'
     ];
 
     /**
@@ -221,7 +231,9 @@ class Registration implements ModelInterface, ArrayAccess, \JsonSerializable
         'membership_required' => 'getMembershipRequired',
         'licence_required' => 'getLicenceRequired',
         'proof_later_allowed' => 'getProofLaterAllowed',
-        'day_licence_allowed' => 'getDayLicenceAllowed'
+        'day_licence_allowed' => 'getDayLicenceAllowed',
+        'team_entry' => 'getTeamEntry',
+        'team_list_slot' => 'getTeamListSlot'
     ];
 
     /**
@@ -305,6 +317,8 @@ class Registration implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('licence_required', $data ?? [], null);
         $this->setIfExists('proof_later_allowed', $data ?? [], null);
         $this->setIfExists('day_licence_allowed', $data ?? [], null);
+        $this->setIfExists('team_entry', $data ?? [], null);
+        $this->setIfExists('team_list_slot', $data ?? [], null);
     }
 
     /**
@@ -602,6 +616,74 @@ class Registration implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['day_licence_allowed'] = $day_licence_allowed;
+
+        return $this;
+    }
+
+    /**
+     * Gets team_entry
+     *
+     * @return mixed|null
+     */
+    public function getTeamEntry()
+    {
+        return $this->container['team_entry'];
+    }
+
+    /**
+     * Sets team_entry
+     *
+     * @param mixed|null $team_entry The event takes team entries (E15 Team entry): its switch, whatever way entries are taken.
+     *
+     * @return self
+     */
+    public function setTeamEntry($team_entry)
+    {
+        if (is_null($team_entry)) {
+            array_push($this->openAPINullablesSetToNull, 'team_entry');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('team_entry', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['team_entry'] = $team_entry;
+
+        return $this;
+    }
+
+    /**
+     * Gets team_list_slot
+     *
+     * @return mixed|null
+     */
+    public function getTeamListSlot()
+    {
+        return $this->container['team_list_slot'];
+    }
+
+    /**
+     * Sets team_list_slot
+     *
+     * @param mixed|null $team_list_slot The custom list, 1, 2 or 3, that holds the team names; absent when none is chosen.
+     *
+     * @return self
+     */
+    public function setTeamListSlot($team_list_slot)
+    {
+        if (is_null($team_list_slot)) {
+            array_push($this->openAPINullablesSetToNull, 'team_list_slot');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('team_list_slot', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['team_list_slot'] = $team_list_slot;
 
         return $this;
     }

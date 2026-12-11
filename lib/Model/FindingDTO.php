@@ -63,7 +63,9 @@ class FindingDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'code' => 'mixed',
         'message' => 'mixed',
         'page' => 'mixed',
-        'place' => 'mixed'
+        'place' => 'mixed',
+        'item' => 'mixed',
+        'refuses_entrants' => 'mixed'
     ];
 
     /**
@@ -78,7 +80,9 @@ class FindingDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'code' => null,
         'message' => null,
         'page' => null,
-        'place' => null
+        'place' => null,
+        'item' => null,
+        'refuses_entrants' => null
     ];
 
     /**
@@ -91,7 +95,9 @@ class FindingDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'code' => true,
         'message' => true,
         'page' => true,
-        'place' => true
+        'place' => true,
+        'item' => true,
+        'refuses_entrants' => true
     ];
 
     /**
@@ -184,7 +190,9 @@ class FindingDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'code' => 'code',
         'message' => 'message',
         'page' => 'page',
-        'place' => 'place'
+        'place' => 'place',
+        'item' => 'item',
+        'refuses_entrants' => 'refusesEntrants'
     ];
 
     /**
@@ -197,7 +205,9 @@ class FindingDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'code' => 'setCode',
         'message' => 'setMessage',
         'page' => 'setPage',
-        'place' => 'setPlace'
+        'place' => 'setPlace',
+        'item' => 'setItem',
+        'refuses_entrants' => 'setRefusesEntrants'
     ];
 
     /**
@@ -210,7 +220,9 @@ class FindingDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'code' => 'getCode',
         'message' => 'getMessage',
         'page' => 'getPage',
-        'place' => 'getPlace'
+        'place' => 'getPlace',
+        'item' => 'getItem',
+        'refuses_entrants' => 'getRefusesEntrants'
     ];
 
     /**
@@ -315,6 +327,8 @@ class FindingDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('message', $data ?? [], null);
         $this->setIfExists('page', $data ?? [], null);
         $this->setIfExists('place', $data ?? [], null);
+        $this->setIfExists('item', $data ?? [], null);
+        $this->setIfExists('refuses_entrants', $data ?? [], null);
     }
 
     /**
@@ -563,6 +577,74 @@ class FindingDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['place'] = $place;
+
+        return $this;
+    }
+
+    /**
+     * Gets item
+     *
+     * @return mixed|null
+     */
+    public function getItem()
+    {
+        return $this->container['item'];
+    }
+
+    /**
+     * Sets item
+     *
+     * @param mixed|null $item The row within the place, where the finding belongs to one: a custom list number (\"1\" to \"3\") or a registration process step's question type (for example \"TCA\"). Absent for the place as a whole.
+     *
+     * @return self
+     */
+    public function setItem($item)
+    {
+        if (is_null($item)) {
+            array_push($this->openAPINullablesSetToNull, 'item');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('item', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['item'] = $item;
+
+        return $this;
+    }
+
+    /**
+     * Gets refuses_entrants
+     *
+     * @return mixed|null
+     */
+    public function getRefusesEntrants()
+    {
+        return $this->container['refuses_entrants'];
+    }
+
+    /**
+     * Sets refuses_entrants
+     *
+     * @param mixed|null $refuses_entrants True for an error that refuses entrants: while it stands a registration is refused. An open event asks before a save, and before opening registration, that would leave one. False otherwise.
+     *
+     * @return self
+     */
+    public function setRefusesEntrants($refuses_entrants)
+    {
+        if (is_null($refuses_entrants)) {
+            array_push($this->openAPINullablesSetToNull, 'refuses_entrants');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('refuses_entrants', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['refuses_entrants'] = $refuses_entrants;
 
         return $this;
     }
