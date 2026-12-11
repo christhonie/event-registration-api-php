@@ -62,6 +62,10 @@ class CategoryChangeResultDTO implements ModelInterface, ArrayAccess, \JsonSeria
         'category_id' => 'mixed',
         'category_name' => 'mixed',
         'start_groups_removed' => 'mixed',
+        'race_types' => 'mixed',
+        'race_types_moved' => 'mixed',
+        'race_types_dropped' => 'mixed',
+        'race_types_kept' => 'mixed',
         'number_detached' => 'mixed',
         'detached_number' => 'mixed',
         'number_detach_outcome' => 'mixed',
@@ -80,6 +84,10 @@ class CategoryChangeResultDTO implements ModelInterface, ArrayAccess, \JsonSeria
         'category_id' => 'int64',
         'category_name' => null,
         'start_groups_removed' => null,
+        'race_types' => null,
+        'race_types_moved' => null,
+        'race_types_dropped' => null,
+        'race_types_kept' => null,
         'number_detached' => null,
         'detached_number' => null,
         'number_detach_outcome' => null,
@@ -96,6 +104,10 @@ class CategoryChangeResultDTO implements ModelInterface, ArrayAccess, \JsonSeria
         'category_id' => true,
         'category_name' => true,
         'start_groups_removed' => true,
+        'race_types' => true,
+        'race_types_moved' => true,
+        'race_types_dropped' => true,
+        'race_types_kept' => true,
         'number_detached' => true,
         'detached_number' => true,
         'number_detach_outcome' => true,
@@ -192,6 +204,10 @@ class CategoryChangeResultDTO implements ModelInterface, ArrayAccess, \JsonSeria
         'category_id' => 'categoryId',
         'category_name' => 'categoryName',
         'start_groups_removed' => 'startGroupsRemoved',
+        'race_types' => 'raceTypes',
+        'race_types_moved' => 'raceTypesMoved',
+        'race_types_dropped' => 'raceTypesDropped',
+        'race_types_kept' => 'raceTypesKept',
         'number_detached' => 'numberDetached',
         'detached_number' => 'detachedNumber',
         'number_detach_outcome' => 'numberDetachOutcome',
@@ -208,6 +224,10 @@ class CategoryChangeResultDTO implements ModelInterface, ArrayAccess, \JsonSeria
         'category_id' => 'setCategoryId',
         'category_name' => 'setCategoryName',
         'start_groups_removed' => 'setStartGroupsRemoved',
+        'race_types' => 'setRaceTypes',
+        'race_types_moved' => 'setRaceTypesMoved',
+        'race_types_dropped' => 'setRaceTypesDropped',
+        'race_types_kept' => 'setRaceTypesKept',
         'number_detached' => 'setNumberDetached',
         'detached_number' => 'setDetachedNumber',
         'number_detach_outcome' => 'setNumberDetachOutcome',
@@ -224,6 +244,10 @@ class CategoryChangeResultDTO implements ModelInterface, ArrayAccess, \JsonSeria
         'category_id' => 'getCategoryId',
         'category_name' => 'getCategoryName',
         'start_groups_removed' => 'getStartGroupsRemoved',
+        'race_types' => 'getRaceTypes',
+        'race_types_moved' => 'getRaceTypesMoved',
+        'race_types_dropped' => 'getRaceTypesDropped',
+        'race_types_kept' => 'getRaceTypesKept',
         'number_detached' => 'getNumberDetached',
         'detached_number' => 'getDetachedNumber',
         'number_detach_outcome' => 'getNumberDetachOutcome',
@@ -310,6 +334,10 @@ class CategoryChangeResultDTO implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('category_id', $data ?? [], null);
         $this->setIfExists('category_name', $data ?? [], null);
         $this->setIfExists('start_groups_removed', $data ?? [], null);
+        $this->setIfExists('race_types', $data ?? [], null);
+        $this->setIfExists('race_types_moved', $data ?? [], null);
+        $this->setIfExists('race_types_dropped', $data ?? [], null);
+        $this->setIfExists('race_types_kept', $data ?? [], null);
         $this->setIfExists('number_detached', $data ?? [], null);
         $this->setIfExists('detached_number', $data ?? [], null);
         $this->setIfExists('number_detach_outcome', $data ?? [], null);
@@ -499,6 +527,142 @@ class CategoryChangeResultDTO implements ModelInterface, ArrayAccess, \JsonSeria
             }
         }
         $this->container['start_groups_removed'] = $start_groups_removed;
+
+        return $this;
+    }
+
+    /**
+     * Gets race_types
+     *
+     * @return mixed|null
+     */
+    public function getRaceTypes()
+    {
+        return $this->container['race_types'];
+    }
+
+    /**
+     * Sets race_types
+     *
+     * @param mixed|null $race_types race_types
+     *
+     * @return self
+     */
+    public function setRaceTypes($race_types)
+    {
+        if (is_null($race_types)) {
+            array_push($this->openAPINullablesSetToNull, 'race_types');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('race_types', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['race_types'] = $race_types;
+
+        return $this;
+    }
+
+    /**
+     * Gets race_types_moved
+     *
+     * @return mixed|null
+     */
+    public function getRaceTypesMoved()
+    {
+        return $this->container['race_types_moved'];
+    }
+
+    /**
+     * Sets race_types_moved
+     *
+     * @param mixed|null $race_types_moved race_types_moved
+     *
+     * @return self
+     */
+    public function setRaceTypesMoved($race_types_moved)
+    {
+        if (is_null($race_types_moved)) {
+            array_push($this->openAPINullablesSetToNull, 'race_types_moved');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('race_types_moved', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['race_types_moved'] = $race_types_moved;
+
+        return $this;
+    }
+
+    /**
+     * Gets race_types_dropped
+     *
+     * @return mixed|null
+     */
+    public function getRaceTypesDropped()
+    {
+        return $this->container['race_types_dropped'];
+    }
+
+    /**
+     * Sets race_types_dropped
+     *
+     * @param mixed|null $race_types_dropped race_types_dropped
+     *
+     * @return self
+     */
+    public function setRaceTypesDropped($race_types_dropped)
+    {
+        if (is_null($race_types_dropped)) {
+            array_push($this->openAPINullablesSetToNull, 'race_types_dropped');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('race_types_dropped', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['race_types_dropped'] = $race_types_dropped;
+
+        return $this;
+    }
+
+    /**
+     * Gets race_types_kept
+     *
+     * @return mixed|null
+     */
+    public function getRaceTypesKept()
+    {
+        return $this->container['race_types_kept'];
+    }
+
+    /**
+     * Sets race_types_kept
+     *
+     * @param mixed|null $race_types_kept race_types_kept
+     *
+     * @return self
+     */
+    public function setRaceTypesKept($race_types_kept)
+    {
+        if (is_null($race_types_kept)) {
+            array_push($this->openAPINullablesSetToNull, 'race_types_kept');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('race_types_kept', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['race_types_kept'] = $race_types_kept;
 
         return $this;
     }

@@ -63,6 +63,7 @@ class CategoryChangePreviewDTO implements ModelInterface, ArrayAccess, \JsonSeri
         'current_category_name' => 'mixed',
         'target_category_id' => 'mixed',
         'target_category_name' => 'mixed',
+        'race_types' => 'mixed',
         'races_left' => 'mixed',
         'races_joined' => 'mixed',
         'start_groups_left' => 'mixed',
@@ -89,6 +90,7 @@ class CategoryChangePreviewDTO implements ModelInterface, ArrayAccess, \JsonSeri
         'current_category_name' => null,
         'target_category_id' => 'int64',
         'target_category_name' => null,
+        'race_types' => null,
         'races_left' => null,
         'races_joined' => null,
         'start_groups_left' => null,
@@ -113,6 +115,7 @@ class CategoryChangePreviewDTO implements ModelInterface, ArrayAccess, \JsonSeri
         'current_category_name' => true,
         'target_category_id' => true,
         'target_category_name' => true,
+        'race_types' => true,
         'races_left' => true,
         'races_joined' => true,
         'start_groups_left' => true,
@@ -217,6 +220,7 @@ class CategoryChangePreviewDTO implements ModelInterface, ArrayAccess, \JsonSeri
         'current_category_name' => 'currentCategoryName',
         'target_category_id' => 'targetCategoryId',
         'target_category_name' => 'targetCategoryName',
+        'race_types' => 'raceTypes',
         'races_left' => 'racesLeft',
         'races_joined' => 'racesJoined',
         'start_groups_left' => 'startGroupsLeft',
@@ -241,6 +245,7 @@ class CategoryChangePreviewDTO implements ModelInterface, ArrayAccess, \JsonSeri
         'current_category_name' => 'setCurrentCategoryName',
         'target_category_id' => 'setTargetCategoryId',
         'target_category_name' => 'setTargetCategoryName',
+        'race_types' => 'setRaceTypes',
         'races_left' => 'setRacesLeft',
         'races_joined' => 'setRacesJoined',
         'start_groups_left' => 'setStartGroupsLeft',
@@ -265,6 +270,7 @@ class CategoryChangePreviewDTO implements ModelInterface, ArrayAccess, \JsonSeri
         'current_category_name' => 'getCurrentCategoryName',
         'target_category_id' => 'getTargetCategoryId',
         'target_category_name' => 'getTargetCategoryName',
+        'race_types' => 'getRaceTypes',
         'races_left' => 'getRacesLeft',
         'races_joined' => 'getRacesJoined',
         'start_groups_left' => 'getStartGroupsLeft',
@@ -357,6 +363,7 @@ class CategoryChangePreviewDTO implements ModelInterface, ArrayAccess, \JsonSeri
         $this->setIfExists('current_category_name', $data ?? [], null);
         $this->setIfExists('target_category_id', $data ?? [], null);
         $this->setIfExists('target_category_name', $data ?? [], null);
+        $this->setIfExists('race_types', $data ?? [], null);
         $this->setIfExists('races_left', $data ?? [], null);
         $this->setIfExists('races_joined', $data ?? [], null);
         $this->setIfExists('start_groups_left', $data ?? [], null);
@@ -592,9 +599,44 @@ class CategoryChangePreviewDTO implements ModelInterface, ArrayAccess, \JsonSeri
     }
 
     /**
+     * Gets race_types
+     *
+     * @return mixed|null
+     */
+    public function getRaceTypes()
+    {
+        return $this->container['race_types'];
+    }
+
+    /**
+     * Sets race_types
+     *
+     * @param mixed|null $race_types race_types
+     *
+     * @return self
+     */
+    public function setRaceTypes($race_types)
+    {
+        if (is_null($race_types)) {
+            array_push($this->openAPINullablesSetToNull, 'race_types');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('race_types', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['race_types'] = $race_types;
+
+        return $this;
+    }
+
+    /**
      * Gets races_left
      *
      * @return mixed|null
+     * @deprecated
      */
     public function getRacesLeft()
     {
@@ -607,6 +649,7 @@ class CategoryChangePreviewDTO implements ModelInterface, ArrayAccess, \JsonSeri
      * @param mixed|null $races_left races_left
      *
      * @return self
+     * @deprecated
      */
     public function setRacesLeft($races_left)
     {
@@ -629,6 +672,7 @@ class CategoryChangePreviewDTO implements ModelInterface, ArrayAccess, \JsonSeri
      * Gets races_joined
      *
      * @return mixed|null
+     * @deprecated
      */
     public function getRacesJoined()
     {
@@ -641,6 +685,7 @@ class CategoryChangePreviewDTO implements ModelInterface, ArrayAccess, \JsonSeri
      * @param mixed|null $races_joined races_joined
      *
      * @return self
+     * @deprecated
      */
     public function setRacesJoined($races_joined)
     {
@@ -663,6 +708,7 @@ class CategoryChangePreviewDTO implements ModelInterface, ArrayAccess, \JsonSeri
      * Gets start_groups_left
      *
      * @return mixed|null
+     * @deprecated
      */
     public function getStartGroupsLeft()
     {
@@ -675,6 +721,7 @@ class CategoryChangePreviewDTO implements ModelInterface, ArrayAccess, \JsonSeri
      * @param mixed|null $start_groups_left start_groups_left
      *
      * @return self
+     * @deprecated
      */
     public function setStartGroupsLeft($start_groups_left)
     {

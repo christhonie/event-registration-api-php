@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **current_category_name** | **mixed** |  | [optional]
 **target_category_id** | **mixed** |  | [optional]
 **target_category_name** | **mixed** |  | [optional]
+**race_types** | **mixed** |  | [optional]
 **races_left** | **mixed** |  | [optional]
 **races_joined** | **mixed** |  | [optional]
 **start_groups_left** | **mixed** |  | [optional]

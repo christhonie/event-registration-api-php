@@ -63,7 +63,10 @@ class StartGroupRef implements ModelInterface, ArrayAccess, \JsonSerializable
         'race_name' => 'mixed',
         'start_group_seq' => 'mixed',
         'start_time' => 'mixed',
-        'participant_seq' => 'mixed'
+        'participant_seq' => 'mixed',
+        'race_id' => 'mixed',
+        'race_category_name' => 'mixed',
+        'round_name' => 'mixed'
     ];
 
     /**
@@ -79,7 +82,10 @@ class StartGroupRef implements ModelInterface, ArrayAccess, \JsonSerializable
         'race_name' => null,
         'start_group_seq' => 'int32',
         'start_time' => 'date-time',
-        'participant_seq' => 'int32'
+        'participant_seq' => 'int32',
+        'race_id' => 'int64',
+        'race_category_name' => null,
+        'round_name' => null
     ];
 
     /**
@@ -93,7 +99,10 @@ class StartGroupRef implements ModelInterface, ArrayAccess, \JsonSerializable
         'race_name' => true,
         'start_group_seq' => true,
         'start_time' => true,
-        'participant_seq' => true
+        'participant_seq' => true,
+        'race_id' => true,
+        'race_category_name' => true,
+        'round_name' => true
     ];
 
     /**
@@ -187,7 +196,10 @@ class StartGroupRef implements ModelInterface, ArrayAccess, \JsonSerializable
         'race_name' => 'raceName',
         'start_group_seq' => 'startGroupSeq',
         'start_time' => 'startTime',
-        'participant_seq' => 'participantSeq'
+        'participant_seq' => 'participantSeq',
+        'race_id' => 'raceId',
+        'race_category_name' => 'raceCategoryName',
+        'round_name' => 'roundName'
     ];
 
     /**
@@ -201,7 +213,10 @@ class StartGroupRef implements ModelInterface, ArrayAccess, \JsonSerializable
         'race_name' => 'setRaceName',
         'start_group_seq' => 'setStartGroupSeq',
         'start_time' => 'setStartTime',
-        'participant_seq' => 'setParticipantSeq'
+        'participant_seq' => 'setParticipantSeq',
+        'race_id' => 'setRaceId',
+        'race_category_name' => 'setRaceCategoryName',
+        'round_name' => 'setRoundName'
     ];
 
     /**
@@ -215,7 +230,10 @@ class StartGroupRef implements ModelInterface, ArrayAccess, \JsonSerializable
         'race_name' => 'getRaceName',
         'start_group_seq' => 'getStartGroupSeq',
         'start_time' => 'getStartTime',
-        'participant_seq' => 'getParticipantSeq'
+        'participant_seq' => 'getParticipantSeq',
+        'race_id' => 'getRaceId',
+        'race_category_name' => 'getRaceCategoryName',
+        'round_name' => 'getRoundName'
     ];
 
     /**
@@ -281,6 +299,9 @@ class StartGroupRef implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('start_group_seq', $data ?? [], null);
         $this->setIfExists('start_time', $data ?? [], null);
         $this->setIfExists('participant_seq', $data ?? [], null);
+        $this->setIfExists('race_id', $data ?? [], null);
+        $this->setIfExists('race_category_name', $data ?? [], null);
+        $this->setIfExists('round_name', $data ?? [], null);
     }
 
     /**
@@ -525,6 +546,108 @@ class StartGroupRef implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['participant_seq'] = $participant_seq;
+
+        return $this;
+    }
+
+    /**
+     * Gets race_id
+     *
+     * @return mixed|null
+     */
+    public function getRaceId()
+    {
+        return $this->container['race_id'];
+    }
+
+    /**
+     * Sets race_id
+     *
+     * @param mixed|null $race_id race_id
+     *
+     * @return self
+     */
+    public function setRaceId($race_id)
+    {
+        if (is_null($race_id)) {
+            array_push($this->openAPINullablesSetToNull, 'race_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('race_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['race_id'] = $race_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets race_category_name
+     *
+     * @return mixed|null
+     */
+    public function getRaceCategoryName()
+    {
+        return $this->container['race_category_name'];
+    }
+
+    /**
+     * Sets race_category_name
+     *
+     * @param mixed|null $race_category_name race_category_name
+     *
+     * @return self
+     */
+    public function setRaceCategoryName($race_category_name)
+    {
+        if (is_null($race_category_name)) {
+            array_push($this->openAPINullablesSetToNull, 'race_category_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('race_category_name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['race_category_name'] = $race_category_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets round_name
+     *
+     * @return mixed|null
+     */
+    public function getRoundName()
+    {
+        return $this->container['round_name'];
+    }
+
+    /**
+     * Sets round_name
+     *
+     * @param mixed|null $round_name round_name
+     *
+     * @return self
+     */
+    public function setRoundName($round_name)
+    {
+        if (is_null($round_name)) {
+            array_push($this->openAPINullablesSetToNull, 'round_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('round_name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['round_name'] = $round_name;
 
         return $this;
     }
