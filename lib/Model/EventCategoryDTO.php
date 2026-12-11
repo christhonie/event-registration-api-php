@@ -36,7 +36,7 @@ use \Idealogic\RegistrationAPI\ObjectSerializer;
  * EventCategoryDTO Class Doc Comment
  *
  * @category Class
- * @description A category associated with a Series or Event. Combines what would otherwise be a SeriesCategory and EventCategory into one entity — a row with &#x60;series&#x60; set is a series-level category, a row with &#x60;event&#x60; set is an event-level category.  **Three-tier cascading inheritance.** Shared attributes (name, age range, gender, product, policy flags) cascade &#x60;Category → series-level EventCategory → event-level EventCategory&#x60;. Each layer can override locally.  **Origin surface.** For each inheritable field &#x60;xxx&#x60;, the DTO carries: * &#x60;xxx&#x60; — effective (cascaded) value; read + write. To clear a local override and re-inherit, send the field as null, on PUT or on PATCH; a PATCH that leaves a field out keeps it. Note: &#x60;name&#x60; is currently @NotNull-validated and cannot be cleared on either endpoint (PATCH ignores a null name) — clearing a redundant local &#x60;name&#x60; requires the data-layer cleanup, not the API. * &#x60;xxxLocal&#x60; — raw column value; read-only. &#x60;null&#x60; means \&quot;inherited, not overridden\&quot;. * &#x60;xxxOrigin&#x60; — &#x60;LOCAL&#x60; | &#x60;SERIES&#x60; | &#x60;CATEGORY&#x60; | &#x60;NONE&#x60;; read-only. Tells the UI which layer the effective value came from.  **Parentage rule.** An event-level row is in exactly one of three states: series-linked (seriesCategory set, sourceCategory null), standalone-standard (sourceCategory set, seriesCategory null), or ad-hoc (both null). Setting both pointers on an event-level row is rejected by validation.
+ * @description A category associated with a Series or Event. Combines what would otherwise be a SeriesCategory and EventCategory into one entity — a row with &#x60;series&#x60; set is a series-level category, a row with &#x60;event&#x60; set is an event-level category.  **Three-tier cascading inheritance.** Shared attributes (name, age range, gender, product, policy flags) cascade &#x60;Category → series-level EventCategory → event-level EventCategory&#x60;. Each layer can override locally.  **Origin surface.** For each inheritable field &#x60;xxx&#x60;, the DTO carries: * &#x60;xxx&#x60; — effective (cascaded) value; read + write. To clear a local override and re-inherit, send the field as null, on PUT or on PATCH; a PATCH that leaves a field out keeps it. Note: &#x60;name&#x60; is required unless the row has a series category or a standard category. On POST or PUT such a row may send &#x60;name&#x60; as null (or leave it out) to keep no local name and inherit it; a row with neither is refused. PATCH ignores a null name. * &#x60;xxxLocal&#x60; — raw column value; read-only. &#x60;null&#x60; means \&quot;inherited, not overridden\&quot;. * &#x60;xxxOrigin&#x60; — &#x60;LOCAL&#x60; | &#x60;SERIES&#x60; | &#x60;CATEGORY&#x60; | &#x60;NONE&#x60;; read-only. Tells the UI which layer the effective value came from.  **Parentage rule.** An event-level row is in exactly one of three states: series-linked (seriesCategory set, sourceCategory null), standalone-standard (sourceCategory set, seriesCategory null), or ad-hoc (both null). Setting both pointers on an event-level row is rejected by validation.
  * @package  Idealogic\RegistrationAPI
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -780,14 +780,11 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        if ($this->container['name'] === null) {
-            $invalidProperties[] = "'name' can't be null";
-        }
-        if ((mb_strlen($this->container['name']) > 50)) {
+        if (!is_null($this->container['name']) && (mb_strlen($this->container['name']) > 50)) {
             $invalidProperties[] = "invalid value for 'name', the character length must be smaller than or equal to 50.";
         }
 
-        if ((mb_strlen($this->container['name']) < 0)) {
+        if (!is_null($this->container['name']) && (mb_strlen($this->container['name']) < 0)) {
             $invalidProperties[] = "invalid value for 'name', the character length must be bigger than or equal to 0.";
         }
 
@@ -951,7 +948,7 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets name
      *
-     * @return mixed
+     * @return mixed|null
      */
     public function getName()
     {
@@ -961,7 +958,7 @@ class EventCategoryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets name
      *
-     * @param mixed $name name
+     * @param mixed|null $name Effective name. On create or replace it may be left out when seriesCategory or sourceCategory is given: the row then keeps no local name and inherits it (ADO #3256, E17).
      *
      * @return self
      */

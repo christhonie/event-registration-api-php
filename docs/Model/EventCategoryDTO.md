@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **mixed** |  | [optional]
-**name** | **mixed** |  |
+**name** | **mixed** | Effective name. On create or replace it may be left out when seriesCategory or sourceCategory is given: the row then keeps no local name and inherits it (ADO #3256, E17). | [optional]
 **min_age** | **mixed** | Effective minimum allowed age — cascaded from seriesCategory or sourceCategory if not set locally. Set null on write to clear the local override and re-inherit. | [optional]
 **max_age** | **mixed** | Effective maximum allowed age — cascaded from seriesCategory or sourceCategory if not set locally. Set null on write to clear the local override and re-inherit. | [optional]
 **gender** | **mixed** | Effective gender restriction — cascaded from seriesCategory or sourceCategory if not set locally. Set null on write to clear the local override and re-inherit. | [optional]
