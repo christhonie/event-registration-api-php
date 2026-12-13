@@ -62,6 +62,7 @@ class ResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'mixed',
         'name' => 'mixed',
         'state' => 'mixed',
+        'kind' => 'mixed',
         'active' => 'mixed',
         'gender' => 'mixed',
         'approved_by' => 'mixed',
@@ -95,6 +96,7 @@ class ResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'int64',
         'name' => null,
         'state' => null,
+        'kind' => null,
         'active' => null,
         'gender' => null,
         'approved_by' => null,
@@ -126,6 +128,7 @@ class ResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => true,
         'name' => true,
         'state' => true,
+        'kind' => true,
         'active' => true,
         'gender' => true,
         'approved_by' => true,
@@ -237,6 +240,7 @@ class ResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'id',
         'name' => 'name',
         'state' => 'state',
+        'kind' => 'kind',
         'active' => 'active',
         'gender' => 'gender',
         'approved_by' => 'approvedBy',
@@ -268,6 +272,7 @@ class ResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'setId',
         'name' => 'setName',
         'state' => 'setState',
+        'kind' => 'setKind',
         'active' => 'setActive',
         'gender' => 'setGender',
         'approved_by' => 'setApprovedBy',
@@ -299,6 +304,7 @@ class ResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'id' => 'getId',
         'name' => 'getName',
         'state' => 'getState',
+        'kind' => 'getKind',
         'active' => 'getActive',
         'gender' => 'getGender',
         'approved_by' => 'getApprovedBy',
@@ -368,6 +374,11 @@ class ResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     public const STATE_REPLACED = 'REPLACED';
     public const STATE_DELETED = 'DELETED';
     public const STATE_FAILED = 'FAILED';
+    public const KIND_RACE_RESULTS = 'RACE_RESULTS';
+    public const KIND_LAP_ADJUSTED = 'LAP_ADJUSTED';
+    public const KIND_SEEDING = 'SEEDING';
+    public const KIND_STANDING = 'STANDING';
+    public const KIND_OTHER = 'OTHER';
     public const GENDER_UNKNOWN = 'UNKNOWN';
     public const GENDER_MALE = 'MALE';
     public const GENDER_FEMALE = 'FEMALE';
@@ -386,6 +397,22 @@ class ResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             self::STATE_REPLACED,
             self::STATE_DELETED,
             self::STATE_FAILED,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getKindAllowableValues()
+    {
+        return [
+            self::KIND_RACE_RESULTS,
+            self::KIND_LAP_ADJUSTED,
+            self::KIND_SEEDING,
+            self::KIND_STANDING,
+            self::KIND_OTHER,
         ];
     }
 
@@ -421,6 +448,7 @@ class ResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('state', $data ?? [], null);
+        $this->setIfExists('kind', $data ?? [], null);
         $this->setIfExists('active', $data ?? [], null);
         $this->setIfExists('gender', $data ?? [], null);
         $this->setIfExists('approved_by', $data ?? [], null);
@@ -483,6 +511,15 @@ class ResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'state', must be one of '%s'",
                 $this->container['state'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getKindAllowableValues();
+        if (!is_null($this->container['kind']) && !in_array($this->container['kind'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'kind', must be one of '%s'",
+                $this->container['kind'],
                 implode("', '", $allowedValues)
             );
         }
@@ -661,6 +698,50 @@ class ResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             );
         }
         $this->container['state'] = $state;
+
+        return $this;
+    }
+
+    /**
+     * Gets kind
+     *
+     * @return mixed|null
+     */
+    public function getKind()
+    {
+        return $this->container['kind'];
+    }
+
+    /**
+     * Sets kind
+     *
+     * @param mixed|null $kind What the set holds. Set by the server when it creates the set, and ignored on create and update: RACE_RESULTS is the only kind that is published.
+     *
+     * @return self
+     */
+    public function setKind($kind)
+    {
+        if (is_null($kind)) {
+            array_push($this->openAPINullablesSetToNull, 'kind');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('kind', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = $this->getKindAllowableValues();
+        if (!is_null($kind) && !in_array($kind, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'kind', must be one of '%s'",
+                    $kind,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['kind'] = $kind;
 
         return $this;
     }

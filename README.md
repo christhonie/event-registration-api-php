@@ -458,6 +458,7 @@ Class | Method | HTTP request | Description
 - [SeriesCreate](docs/Model/SeriesCreate.md)
 - [SeriesDTO](docs/Model/SeriesDTO.md)
 - [SeriesDeleteReason](docs/Model/SeriesDeleteReason.md)
+- [SeriesExpensesDTO](docs/Model/SeriesExpensesDTO.md)
 - [SeriesInUseProblem](docs/Model/SeriesInUseProblem.md)
 - [SeriesOverview](docs/Model/SeriesOverview.md)
 - [SeriesProduct](docs/Model/SeriesProduct.md)

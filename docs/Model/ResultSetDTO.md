@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **id** | **mixed** |  | [optional]
 **name** | **mixed** |  | [optional]
 **state** | **mixed** |  | [optional]
+**kind** | **mixed** | What the set holds. Set by the server when it creates the set, and ignored on create and update: RACE_RESULTS is the only kind that is published. | [optional] [readonly]
 **active** | **mixed** |  |
 **gender** | **mixed** |  | [optional]
 **approved_by** | **mixed** |  | [optional]
