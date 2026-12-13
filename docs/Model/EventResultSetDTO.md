@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **approved_by** | **mixed** | Who approved the set; absent unless it is approved. | [optional]
 **approved_on** | **mixed** |  | [optional]
 **last_update** | **mixed** | When an import last created or changed the set. Absent for sets imported before it was recorded. | [optional]
+**corrected** | **mixed** | True when the set is a correction: a new version of a set that was published, made by an import over it. It starts provisional, so the race stays in public view until the correction is approved. | [optional]
 **custom_list1_name** | **mixed** | The label of custom-list column 1 (school, club), from the set or else the event; absent when unused. | [optional]
 **custom_list2_name** | **mixed** |  | [optional]
 **custom_list3_name** | **mixed** |  | [optional]

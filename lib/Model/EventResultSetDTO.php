@@ -70,6 +70,7 @@ class EventResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
         'approved_by' => 'mixed',
         'approved_on' => 'mixed',
         'last_update' => 'mixed',
+        'corrected' => 'mixed',
         'custom_list1_name' => 'mixed',
         'custom_list2_name' => 'mixed',
         'custom_list3_name' => 'mixed'
@@ -94,6 +95,7 @@ class EventResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
         'approved_by' => null,
         'approved_on' => 'date-time',
         'last_update' => 'date-time',
+        'corrected' => null,
         'custom_list1_name' => null,
         'custom_list2_name' => null,
         'custom_list3_name' => null
@@ -116,6 +118,7 @@ class EventResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
         'approved_by' => true,
         'approved_on' => true,
         'last_update' => true,
+        'corrected' => true,
         'custom_list1_name' => true,
         'custom_list2_name' => true,
         'custom_list3_name' => true
@@ -218,6 +221,7 @@ class EventResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
         'approved_by' => 'approvedBy',
         'approved_on' => 'approvedOn',
         'last_update' => 'lastUpdate',
+        'corrected' => 'corrected',
         'custom_list1_name' => 'customList1Name',
         'custom_list2_name' => 'customList2Name',
         'custom_list3_name' => 'customList3Name'
@@ -240,6 +244,7 @@ class EventResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
         'approved_by' => 'setApprovedBy',
         'approved_on' => 'setApprovedOn',
         'last_update' => 'setLastUpdate',
+        'corrected' => 'setCorrected',
         'custom_list1_name' => 'setCustomList1Name',
         'custom_list2_name' => 'setCustomList2Name',
         'custom_list3_name' => 'setCustomList3Name'
@@ -262,6 +267,7 @@ class EventResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
         'approved_by' => 'getApprovedBy',
         'approved_on' => 'getApprovedOn',
         'last_update' => 'getLastUpdate',
+        'corrected' => 'getCorrected',
         'custom_list1_name' => 'getCustomList1Name',
         'custom_list2_name' => 'getCustomList2Name',
         'custom_list3_name' => 'getCustomList3Name'
@@ -379,6 +385,7 @@ class EventResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
         $this->setIfExists('approved_by', $data ?? [], null);
         $this->setIfExists('approved_on', $data ?? [], null);
         $this->setIfExists('last_update', $data ?? [], null);
+        $this->setIfExists('corrected', $data ?? [], null);
         $this->setIfExists('custom_list1_name', $data ?? [], null);
         $this->setIfExists('custom_list2_name', $data ?? [], null);
         $this->setIfExists('custom_list3_name', $data ?? [], null);
@@ -834,6 +841,40 @@ class EventResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
             }
         }
         $this->container['last_update'] = $last_update;
+
+        return $this;
+    }
+
+    /**
+     * Gets corrected
+     *
+     * @return mixed|null
+     */
+    public function getCorrected()
+    {
+        return $this->container['corrected'];
+    }
+
+    /**
+     * Sets corrected
+     *
+     * @param mixed|null $corrected True when the set is a correction: a new version of a set that was published, made by an import over it. It starts provisional, so the race stays in public view until the correction is approved.
+     *
+     * @return self
+     */
+    public function setCorrected($corrected)
+    {
+        if (is_null($corrected)) {
+            array_push($this->openAPINullablesSetToNull, 'corrected');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('corrected', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['corrected'] = $corrected;
 
         return $this;
     }

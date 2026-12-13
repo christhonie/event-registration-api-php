@@ -445,6 +445,7 @@ Class | Method | HTTP request | Description
 - [ResultRowDTO](docs/Model/ResultRowDTO.md)
 - [ResultSearchMatchDTO](docs/Model/ResultSearchMatchDTO.md)
 - [ResultSetDTO](docs/Model/ResultSetDTO.md)
+- [ResultSetDetailsDTO](docs/Model/ResultSetDetailsDTO.md)
 - [ResultSetTransitionDTO](docs/Model/ResultSetTransitionDTO.md)
 - [RoundDTO](docs/Model/RoundDTO.md)
 - [RoundTypeDTO](docs/Model/RoundTypeDTO.md)
