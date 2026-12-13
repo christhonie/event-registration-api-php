@@ -275,6 +275,7 @@ class FindingDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     public const PAGE_PROGRAMME = 'PROGRAMME';
     public const PAGE_TIMING = 'TIMING';
     public const PAGE_LEADERBOARDS = 'LEADERBOARDS';
+    public const PAGE_PRODUCTS = 'PRODUCTS';
 
     /**
      * Gets allowable values of the enum
@@ -304,6 +305,7 @@ class FindingDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             self::PAGE_PROGRAMME,
             self::PAGE_TIMING,
             self::PAGE_LEADERBOARDS,
+            self::PAGE_PRODUCTS,
         ];
     }
 

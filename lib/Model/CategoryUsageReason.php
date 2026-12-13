@@ -428,7 +428,7 @@ class CategoryUsageReason implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets items
      *
-     * @param mixed|null $items Which ones by id and name, for RACE_CATEGORIES; empty for the other reasons.
+     * @param mixed|null $items Which ones by id and name: the race categories for RACE_CATEGORIES, the events whose categories link it for LINKED_EVENT_CATEGORIES; empty for the other reasons.
      *
      * @return self
      */
