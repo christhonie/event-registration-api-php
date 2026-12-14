@@ -525,6 +525,7 @@ Class | Method | HTTP request | Description
 - [UnfitNumberWarning](docs/Model/UnfitNumberWarning.md)
 - [UnfitReportDTO](docs/Model/UnfitReportDTO.md)
 - [UninvoicedChargesDTO](docs/Model/UninvoicedChargesDTO.md)
+- [UninvoicedOrganiserDTO](docs/Model/UninvoicedOrganiserDTO.md)
 - [UnresolvedEp](docs/Model/UnresolvedEp.md)
 - [UserAccessibleOrgDTO](docs/Model/UserAccessibleOrgDTO.md)
 - [ValidVariablesResponse](docs/Model/ValidVariablesResponse.md)

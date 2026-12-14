@@ -1058,7 +1058,7 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets moved
      *
-     * @param mixed|null $moved Set only in the response to adding a race: how many participants moved to another start group when the race was added (ADO #2554).
+     * @param mixed|null $moved Set only in the response to adding a race, or to an update that makes it inactive or active again: how many participants moved to another start group (ADO #2554, #2855).
      *
      * @return self
      */
