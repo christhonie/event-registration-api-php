@@ -524,9 +524,6 @@ class ResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             );
         }
 
-        if ($this->container['active'] === null) {
-            $invalidProperties[] = "'active' can't be null";
-        }
         $allowedValues = $this->getGenderAllowableValues();
         if (!is_null($this->container['gender']) && !in_array($this->container['gender'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -671,7 +668,7 @@ class ResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets state
      *
-     * @param mixed|null $state state
+     * @param mixed|null $state Where the set is in its lifecycle. Server-owned: ignored on create and update. A new set starts DRAFT; it moves only through the publish, approve, withdraw and delete actions.
      *
      * @return self
      */
@@ -749,7 +746,7 @@ class ResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets active
      *
-     * @return mixed
+     * @return mixed|null
      */
     public function getActive()
     {
@@ -759,7 +756,7 @@ class ResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets active
      *
-     * @param mixed $active active
+     * @param mixed|null $active False once the set is retired: deleted, or replaced by a newer version. Server-owned: ignored on create and update. A new set starts active.
      *
      * @return self
      */
@@ -837,7 +834,7 @@ class ResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets approved_by
      *
-     * @param mixed|null $approved_by approved_by
+     * @param mixed|null $approved_by Who approved the set. Server-owned: ignored on create and update. Stamped by the approve action.
      *
      * @return self
      */
@@ -878,7 +875,7 @@ class ResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets approved_on
      *
-     * @param mixed|null $approved_on approved_on
+     * @param mixed|null $approved_on When the set was approved. Server-owned: ignored on create and update. Stamped by the approve action.
      *
      * @return self
      */
@@ -1171,7 +1168,7 @@ class ResultSetDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets replaces
      *
-     * @param \Idealogic\RegistrationAPI\Model\ResultSetDTO|null $replaces replaces
+     * @param \Idealogic\RegistrationAPI\Model\ResultSetDTO|null $replaces The earlier version this set replaces. Server-owned: ignored on create and update. Set only when a published set is corrected.
      *
      * @return self
      */
