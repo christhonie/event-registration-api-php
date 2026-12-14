@@ -73,6 +73,7 @@ class SeriesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'custom_list1_name' => 'mixed',
         'custom_list2_name' => 'mixed',
         'custom_list3_name' => 'mixed',
+        'points_calculator' => 'mixed',
         'number_type' => '\Idealogic\RegistrationAPI\Model\NumberTypeDTO',
         'tag_type' => '\Idealogic\RegistrationAPI\Model\TagTypeDTO',
         'sanctioning_organisation' => '\Idealogic\RegistrationAPI\Model\OrganisationDTO',
@@ -113,6 +114,7 @@ class SeriesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'custom_list1_name' => null,
         'custom_list2_name' => null,
         'custom_list3_name' => null,
+        'points_calculator' => null,
         'number_type' => null,
         'tag_type' => null,
         'sanctioning_organisation' => null,
@@ -151,6 +153,7 @@ class SeriesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'custom_list1_name' => true,
         'custom_list2_name' => true,
         'custom_list3_name' => true,
+        'points_calculator' => true,
         'number_type' => false,
         'tag_type' => false,
         'sanctioning_organisation' => false,
@@ -269,6 +272,7 @@ class SeriesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'custom_list1_name' => 'customList1Name',
         'custom_list2_name' => 'customList2Name',
         'custom_list3_name' => 'customList3Name',
+        'points_calculator' => 'pointsCalculator',
         'number_type' => 'numberType',
         'tag_type' => 'tagType',
         'sanctioning_organisation' => 'sanctioningOrganisation',
@@ -307,6 +311,7 @@ class SeriesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'custom_list1_name' => 'setCustomList1Name',
         'custom_list2_name' => 'setCustomList2Name',
         'custom_list3_name' => 'setCustomList3Name',
+        'points_calculator' => 'setPointsCalculator',
         'number_type' => 'setNumberType',
         'tag_type' => 'setTagType',
         'sanctioning_organisation' => 'setSanctioningOrganisation',
@@ -345,6 +350,7 @@ class SeriesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'custom_list1_name' => 'getCustomList1Name',
         'custom_list2_name' => 'getCustomList2Name',
         'custom_list3_name' => 'getCustomList3Name',
+        'points_calculator' => 'getPointsCalculator',
         'number_type' => 'getNumberType',
         'tag_type' => 'getTagType',
         'sanctioning_organisation' => 'getSanctioningOrganisation',
@@ -451,6 +457,7 @@ class SeriesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('custom_list1_name', $data ?? [], null);
         $this->setIfExists('custom_list2_name', $data ?? [], null);
         $this->setIfExists('custom_list3_name', $data ?? [], null);
+        $this->setIfExists('points_calculator', $data ?? [], null);
         $this->setIfExists('number_type', $data ?? [], null);
         $this->setIfExists('tag_type', $data ?? [], null);
         $this->setIfExists('sanctioning_organisation', $data ?? [], null);
@@ -559,6 +566,14 @@ class SeriesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
 
         if (!is_null($this->container['custom_list3_name']) && (mb_strlen($this->container['custom_list3_name']) < 0)) {
             $invalidProperties[] = "invalid value for 'custom_list3_name', the character length must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['points_calculator']) && (mb_strlen($this->container['points_calculator']) > 255)) {
+            $invalidProperties[] = "invalid value for 'points_calculator', the character length must be smaller than or equal to 255.";
+        }
+
+        if (!is_null($this->container['points_calculator']) && (mb_strlen($this->container['points_calculator']) < 0)) {
+            $invalidProperties[] = "invalid value for 'points_calculator', the character length must be bigger than or equal to 0.";
         }
 
         if ($this->container['sanctioning_organisation'] === null) {
@@ -1092,6 +1107,47 @@ class SeriesDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['custom_list3_name'] = $custom_list3_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets points_calculator
+     *
+     * @return mixed|null
+     */
+    public function getPointsCalculator()
+    {
+        return $this->container['points_calculator'];
+    }
+
+    /**
+     * Sets points_calculator
+     *
+     * @param mixed|null $points_calculator The series' points scale: the points calculator its events' result imports score with when the import names none, as a short code (sa-school, wpca-road-league) or a calculator class name. Null means the default scale. A change applies to results imported from then on.
+     *
+     * @return self
+     */
+    public function setPointsCalculator($points_calculator)
+    {
+        if (is_null($points_calculator)) {
+            array_push($this->openAPINullablesSetToNull, 'points_calculator');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('points_calculator', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($points_calculator) && (mb_strlen($points_calculator) > 255)) {
+            throw new \InvalidArgumentException('invalid length for $points_calculator when calling SeriesDTO., must be smaller than or equal to 255.');
+        }
+        if (!is_null($points_calculator) && (mb_strlen($points_calculator) < 0)) {
+            throw new \InvalidArgumentException('invalid length for $points_calculator when calling SeriesDTO., must be bigger than or equal to 0.');
+        }
+
+        $this->container['points_calculator'] = $points_calculator;
 
         return $this;
     }

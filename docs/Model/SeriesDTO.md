@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **custom_list1_name** | **mixed** |  | [optional]
 **custom_list2_name** | **mixed** |  | [optional]
 **custom_list3_name** | **mixed** |  | [optional]
+**points_calculator** | **mixed** | The series&#39; points scale: the points calculator its events&#39; result imports score with when the import names none, as a short code (sa-school, wpca-road-league) or a calculator class name. Null means the default scale. A change applies to results imported from then on. | [optional]
 **number_type** | [**\Idealogic\RegistrationAPI\Model\NumberTypeDTO**](NumberTypeDTO.md) | Default NumberType for the series. | [optional]
 **tag_type** | [**\Idealogic\RegistrationAPI\Model\TagTypeDTO**](TagTypeDTO.md) | Default TagType for the series. | [optional]
 **sanctioning_organisation** | [**\Idealogic\RegistrationAPI\Model\OrganisationDTO**](OrganisationDTO.md) | The organisation sanctioning the series. Used to filter the EventCategories. |

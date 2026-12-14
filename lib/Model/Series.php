@@ -73,6 +73,7 @@ class Series implements ModelInterface, ArrayAccess, \JsonSerializable
         'custom_list1_name' => 'mixed',
         'custom_list2_name' => 'mixed',
         'custom_list3_name' => 'mixed',
+        'points_calculator' => 'mixed',
         'product_day_license' => '\Idealogic\RegistrationAPI\Model\Product',
         'organisation_id' => 'mixed'
     ];
@@ -100,6 +101,7 @@ class Series implements ModelInterface, ArrayAccess, \JsonSerializable
         'custom_list1_name' => null,
         'custom_list2_name' => null,
         'custom_list3_name' => null,
+        'points_calculator' => null,
         'product_day_license' => null,
         'organisation_id' => 'int64'
     ];
@@ -125,6 +127,7 @@ class Series implements ModelInterface, ArrayAccess, \JsonSerializable
         'custom_list1_name' => true,
         'custom_list2_name' => true,
         'custom_list3_name' => true,
+        'points_calculator' => true,
         'product_day_license' => false,
         'organisation_id' => true
     ];
@@ -230,6 +233,7 @@ class Series implements ModelInterface, ArrayAccess, \JsonSerializable
         'custom_list1_name' => 'customList1Name',
         'custom_list2_name' => 'customList2Name',
         'custom_list3_name' => 'customList3Name',
+        'points_calculator' => 'pointsCalculator',
         'product_day_license' => 'productDayLicense',
         'organisation_id' => 'organisationId'
     ];
@@ -255,6 +259,7 @@ class Series implements ModelInterface, ArrayAccess, \JsonSerializable
         'custom_list1_name' => 'setCustomList1Name',
         'custom_list2_name' => 'setCustomList2Name',
         'custom_list3_name' => 'setCustomList3Name',
+        'points_calculator' => 'setPointsCalculator',
         'product_day_license' => 'setProductDayLicense',
         'organisation_id' => 'setOrganisationId'
     ];
@@ -280,6 +285,7 @@ class Series implements ModelInterface, ArrayAccess, \JsonSerializable
         'custom_list1_name' => 'getCustomList1Name',
         'custom_list2_name' => 'getCustomList2Name',
         'custom_list3_name' => 'getCustomList3Name',
+        'points_calculator' => 'getPointsCalculator',
         'product_day_license' => 'getProductDayLicense',
         'organisation_id' => 'getOrganisationId'
     ];
@@ -373,6 +379,7 @@ class Series implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('custom_list1_name', $data ?? [], null);
         $this->setIfExists('custom_list2_name', $data ?? [], null);
         $this->setIfExists('custom_list3_name', $data ?? [], null);
+        $this->setIfExists('points_calculator', $data ?? [], null);
         $this->setIfExists('product_day_license', $data ?? [], null);
         $this->setIfExists('organisation_id', $data ?? [], null);
     }
@@ -1031,6 +1038,40 @@ class Series implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['custom_list3_name'] = $custom_list3_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets points_calculator
+     *
+     * @return mixed|null
+     */
+    public function getPointsCalculator()
+    {
+        return $this->container['points_calculator'];
+    }
+
+    /**
+     * Sets points_calculator
+     *
+     * @param mixed|null $points_calculator points_calculator
+     *
+     * @return self
+     */
+    public function setPointsCalculator($points_calculator)
+    {
+        if (is_null($points_calculator)) {
+            array_push($this->openAPINullablesSetToNull, 'points_calculator');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('points_calculator', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['points_calculator'] = $points_calculator;
 
         return $this;
     }

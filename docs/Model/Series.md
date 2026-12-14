@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **custom_list1_name** | **mixed** |  | [optional]
 **custom_list2_name** | **mixed** |  | [optional]
 **custom_list3_name** | **mixed** |  | [optional]
+**points_calculator** | **mixed** |  | [optional]
 **product_day_license** | [**\Idealogic\RegistrationAPI\Model\Product**](Product.md) |  | [optional]
 **organisation_id** | **mixed** |  | [optional]
 
