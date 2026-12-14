@@ -58,12 +58,8 @@ class Categories implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'findings' => 'mixed',
         'categories' => 'mixed',
-        'with_entries' => 'mixed',
-        'race_categories' => 'mixed',
-        'series_name' => 'mixed',
-        'participants' => 'mixed'
+        'by_event' => 'mixed'
     ];
 
     /**
@@ -74,12 +70,8 @@ class Categories implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'findings' => null,
-        'categories' => 'int64',
-        'with_entries' => 'int64',
-        'race_categories' => 'int64',
-        'series_name' => null,
-        'participants' => 'int64'
+        'categories' => null,
+        'by_event' => null
     ];
 
     /**
@@ -88,12 +80,8 @@ class Categories implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'findings' => true,
         'categories' => true,
-        'with_entries' => true,
-        'race_categories' => true,
-        'series_name' => true,
-        'participants' => true
+        'by_event' => true
     ];
 
     /**
@@ -182,12 +170,8 @@ class Categories implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'findings' => 'findings',
         'categories' => 'categories',
-        'with_entries' => 'withEntries',
-        'race_categories' => 'raceCategories',
-        'series_name' => 'seriesName',
-        'participants' => 'participants'
+        'by_event' => 'byEvent'
     ];
 
     /**
@@ -196,12 +180,8 @@ class Categories implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'findings' => 'setFindings',
         'categories' => 'setCategories',
-        'with_entries' => 'setWithEntries',
-        'race_categories' => 'setRaceCategories',
-        'series_name' => 'setSeriesName',
-        'participants' => 'setParticipants'
+        'by_event' => 'setByEvent'
     ];
 
     /**
@@ -210,12 +190,8 @@ class Categories implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'findings' => 'getFindings',
         'categories' => 'getCategories',
-        'with_entries' => 'getWithEntries',
-        'race_categories' => 'getRaceCategories',
-        'series_name' => 'getSeriesName',
-        'participants' => 'getParticipants'
+        'by_event' => 'getByEvent'
     ];
 
     /**
@@ -275,12 +251,8 @@ class Categories implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(array $data = null)
     {
-        $this->setIfExists('findings', $data ?? [], null);
         $this->setIfExists('categories', $data ?? [], null);
-        $this->setIfExists('with_entries', $data ?? [], null);
-        $this->setIfExists('race_categories', $data ?? [], null);
-        $this->setIfExists('series_name', $data ?? [], null);
-        $this->setIfExists('participants', $data ?? [], null);
+        $this->setIfExists('by_event', $data ?? [], null);
     }
 
     /**
@@ -326,40 +298,6 @@ class Categories implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
     /**
-     * Gets findings
-     *
-     * @return mixed|null
-     */
-    public function getFindings()
-    {
-        return $this->container['findings'];
-    }
-
-    /**
-     * Sets findings
-     *
-     * @param mixed|null $findings The area's errors and warnings, in the order the checks reported them; empty when there are none.
-     *
-     * @return self
-     */
-    public function setFindings($findings)
-    {
-        if (is_null($findings)) {
-            array_push($this->openAPINullablesSetToNull, 'findings');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('findings', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['findings'] = $findings;
-
-        return $this;
-    }
-
-    /**
      * Gets categories
      *
      * @return mixed|null
@@ -372,7 +310,7 @@ class Categories implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets categories
      *
-     * @param mixed|null $categories The event's categories.
+     * @param mixed|null $categories categories
      *
      * @return self
      */
@@ -394,137 +332,35 @@ class Categories implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets with_entries
+     * Gets by_event
      *
      * @return mixed|null
      */
-    public function getWithEntries()
+    public function getByEvent()
     {
-        return $this->container['with_entries'];
+        return $this->container['by_event'];
     }
 
     /**
-     * Sets with_entries
+     * Sets by_event
      *
-     * @param mixed|null $with_entries Categories with at least one active participant.
+     * @param mixed|null $by_event by_event
      *
      * @return self
      */
-    public function setWithEntries($with_entries)
+    public function setByEvent($by_event)
     {
-        if (is_null($with_entries)) {
-            array_push($this->openAPINullablesSetToNull, 'with_entries');
+        if (is_null($by_event)) {
+            array_push($this->openAPINullablesSetToNull, 'by_event');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('with_entries', $nullablesSetToNull);
+            $index = array_search('by_event', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['with_entries'] = $with_entries;
-
-        return $this;
-    }
-
-    /**
-     * Gets race_categories
-     *
-     * @return mixed|null
-     */
-    public function getRaceCategories()
-    {
-        return $this->container['race_categories'];
-    }
-
-    /**
-     * Sets race_categories
-     *
-     * @param mixed|null $race_categories Race categories.
-     *
-     * @return self
-     */
-    public function setRaceCategories($race_categories)
-    {
-        if (is_null($race_categories)) {
-            array_push($this->openAPINullablesSetToNull, 'race_categories');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('race_categories', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['race_categories'] = $race_categories;
-
-        return $this;
-    }
-
-    /**
-     * Gets series_name
-     *
-     * @return mixed|null
-     */
-    public function getSeriesName()
-    {
-        return $this->container['series_name'];
-    }
-
-    /**
-     * Sets series_name
-     *
-     * @param mixed|null $series_name The event's series, when its categories come from it; absent otherwise.
-     *
-     * @return self
-     */
-    public function setSeriesName($series_name)
-    {
-        if (is_null($series_name)) {
-            array_push($this->openAPINullablesSetToNull, 'series_name');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('series_name', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['series_name'] = $series_name;
-
-        return $this;
-    }
-
-    /**
-     * Gets participants
-     *
-     * @return mixed|null
-     */
-    public function getParticipants()
-    {
-        return $this->container['participants'];
-    }
-
-    /**
-     * Sets participants
-     *
-     * @param mixed|null $participants Active participants.
-     *
-     * @return self
-     */
-    public function setParticipants($participants)
-    {
-        if (is_null($participants)) {
-            array_push($this->openAPINullablesSetToNull, 'participants');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('participants', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['participants'] = $participants;
+        $this->container['by_event'] = $by_event;
 
         return $this;
     }

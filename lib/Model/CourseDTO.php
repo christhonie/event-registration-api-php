@@ -65,6 +65,7 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'code' => 'mixed',
         'effective_code' => 'mixed',
         'lapped' => 'mixed',
+        'laps_for_races' => 'mixed',
         'event' => '\Idealogic\RegistrationAPI\Model\EventDTO',
         'type' => '\Idealogic\RegistrationAPI\Model\CourseTypeDTO'
     ];
@@ -84,6 +85,7 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'code' => null,
         'effective_code' => null,
         'lapped' => null,
+        'laps_for_races' => 'int32',
         'event' => null,
         'type' => null
     ];
@@ -101,6 +103,7 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'code' => true,
         'effective_code' => true,
         'lapped' => true,
+        'laps_for_races' => true,
         'event' => false,
         'type' => false
     ];
@@ -198,6 +201,7 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'code' => 'code',
         'effective_code' => 'effectiveCode',
         'lapped' => 'lapped',
+        'laps_for_races' => 'lapsForRaces',
         'event' => 'event',
         'type' => 'type'
     ];
@@ -215,6 +219,7 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'code' => 'setCode',
         'effective_code' => 'setEffectiveCode',
         'lapped' => 'setLapped',
+        'laps_for_races' => 'setLapsForRaces',
         'event' => 'setEvent',
         'type' => 'setType'
     ];
@@ -232,6 +237,7 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'code' => 'getCode',
         'effective_code' => 'getEffectiveCode',
         'lapped' => 'getLapped',
+        'laps_for_races' => 'getLapsForRaces',
         'event' => 'getEvent',
         'type' => 'getType'
     ];
@@ -300,6 +306,7 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('code', $data ?? [], null);
         $this->setIfExists('effective_code', $data ?? [], null);
         $this->setIfExists('lapped', $data ?? [], null);
+        $this->setIfExists('laps_for_races', $data ?? [], null);
         $this->setIfExists('event', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
     }
@@ -631,6 +638,40 @@ class CourseDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['lapped'] = $lapped;
+
+        return $this;
+    }
+
+    /**
+     * Gets laps_for_races
+     *
+     * @return mixed|null
+     */
+    public function getLapsForRaces()
+    {
+        return $this->container['laps_for_races'];
+    }
+
+    /**
+     * Sets laps_for_races
+     *
+     * @param mixed|null $laps_for_races Only when an update turns the course lapped and races are on it: the lap count those races take. Required then (lapsRequired). Not stored on the course and never returned.
+     *
+     * @return self
+     */
+    public function setLapsForRaces($laps_for_races)
+    {
+        if (is_null($laps_for_races)) {
+            array_push($this->openAPINullablesSetToNull, 'laps_for_races');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('laps_for_races', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['laps_for_races'] = $laps_for_races;
 
         return $this;
     }

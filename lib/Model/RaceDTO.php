@@ -76,7 +76,8 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'event_category' => '\Idealogic\RegistrationAPI\Model\EventCategoryDTO',
         'config' => '\Idealogic\RegistrationAPI\Model\RaceTypeConfigDTO',
         'moved' => 'mixed',
-        'entries' => 'mixed'
+        'entries' => 'mixed',
+        'has_results' => 'mixed'
     ];
 
     /**
@@ -105,7 +106,8 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'event_category' => null,
         'config' => null,
         'moved' => 'int64',
-        'entries' => 'int64'
+        'entries' => 'int64',
+        'has_results' => null
     ];
 
     /**
@@ -132,7 +134,8 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'event_category' => false,
         'config' => false,
         'moved' => true,
-        'entries' => true
+        'entries' => true,
+        'has_results' => true
     ];
 
     /**
@@ -239,7 +242,8 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'event_category' => 'eventCategory',
         'config' => 'config',
         'moved' => 'moved',
-        'entries' => 'entries'
+        'entries' => 'entries',
+        'has_results' => 'hasResults'
     ];
 
     /**
@@ -266,7 +270,8 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'event_category' => 'setEventCategory',
         'config' => 'setConfig',
         'moved' => 'setMoved',
-        'entries' => 'setEntries'
+        'entries' => 'setEntries',
+        'has_results' => 'setHasResults'
     ];
 
     /**
@@ -293,7 +298,8 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'event_category' => 'getEventCategory',
         'config' => 'getConfig',
         'moved' => 'getMoved',
-        'entries' => 'getEntries'
+        'entries' => 'getEntries',
+        'has_results' => 'getHasResults'
     ];
 
     /**
@@ -393,6 +399,7 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('config', $data ?? [], null);
         $this->setIfExists('moved', $data ?? [], null);
         $this->setIfExists('entries', $data ?? [], null);
+        $this->setIfExists('has_results', $data ?? [], null);
     }
 
     /**
@@ -1102,6 +1109,40 @@ class RaceDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['entries'] = $entries;
+
+        return $this;
+    }
+
+    /**
+     * Gets has_results
+     *
+     * @return mixed|null
+     */
+    public function getHasResults()
+    {
+        return $this->container['has_results'];
+    }
+
+    /**
+     * Sets has_results
+     *
+     * @param mixed|null $has_results Whether the race has results (ADO #2848): an active result set holds a result for it, drafts included. Its course and laps are then fixed, and it cannot be grouped, ungrouped or removed. Set when races are read. Ignored on write.
+     *
+     * @return self
+     */
+    public function setHasResults($has_results)
+    {
+        if (is_null($has_results)) {
+            array_push($this->openAPINullablesSetToNull, 'has_results');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('has_results', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['has_results'] = $has_results;
 
         return $this;
     }
