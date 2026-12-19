@@ -596,7 +596,7 @@ class FindingDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets item
      *
-     * @param mixed|null $item The row within the place, where the finding belongs to one: a custom list number (\"1\" to \"3\") or a registration process step's question type (for example \"TCA\"). Absent for the place as a whole.
+     * @param mixed|null $item The row within the place, where the finding belongs to one: a custom list number (\"1\" to \"3\"), a registration process step's question type (for example \"TCA\"), or a Races matrix cell as \"<event category id>:<event race type id>\". Absent for the place as a whole.
      *
      * @return self
      */

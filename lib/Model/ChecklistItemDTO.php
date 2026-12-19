@@ -69,6 +69,7 @@ class ChecklistItemDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'findings' => 'mixed',
         'screen' => 'mixed',
         'ticked_by' => 'mixed',
+        'ticked_by_display_name' => 'mixed',
         'ticked_at' => 'mixed'
     ];
 
@@ -90,6 +91,7 @@ class ChecklistItemDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'findings' => null,
         'screen' => null,
         'ticked_by' => null,
+        'ticked_by_display_name' => null,
         'ticked_at' => 'date-time'
     ];
 
@@ -109,6 +111,7 @@ class ChecklistItemDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'findings' => true,
         'screen' => true,
         'ticked_by' => true,
+        'ticked_by_display_name' => true,
         'ticked_at' => true
     ];
 
@@ -208,6 +211,7 @@ class ChecklistItemDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'findings' => 'findings',
         'screen' => 'screen',
         'ticked_by' => 'tickedBy',
+        'ticked_by_display_name' => 'tickedByDisplayName',
         'ticked_at' => 'tickedAt'
     ];
 
@@ -227,6 +231,7 @@ class ChecklistItemDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'findings' => 'setFindings',
         'screen' => 'setScreen',
         'ticked_by' => 'setTickedBy',
+        'ticked_by_display_name' => 'setTickedByDisplayName',
         'ticked_at' => 'setTickedAt'
     ];
 
@@ -246,6 +251,7 @@ class ChecklistItemDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'findings' => 'getFindings',
         'screen' => 'getScreen',
         'ticked_by' => 'getTickedBy',
+        'ticked_by_display_name' => 'getTickedByDisplayName',
         'ticked_at' => 'getTickedAt'
     ];
 
@@ -361,6 +367,7 @@ class ChecklistItemDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('findings', $data ?? [], null);
         $this->setIfExists('screen', $data ?? [], null);
         $this->setIfExists('ticked_by', $data ?? [], null);
+        $this->setIfExists('ticked_by_display_name', $data ?? [], null);
         $this->setIfExists('ticked_at', $data ?? [], null);
     }
 
@@ -782,7 +789,7 @@ class ChecklistItemDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets ticked_by
      *
-     * @param mixed|null $ticked_by Who ticked the task; absent while it is not ticked.
+     * @param mixed|null $ticked_by Who ticked the task, as stored: the operator's sign-in subject or an API key's label; absent while it is not ticked.
      *
      * @return self
      */
@@ -799,6 +806,40 @@ class ChecklistItemDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['ticked_by'] = $ticked_by;
+
+        return $this;
+    }
+
+    /**
+     * Gets ticked_by_display_name
+     *
+     * @return mixed|null
+     */
+    public function getTickedByDisplayName()
+    {
+        return $this->container['ticked_by_display_name'];
+    }
+
+    /**
+     * Sets ticked_by_display_name
+     *
+     * @param mixed|null $ticked_by_display_name The name of the person who ticked the task, from their account, or the API key's label; absent while it is not ticked, or when the stored subject belongs to no account.
+     *
+     * @return self
+     */
+    public function setTickedByDisplayName($ticked_by_display_name)
+    {
+        if (is_null($ticked_by_display_name)) {
+            array_push($this->openAPINullablesSetToNull, 'ticked_by_display_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('ticked_by_display_name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['ticked_by_display_name'] = $ticked_by_display_name;
 
         return $this;
     }
