@@ -835,7 +835,7 @@ class AffiliationRowDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets amount_received
      *
-     * @param mixed|null $amount_received amount_received
+     * @param mixed|null $amount_received What the lines of a paid order charged. Absent with no order, or when what a paid line charged is not known.
      *
      * @return self
      */
@@ -869,7 +869,7 @@ class AffiliationRowDTO implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets amount_outstanding
      *
-     * @param mixed $amount_outstanding The amount billed, less the discount and the amount received. Zero for a revoked affiliation.
+     * @param mixed $amount_outstanding The amount billed, less the discount and the amount received. Zero for a revoked affiliation, and when what a paid line charged is not known.
      *
      * @return self
      */

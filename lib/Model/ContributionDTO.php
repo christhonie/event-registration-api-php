@@ -36,7 +36,7 @@ use \Idealogic\RegistrationAPI\ObjectSerializer;
  * ContributionDTO Class Doc Comment
  *
  * @category Class
- * @description What an event or series brought the organiser: received, fees, charges and net, with its entries for information.
+ * @description What an event or series brought the organiser: received, fees, charges, what was paid on the organiser&#39;s behalf, and net, with its entries for information.
  * @package  Idealogic\RegistrationAPI
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -68,6 +68,7 @@ class ContributionDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'estimated_fees' => 'mixed',
         'fee_variance' => 'mixed',
         'charges' => 'mixed',
+        'on_behalf' => 'mixed',
         'net' => 'mixed',
         'received_by_service_provider' => 'mixed',
         'received_by_organiser' => 'mixed',
@@ -92,6 +93,7 @@ class ContributionDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'estimated_fees' => null,
         'fee_variance' => null,
         'charges' => null,
+        'on_behalf' => null,
         'net' => null,
         'received_by_service_provider' => null,
         'received_by_organiser' => null,
@@ -114,6 +116,7 @@ class ContributionDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'estimated_fees' => true,
         'fee_variance' => true,
         'charges' => true,
+        'on_behalf' => true,
         'net' => true,
         'received_by_service_provider' => true,
         'received_by_organiser' => true,
@@ -216,6 +219,7 @@ class ContributionDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'estimated_fees' => 'estimatedFees',
         'fee_variance' => 'feeVariance',
         'charges' => 'charges',
+        'on_behalf' => 'onBehalf',
         'net' => 'net',
         'received_by_service_provider' => 'receivedByServiceProvider',
         'received_by_organiser' => 'receivedByOrganiser',
@@ -238,6 +242,7 @@ class ContributionDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'estimated_fees' => 'setEstimatedFees',
         'fee_variance' => 'setFeeVariance',
         'charges' => 'setCharges',
+        'on_behalf' => 'setOnBehalf',
         'net' => 'setNet',
         'received_by_service_provider' => 'setReceivedByServiceProvider',
         'received_by_organiser' => 'setReceivedByOrganiser',
@@ -260,6 +265,7 @@ class ContributionDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'estimated_fees' => 'getEstimatedFees',
         'fee_variance' => 'getFeeVariance',
         'charges' => 'getCharges',
+        'on_behalf' => 'getOnBehalf',
         'net' => 'getNet',
         'received_by_service_provider' => 'getReceivedByServiceProvider',
         'received_by_organiser' => 'getReceivedByOrganiser',
@@ -333,6 +339,7 @@ class ContributionDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('estimated_fees', $data ?? [], null);
         $this->setIfExists('fee_variance', $data ?? [], null);
         $this->setIfExists('charges', $data ?? [], null);
+        $this->setIfExists('on_behalf', $data ?? [], null);
         $this->setIfExists('net', $data ?? [], null);
         $this->setIfExists('received_by_service_provider', $data ?? [], null);
         $this->setIfExists('received_by_organiser', $data ?? [], null);
@@ -675,6 +682,40 @@ class ContributionDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets on_behalf
+     *
+     * @return mixed|null
+     */
+    public function getOnBehalf()
+    {
+        return $this->container['on_behalf'];
+    }
+
+    /**
+     * Sets on_behalf
+     *
+     * @param mixed|null $on_behalf Paid by the service provider to suppliers on the organiser's behalf for this event: a cost of the event, so it comes off the net. In the balance it is paid over, the pair's, so it does not come off the event's part in the balance.
+     *
+     * @return self
+     */
+    public function setOnBehalf($on_behalf)
+    {
+        if (is_null($on_behalf)) {
+            array_push($this->openAPINullablesSetToNull, 'on_behalf');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('on_behalf', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['on_behalf'] = $on_behalf;
+
+        return $this;
+    }
+
+    /**
      * Gets net
      *
      * @return mixed|null
@@ -687,7 +728,7 @@ class ContributionDTO implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets net
      *
-     * @param mixed|null $net Received, less fees and charges.
+     * @param mixed|null $net Received, less fees, charges and what was paid on the organiser's behalf.
      *
      * @return self
      */
