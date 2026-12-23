@@ -61,8 +61,8 @@ class StartListRepairDTO implements ModelInterface, ArrayAccess, \JsonSerializab
         'event_id' => 'mixed',
         'changes' => 'mixed',
         'moved' => 'mixed',
-        'removed' => 'mixed',
-        'added' => 'mixed'
+        'added' => 'mixed',
+        'removed' => 'mixed'
     ];
 
     /**
@@ -76,8 +76,8 @@ class StartListRepairDTO implements ModelInterface, ArrayAccess, \JsonSerializab
         'event_id' => 'int64',
         'changes' => null,
         'moved' => 'int64',
-        'removed' => 'int64',
-        'added' => 'int64'
+        'added' => 'int64',
+        'removed' => 'int64'
     ];
 
     /**
@@ -89,8 +89,8 @@ class StartListRepairDTO implements ModelInterface, ArrayAccess, \JsonSerializab
         'event_id' => true,
         'changes' => true,
         'moved' => true,
-        'removed' => true,
-        'added' => true
+        'added' => true,
+        'removed' => true
     ];
 
     /**
@@ -182,8 +182,8 @@ class StartListRepairDTO implements ModelInterface, ArrayAccess, \JsonSerializab
         'event_id' => 'eventId',
         'changes' => 'changes',
         'moved' => 'moved',
-        'removed' => 'removed',
-        'added' => 'added'
+        'added' => 'added',
+        'removed' => 'removed'
     ];
 
     /**
@@ -195,8 +195,8 @@ class StartListRepairDTO implements ModelInterface, ArrayAccess, \JsonSerializab
         'event_id' => 'setEventId',
         'changes' => 'setChanges',
         'moved' => 'setMoved',
-        'removed' => 'setRemoved',
-        'added' => 'setAdded'
+        'added' => 'setAdded',
+        'removed' => 'setRemoved'
     ];
 
     /**
@@ -208,8 +208,8 @@ class StartListRepairDTO implements ModelInterface, ArrayAccess, \JsonSerializab
         'event_id' => 'getEventId',
         'changes' => 'getChanges',
         'moved' => 'getMoved',
-        'removed' => 'getRemoved',
-        'added' => 'getAdded'
+        'added' => 'getAdded',
+        'removed' => 'getRemoved'
     ];
 
     /**
@@ -272,8 +272,8 @@ class StartListRepairDTO implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->setIfExists('event_id', $data ?? [], null);
         $this->setIfExists('changes', $data ?? [], null);
         $this->setIfExists('moved', $data ?? [], null);
-        $this->setIfExists('removed', $data ?? [], null);
         $this->setIfExists('added', $data ?? [], null);
+        $this->setIfExists('removed', $data ?? [], null);
     }
 
     /**
@@ -421,40 +421,6 @@ class StartListRepairDTO implements ModelInterface, ArrayAccess, \JsonSerializab
     }
 
     /**
-     * Gets removed
-     *
-     * @return mixed|null
-     */
-    public function getRemoved()
-    {
-        return $this->container['removed'];
-    }
-
-    /**
-     * Sets removed
-     *
-     * @param mixed|null $removed removed
-     *
-     * @return self
-     */
-    public function setRemoved($removed)
-    {
-        if (is_null($removed)) {
-            array_push($this->openAPINullablesSetToNull, 'removed');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('removed', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['removed'] = $removed;
-
-        return $this;
-    }
-
-    /**
      * Gets added
      *
      * @return mixed|null
@@ -484,6 +450,40 @@ class StartListRepairDTO implements ModelInterface, ArrayAccess, \JsonSerializab
             }
         }
         $this->container['added'] = $added;
+
+        return $this;
+    }
+
+    /**
+     * Gets removed
+     *
+     * @return mixed|null
+     */
+    public function getRemoved()
+    {
+        return $this->container['removed'];
+    }
+
+    /**
+     * Sets removed
+     *
+     * @param mixed|null $removed removed
+     *
+     * @return self
+     */
+    public function setRemoved($removed)
+    {
+        if (is_null($removed)) {
+            array_push($this->openAPINullablesSetToNull, 'removed');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('removed', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['removed'] = $removed;
 
         return $this;
     }
