@@ -58,10 +58,8 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'category' => 'mixed',
-        'name' => 'mixed',
-        'total' => 'mixed',
-        'items' => 'mixed'
+        'id' => 'int',
+        'name' => 'string'
     ];
 
     /**
@@ -72,10 +70,8 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'category' => null,
-        'name' => null,
-        'total' => null,
-        'items' => null
+        'id' => 'int64',
+        'name' => null
     ];
 
     /**
@@ -84,10 +80,8 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'category' => true,
-        'name' => true,
-        'total' => true,
-        'items' => true
+        'id' => false,
+        'name' => false
     ];
 
     /**
@@ -176,10 +170,8 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'category' => 'category',
-        'name' => 'name',
-        'total' => 'total',
-        'items' => 'items'
+        'id' => 'id',
+        'name' => 'name'
     ];
 
     /**
@@ -188,10 +180,8 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'category' => 'setCategory',
-        'name' => 'setName',
-        'total' => 'setTotal',
-        'items' => 'setItems'
+        'id' => 'setId',
+        'name' => 'setName'
     ];
 
     /**
@@ -200,10 +190,8 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'category' => 'getCategory',
-        'name' => 'getName',
-        'total' => 'getTotal',
-        'items' => 'getItems'
+        'id' => 'getId',
+        'name' => 'getName'
     ];
 
     /**
@@ -247,41 +235,6 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
-    public const CATEGORY_REGISTRATION = 'REGISTRATION';
-    public const CATEGORY_TIMING = 'TIMING';
-    public const CATEGORY_VENUE = 'VENUE';
-    public const CATEGORY_EQUIPMENT = 'EQUIPMENT';
-    public const CATEGORY_STAFF = 'STAFF';
-    public const CATEGORY_COMPLIANCE = 'COMPLIANCE';
-    public const CATEGORY_AWARDS = 'AWARDS';
-    public const CATEGORY_PRIZE_MONEY = 'PRIZE_MONEY';
-    public const CATEGORY_PRINTING = 'PRINTING';
-    public const CATEGORY_PROCESSING_FEES = 'PROCESSING_FEES';
-    public const CATEGORY_BAD_DEBT = 'BAD_DEBT';
-    public const CATEGORY_OTHER = 'OTHER';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getCategoryAllowableValues()
-    {
-        return [
-            self::CATEGORY_REGISTRATION,
-            self::CATEGORY_TIMING,
-            self::CATEGORY_VENUE,
-            self::CATEGORY_EQUIPMENT,
-            self::CATEGORY_STAFF,
-            self::CATEGORY_COMPLIANCE,
-            self::CATEGORY_AWARDS,
-            self::CATEGORY_PRIZE_MONEY,
-            self::CATEGORY_PRINTING,
-            self::CATEGORY_PROCESSING_FEES,
-            self::CATEGORY_BAD_DEBT,
-            self::CATEGORY_OTHER,
-        ];
-    }
 
     /**
      * Associative array for storing property values
@@ -298,10 +251,8 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(array $data = null)
     {
-        $this->setIfExists('category', $data ?? [], null);
+        $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
-        $this->setIfExists('total', $data ?? [], null);
-        $this->setIfExists('items', $data ?? [], null);
     }
 
     /**
@@ -331,15 +282,6 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        $allowedValues = $this->getCategoryAllowableValues();
-        if (!is_null($this->container['category']) && !in_array($this->container['category'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'category', must be one of '%s'",
-                $this->container['category'],
-                implode("', '", $allowedValues)
-            );
-        }
-
         return $invalidProperties;
     }
 
@@ -356,45 +298,28 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
     /**
-     * Gets category
+     * Gets id
      *
-     * @return mixed|null
+     * @return int|null
      */
-    public function getCategory()
+    public function getId()
     {
-        return $this->container['category'];
+        return $this->container['id'];
     }
 
     /**
-     * Sets category
+     * Sets id
      *
-     * @param mixed|null $category category
+     * @param int|null $id id
      *
      * @return self
      */
-    public function setCategory($category)
+    public function setId($id)
     {
-        if (is_null($category)) {
-            array_push($this->openAPINullablesSetToNull, 'category');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('category', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+        if (is_null($id)) {
+            throw new \InvalidArgumentException('non-nullable id cannot be null');
         }
-        $allowedValues = $this->getCategoryAllowableValues();
-        if (!is_null($category) && !in_array($category, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'category', must be one of '%s'",
-                    $category,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
-        $this->container['category'] = $category;
+        $this->container['id'] = $id;
 
         return $this;
     }
@@ -402,7 +327,7 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets name
      *
-     * @return mixed|null
+     * @return string|null
      */
     public function getName()
     {
@@ -412,91 +337,16 @@ class Category implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets name
      *
-     * @param mixed|null $name name
+     * @param string|null $name name
      *
      * @return self
      */
     public function setName($name)
     {
         if (is_null($name)) {
-            array_push($this->openAPINullablesSetToNull, 'name');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('name', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
+            throw new \InvalidArgumentException('non-nullable name cannot be null');
         }
         $this->container['name'] = $name;
-
-        return $this;
-    }
-
-    /**
-     * Gets total
-     *
-     * @return mixed|null
-     */
-    public function getTotal()
-    {
-        return $this->container['total'];
-    }
-
-    /**
-     * Sets total
-     *
-     * @param mixed|null $total total
-     *
-     * @return self
-     */
-    public function setTotal($total)
-    {
-        if (is_null($total)) {
-            array_push($this->openAPINullablesSetToNull, 'total');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('total', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['total'] = $total;
-
-        return $this;
-    }
-
-    /**
-     * Gets items
-     *
-     * @return mixed|null
-     */
-    public function getItems()
-    {
-        return $this->container['items'];
-    }
-
-    /**
-     * Sets items
-     *
-     * @param mixed|null $items items
-     *
-     * @return self
-     */
-    public function setItems($items)
-    {
-        if (is_null($items)) {
-            array_push($this->openAPINullablesSetToNull, 'items');
-        } else {
-            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('items', $nullablesSetToNull);
-            if ($index !== FALSE) {
-                unset($nullablesSetToNull[$index]);
-                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
-            }
-        }
-        $this->container['items'] = $items;
 
         return $this;
     }

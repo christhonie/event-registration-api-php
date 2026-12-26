@@ -1,6 +1,6 @@
 <?php
 /**
- * Item
+ * LeaderboardSummaryDTO
  *
  * PHP version 7.4
  *
@@ -33,7 +33,7 @@ use \ArrayAccess;
 use \Idealogic\RegistrationAPI\ObjectSerializer;
 
 /**
- * Item Class Doc Comment
+ * LeaderboardSummaryDTO Class Doc Comment
  *
  * @category Class
  * @package  Idealogic\RegistrationAPI
@@ -41,7 +41,7 @@ use \Idealogic\RegistrationAPI\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements \ArrayAccess<string, mixed>
  */
-class Item implements ModelInterface, ArrayAccess, \JsonSerializable
+class LeaderboardSummaryDTO implements ModelInterface, ArrayAccess, \JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -50,7 +50,7 @@ class Item implements ModelInterface, ArrayAccess, \JsonSerializable
       *
       * @var string
       */
-    protected static $openAPIModelName = 'Item';
+    protected static $openAPIModelName = 'LeaderboardSummaryDTO';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -58,10 +58,15 @@ class Item implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'kind' => 'mixed',
+        'id' => 'mixed',
         'name' => 'mixed',
-        'vendor' => 'mixed',
-        'amount' => 'mixed'
+        'type' => 'mixed',
+        'individual' => 'mixed',
+        'group_label' => 'mixed',
+        'publishes' => 'mixed',
+        'status' => 'mixed',
+        'last_calculated' => 'mixed',
+        'failure' => '\Idealogic\RegistrationAPI\Model\LeaderboardFailureDTO'
     ];
 
     /**
@@ -72,10 +77,15 @@ class Item implements ModelInterface, ArrayAccess, \JsonSerializable
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
-        'kind' => null,
+        'id' => 'int64',
         'name' => null,
-        'vendor' => null,
-        'amount' => null
+        'type' => null,
+        'individual' => null,
+        'group_label' => null,
+        'publishes' => 'int32',
+        'status' => null,
+        'last_calculated' => 'date-time',
+        'failure' => null
     ];
 
     /**
@@ -84,10 +94,15 @@ class Item implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var boolean[]
       */
     protected static array $openAPINullables = [
-        'kind' => true,
+        'id' => true,
         'name' => true,
-        'vendor' => true,
-        'amount' => true
+        'type' => true,
+        'individual' => true,
+        'group_label' => true,
+        'publishes' => true,
+        'status' => true,
+        'last_calculated' => true,
+        'failure' => false
     ];
 
     /**
@@ -176,10 +191,15 @@ class Item implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $attributeMap = [
-        'kind' => 'kind',
+        'id' => 'id',
         'name' => 'name',
-        'vendor' => 'vendor',
-        'amount' => 'amount'
+        'type' => 'type',
+        'individual' => 'individual',
+        'group_label' => 'groupLabel',
+        'publishes' => 'publishes',
+        'status' => 'status',
+        'last_calculated' => 'lastCalculated',
+        'failure' => 'failure'
     ];
 
     /**
@@ -188,10 +208,15 @@ class Item implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $setters = [
-        'kind' => 'setKind',
+        'id' => 'setId',
         'name' => 'setName',
-        'vendor' => 'setVendor',
-        'amount' => 'setAmount'
+        'type' => 'setType',
+        'individual' => 'setIndividual',
+        'group_label' => 'setGroupLabel',
+        'publishes' => 'setPublishes',
+        'status' => 'setStatus',
+        'last_calculated' => 'setLastCalculated',
+        'failure' => 'setFailure'
     ];
 
     /**
@@ -200,10 +225,15 @@ class Item implements ModelInterface, ArrayAccess, \JsonSerializable
      * @var string[]
      */
     protected static $getters = [
-        'kind' => 'getKind',
+        'id' => 'getId',
         'name' => 'getName',
-        'vendor' => 'getVendor',
-        'amount' => 'getAmount'
+        'type' => 'getType',
+        'individual' => 'getIndividual',
+        'group_label' => 'getGroupLabel',
+        'publishes' => 'getPublishes',
+        'status' => 'getStatus',
+        'last_calculated' => 'getLastCalculated',
+        'failure' => 'getFailure'
     ];
 
     /**
@@ -247,23 +277,40 @@ class Item implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
-    public const KIND_CHARGE_TYPE = 'CHARGE_TYPE';
-    public const KIND_PROCESSOR_FEES = 'PROCESSOR_FEES';
-    public const KIND_PAID_ON_BEHALF = 'PAID_ON_BEHALF';
-    public const KIND_OWN_COSTS = 'OWN_COSTS';
+    public const TYPE_SCHOOL = 'SCHOOL';
+    public const TYPE_TOP_SCHOOLS = 'TOP_SCHOOLS';
+    public const TYPE_ALL_STARS = 'ALL_STARS';
+    public const TYPE_INDIVIDUAL_RIDER = 'INDIVIDUAL_RIDER';
+    public const STATUS_CALCULATED = 'CALCULATED';
+    public const STATUS_FAILED = 'FAILED';
+    public const STATUS_NOT_CALCULATED = 'NOT_CALCULATED';
 
     /**
      * Gets allowable values of the enum
      *
      * @return string[]
      */
-    public function getKindAllowableValues()
+    public function getTypeAllowableValues()
     {
         return [
-            self::KIND_CHARGE_TYPE,
-            self::KIND_PROCESSOR_FEES,
-            self::KIND_PAID_ON_BEHALF,
-            self::KIND_OWN_COSTS,
+            self::TYPE_SCHOOL,
+            self::TYPE_TOP_SCHOOLS,
+            self::TYPE_ALL_STARS,
+            self::TYPE_INDIVIDUAL_RIDER,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getStatusAllowableValues()
+    {
+        return [
+            self::STATUS_CALCULATED,
+            self::STATUS_FAILED,
+            self::STATUS_NOT_CALCULATED,
         ];
     }
 
@@ -282,10 +329,15 @@ class Item implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     public function __construct(array $data = null)
     {
-        $this->setIfExists('kind', $data ?? [], null);
+        $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
-        $this->setIfExists('vendor', $data ?? [], null);
-        $this->setIfExists('amount', $data ?? [], null);
+        $this->setIfExists('type', $data ?? [], null);
+        $this->setIfExists('individual', $data ?? [], null);
+        $this->setIfExists('group_label', $data ?? [], null);
+        $this->setIfExists('publishes', $data ?? [], null);
+        $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('last_calculated', $data ?? [], null);
+        $this->setIfExists('failure', $data ?? [], null);
     }
 
     /**
@@ -315,11 +367,20 @@ class Item implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $invalidProperties = [];
 
-        $allowedValues = $this->getKindAllowableValues();
-        if (!is_null($this->container['kind']) && !in_array($this->container['kind'], $allowedValues, true)) {
+        $allowedValues = $this->getTypeAllowableValues();
+        if (!is_null($this->container['type']) && !in_array($this->container['type'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'kind', must be one of '%s'",
-                $this->container['kind'],
+                "invalid value '%s' for 'type', must be one of '%s'",
+                $this->container['type'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getStatusAllowableValues();
+        if (!is_null($this->container['status']) && !in_array($this->container['status'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'status', must be one of '%s'",
+                $this->container['status'],
                 implode("', '", $allowedValues)
             );
         }
@@ -340,45 +401,35 @@ class Item implements ModelInterface, ArrayAccess, \JsonSerializable
 
 
     /**
-     * Gets kind
+     * Gets id
      *
      * @return mixed|null
      */
-    public function getKind()
+    public function getId()
     {
-        return $this->container['kind'];
+        return $this->container['id'];
     }
 
     /**
-     * Sets kind
+     * Sets id
      *
-     * @param mixed|null $kind kind
+     * @param mixed|null $id id
      *
      * @return self
      */
-    public function setKind($kind)
+    public function setId($id)
     {
-        if (is_null($kind)) {
-            array_push($this->openAPINullablesSetToNull, 'kind');
+        if (is_null($id)) {
+            array_push($this->openAPINullablesSetToNull, 'id');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('kind', $nullablesSetToNull);
+            $index = array_search('id', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $allowedValues = $this->getKindAllowableValues();
-        if (!is_null($kind) && !in_array($kind, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'kind', must be one of '%s'",
-                    $kind,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
-        $this->container['kind'] = $kind;
+        $this->container['id'] = $id;
 
         return $this;
     }
@@ -418,69 +469,252 @@ class Item implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
-     * Gets vendor
+     * Gets type
      *
      * @return mixed|null
      */
-    public function getVendor()
+    public function getType()
     {
-        return $this->container['vendor'];
+        return $this->container['type'];
     }
 
     /**
-     * Sets vendor
+     * Sets type
      *
-     * @param mixed|null $vendor vendor
+     * @param mixed|null $type type
      *
      * @return self
      */
-    public function setVendor($vendor)
+    public function setType($type)
     {
-        if (is_null($vendor)) {
-            array_push($this->openAPINullablesSetToNull, 'vendor');
+        if (is_null($type)) {
+            array_push($this->openAPINullablesSetToNull, 'type');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('vendor', $nullablesSetToNull);
+            $index = array_search('type', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['vendor'] = $vendor;
+        $allowedValues = $this->getTypeAllowableValues();
+        if (!is_null($type) && !in_array($type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'type', must be one of '%s'",
+                    $type,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['type'] = $type;
 
         return $this;
     }
 
     /**
-     * Gets amount
+     * Gets individual
      *
      * @return mixed|null
      */
-    public function getAmount()
+    public function getIndividual()
     {
-        return $this->container['amount'];
+        return $this->container['individual'];
     }
 
     /**
-     * Sets amount
+     * Sets individual
      *
-     * @param mixed|null $amount amount
+     * @param mixed|null $individual individual
      *
      * @return self
      */
-    public function setAmount($amount)
+    public function setIndividual($individual)
     {
-        if (is_null($amount)) {
-            array_push($this->openAPINullablesSetToNull, 'amount');
+        if (is_null($individual)) {
+            array_push($this->openAPINullablesSetToNull, 'individual');
         } else {
             $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
-            $index = array_search('amount', $nullablesSetToNull);
+            $index = array_search('individual', $nullablesSetToNull);
             if ($index !== FALSE) {
                 unset($nullablesSetToNull[$index]);
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['amount'] = $amount;
+        $this->container['individual'] = $individual;
+
+        return $this;
+    }
+
+    /**
+     * Gets group_label
+     *
+     * @return mixed|null
+     */
+    public function getGroupLabel()
+    {
+        return $this->container['group_label'];
+    }
+
+    /**
+     * Sets group_label
+     *
+     * @param mixed|null $group_label group_label
+     *
+     * @return self
+     */
+    public function setGroupLabel($group_label)
+    {
+        if (is_null($group_label)) {
+            array_push($this->openAPINullablesSetToNull, 'group_label');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('group_label', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['group_label'] = $group_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets publishes
+     *
+     * @return mixed|null
+     */
+    public function getPublishes()
+    {
+        return $this->container['publishes'];
+    }
+
+    /**
+     * Sets publishes
+     *
+     * @param mixed|null $publishes publishes
+     *
+     * @return self
+     */
+    public function setPublishes($publishes)
+    {
+        if (is_null($publishes)) {
+            array_push($this->openAPINullablesSetToNull, 'publishes');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('publishes', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['publishes'] = $publishes;
+
+        return $this;
+    }
+
+    /**
+     * Gets status
+     *
+     * @return mixed|null
+     */
+    public function getStatus()
+    {
+        return $this->container['status'];
+    }
+
+    /**
+     * Sets status
+     *
+     * @param mixed|null $status status
+     *
+     * @return self
+     */
+    public function setStatus($status)
+    {
+        if (is_null($status)) {
+            array_push($this->openAPINullablesSetToNull, 'status');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('status', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = $this->getStatusAllowableValues();
+        if (!is_null($status) && !in_array($status, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'status', must be one of '%s'",
+                    $status,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets last_calculated
+     *
+     * @return mixed|null
+     */
+    public function getLastCalculated()
+    {
+        return $this->container['last_calculated'];
+    }
+
+    /**
+     * Sets last_calculated
+     *
+     * @param mixed|null $last_calculated last_calculated
+     *
+     * @return self
+     */
+    public function setLastCalculated($last_calculated)
+    {
+        if (is_null($last_calculated)) {
+            array_push($this->openAPINullablesSetToNull, 'last_calculated');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('last_calculated', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['last_calculated'] = $last_calculated;
+
+        return $this;
+    }
+
+    /**
+     * Gets failure
+     *
+     * @return \Idealogic\RegistrationAPI\Model\LeaderboardFailureDTO|null
+     */
+    public function getFailure()
+    {
+        return $this->container['failure'];
+    }
+
+    /**
+     * Sets failure
+     *
+     * @param \Idealogic\RegistrationAPI\Model\LeaderboardFailureDTO|null $failure failure
+     *
+     * @return self
+     */
+    public function setFailure($failure)
+    {
+        if (is_null($failure)) {
+            throw new \InvalidArgumentException('non-nullable failure cannot be null');
+        }
+        $this->container['failure'] = $failure;
 
         return $this;
     }
