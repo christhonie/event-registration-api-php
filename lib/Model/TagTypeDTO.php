@@ -63,7 +63,9 @@ class TagTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'description' => 'mixed',
         'format' => 'mixed',
         'valid_from' => 'mixed',
-        'valid_to' => 'mixed'
+        'valid_to' => 'mixed',
+        'organisation' => '\Idealogic\RegistrationAPI\Model\OrganisationDTO',
+        'kind' => 'mixed'
     ];
 
     /**
@@ -79,7 +81,9 @@ class TagTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'description' => null,
         'format' => null,
         'valid_from' => 'date-time',
-        'valid_to' => 'date-time'
+        'valid_to' => 'date-time',
+        'organisation' => null,
+        'kind' => null
     ];
 
     /**
@@ -93,7 +97,9 @@ class TagTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'description' => true,
         'format' => true,
         'valid_from' => true,
-        'valid_to' => true
+        'valid_to' => true,
+        'organisation' => false,
+        'kind' => true
     ];
 
     /**
@@ -187,7 +193,9 @@ class TagTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'description' => 'description',
         'format' => 'format',
         'valid_from' => 'validFrom',
-        'valid_to' => 'validTo'
+        'valid_to' => 'validTo',
+        'organisation' => 'organisation',
+        'kind' => 'kind'
     ];
 
     /**
@@ -201,7 +209,9 @@ class TagTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'description' => 'setDescription',
         'format' => 'setFormat',
         'valid_from' => 'setValidFrom',
-        'valid_to' => 'setValidTo'
+        'valid_to' => 'setValidTo',
+        'organisation' => 'setOrganisation',
+        'kind' => 'setKind'
     ];
 
     /**
@@ -215,7 +225,9 @@ class TagTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         'description' => 'getDescription',
         'format' => 'getFormat',
         'valid_from' => 'getValidFrom',
-        'valid_to' => 'getValidTo'
+        'valid_to' => 'getValidTo',
+        'organisation' => 'getOrganisation',
+        'kind' => 'getKind'
     ];
 
     /**
@@ -259,6 +271,23 @@ class TagTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const KIND_STOCK = 'STOCK';
+    public const KIND_EMBEDDED = 'EMBEDDED';
+    public const KIND_STANDALONE = 'STANDALONE';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getKindAllowableValues()
+    {
+        return [
+            self::KIND_STOCK,
+            self::KIND_EMBEDDED,
+            self::KIND_STANDALONE,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -281,6 +310,8 @@ class TagTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('format', $data ?? [], null);
         $this->setIfExists('valid_from', $data ?? [], null);
         $this->setIfExists('valid_to', $data ?? [], null);
+        $this->setIfExists('organisation', $data ?? [], null);
+        $this->setIfExists('kind', $data ?? [], null);
     }
 
     /**
@@ -337,6 +368,18 @@ class TagTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
         if ($this->container['valid_from'] === null) {
             $invalidProperties[] = "'valid_from' can't be null";
         }
+        if ($this->container['kind'] === null) {
+            $invalidProperties[] = "'kind' can't be null";
+        }
+        $allowedValues = $this->getKindAllowableValues();
+        if (!is_null($this->container['kind']) && !in_array($this->container['kind'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'kind', must be one of '%s'",
+                $this->container['kind'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -566,6 +609,77 @@ class TagTypeDTO implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['valid_to'] = $valid_to;
+
+        return $this;
+    }
+
+    /**
+     * Gets organisation
+     *
+     * @return \Idealogic\RegistrationAPI\Model\OrganisationDTO|null
+     */
+    public function getOrganisation()
+    {
+        return $this->container['organisation'];
+    }
+
+    /**
+     * Sets organisation
+     *
+     * @param \Idealogic\RegistrationAPI\Model\OrganisationDTO|null $organisation The organisation that owns this tag type. Set from the caller's current organisation on create and kept on update.
+     *
+     * @return self
+     */
+    public function setOrganisation($organisation)
+    {
+        if (is_null($organisation)) {
+            throw new \InvalidArgumentException('non-nullable organisation cannot be null');
+        }
+        $this->container['organisation'] = $organisation;
+
+        return $this;
+    }
+
+    /**
+     * Gets kind
+     *
+     * @return mixed
+     */
+    public function getKind()
+    {
+        return $this->container['kind'];
+    }
+
+    /**
+     * Sets kind
+     *
+     * @param mixed $kind What the type holds: STOCK, EMBEDDED or STANDALONE.
+     *
+     * @return self
+     */
+    public function setKind($kind)
+    {
+        if (is_null($kind)) {
+            array_push($this->openAPINullablesSetToNull, 'kind');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('kind', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = $this->getKindAllowableValues();
+        if (!is_null($kind) && !in_array($kind, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'kind', must be one of '%s'",
+                    $kind,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['kind'] = $kind;
 
         return $this;
     }
