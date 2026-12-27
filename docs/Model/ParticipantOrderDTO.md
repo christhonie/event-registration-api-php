@@ -28,5 +28,6 @@ Name | Type | Description | Notes
 **gateway_payment** | [**\Idealogic\RegistrationAPI\Model\GatewayPaymentDTO**](GatewayPaymentDTO.md) | The payment that settled the order, sent by the storefront on a sync of a paid order (US #1527). | [optional]
 **gateway_refund** | [**\Idealogic\RegistrationAPI\Model\GatewayRefundDTO**](GatewayRefundDTO.md) | A refund made in the storefront, sent on the sync it triggers (US #1527). Logged only. | [optional]
 **buyer_phone** | **mixed** | The buyer&#39;s phone number from the storefront&#39;s billing form, sent on the order sync (US #985). Recorded on the principal if it holds none; the buyer&#39;s name travels in buyer.firstName and buyer.lastName. | [optional]
+**billing** | [**\Idealogic\RegistrationAPI\Model\BillingDetailsDTO**](BillingDetailsDTO.md) | The billing section of the order-pay page: personal or company (US #1696). Held on the order&#39;s principal, replacing any earlier set unless a later order set it. Absent or without a mode, nothing held changes. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

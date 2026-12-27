@@ -66,6 +66,7 @@ class MembershipOrderUpdateRequestDTO implements ModelInterface, ArrayAccess, \J
         'email' => 'mixed',
         'buyer' => '\Idealogic\RegistrationAPI\Model\PersonNameDTO',
         'buyer_phone' => 'mixed',
+        'billing' => '\Idealogic\RegistrationAPI\Model\BillingDetailsDTO',
         'discount' => 'mixed',
         'refund_amount' => 'mixed',
         'payment_date_time' => 'mixed',
@@ -91,6 +92,7 @@ class MembershipOrderUpdateRequestDTO implements ModelInterface, ArrayAccess, \J
         'email' => null,
         'buyer' => null,
         'buyer_phone' => null,
+        'billing' => null,
         'discount' => null,
         'refund_amount' => null,
         'payment_date_time' => 'date-time',
@@ -114,6 +116,7 @@ class MembershipOrderUpdateRequestDTO implements ModelInterface, ArrayAccess, \J
         'email' => true,
         'buyer' => false,
         'buyer_phone' => true,
+        'billing' => false,
         'discount' => true,
         'refund_amount' => true,
         'payment_date_time' => true,
@@ -217,6 +220,7 @@ class MembershipOrderUpdateRequestDTO implements ModelInterface, ArrayAccess, \J
         'email' => 'email',
         'buyer' => 'buyer',
         'buyer_phone' => 'buyerPhone',
+        'billing' => 'billing',
         'discount' => 'discount',
         'refund_amount' => 'refundAmount',
         'payment_date_time' => 'paymentDateTime',
@@ -240,6 +244,7 @@ class MembershipOrderUpdateRequestDTO implements ModelInterface, ArrayAccess, \J
         'email' => 'setEmail',
         'buyer' => 'setBuyer',
         'buyer_phone' => 'setBuyerPhone',
+        'billing' => 'setBilling',
         'discount' => 'setDiscount',
         'refund_amount' => 'setRefundAmount',
         'payment_date_time' => 'setPaymentDateTime',
@@ -263,6 +268,7 @@ class MembershipOrderUpdateRequestDTO implements ModelInterface, ArrayAccess, \J
         'email' => 'getEmail',
         'buyer' => 'getBuyer',
         'buyer_phone' => 'getBuyerPhone',
+        'billing' => 'getBilling',
         'discount' => 'getDiscount',
         'refund_amount' => 'getRefundAmount',
         'payment_date_time' => 'getPaymentDateTime',
@@ -358,6 +364,7 @@ class MembershipOrderUpdateRequestDTO implements ModelInterface, ArrayAccess, \J
         $this->setIfExists('email', $data ?? [], null);
         $this->setIfExists('buyer', $data ?? [], null);
         $this->setIfExists('buyer_phone', $data ?? [], null);
+        $this->setIfExists('billing', $data ?? [], null);
         $this->setIfExists('discount', $data ?? [], null);
         $this->setIfExists('refund_amount', $data ?? [], null);
         $this->setIfExists('payment_date_time', $data ?? [], null);
@@ -689,6 +696,33 @@ class MembershipOrderUpdateRequestDTO implements ModelInterface, ArrayAccess, \J
             }
         }
         $this->container['buyer_phone'] = $buyer_phone;
+
+        return $this;
+    }
+
+    /**
+     * Gets billing
+     *
+     * @return \Idealogic\RegistrationAPI\Model\BillingDetailsDTO|null
+     */
+    public function getBilling()
+    {
+        return $this->container['billing'];
+    }
+
+    /**
+     * Sets billing
+     *
+     * @param \Idealogic\RegistrationAPI\Model\BillingDetailsDTO|null $billing The billing section of the order-pay page: personal or company (US #1696). Held on the order's principal, replacing any earlier set unless a later order set it. Absent or without a mode, nothing held changes.
+     *
+     * @return self
+     */
+    public function setBilling($billing)
+    {
+        if (is_null($billing)) {
+            throw new \InvalidArgumentException('non-nullable billing cannot be null');
+        }
+        $this->container['billing'] = $billing;
 
         return $this;
     }

@@ -81,7 +81,8 @@ class ParticipantOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         'event_participants' => 'mixed',
         'gateway_payment' => '\Idealogic\RegistrationAPI\Model\GatewayPaymentDTO',
         'gateway_refund' => '\Idealogic\RegistrationAPI\Model\GatewayRefundDTO',
-        'buyer_phone' => 'mixed'
+        'buyer_phone' => 'mixed',
+        'billing' => '\Idealogic\RegistrationAPI\Model\BillingDetailsDTO'
     ];
 
     /**
@@ -115,7 +116,8 @@ class ParticipantOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         'event_participants' => null,
         'gateway_payment' => null,
         'gateway_refund' => null,
-        'buyer_phone' => null
+        'buyer_phone' => null,
+        'billing' => null
     ];
 
     /**
@@ -147,7 +149,8 @@ class ParticipantOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         'event_participants' => true,
         'gateway_payment' => false,
         'gateway_refund' => false,
-        'buyer_phone' => true
+        'buyer_phone' => true,
+        'billing' => false
     ];
 
     /**
@@ -259,7 +262,8 @@ class ParticipantOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         'event_participants' => 'eventParticipants',
         'gateway_payment' => 'gatewayPayment',
         'gateway_refund' => 'gatewayRefund',
-        'buyer_phone' => 'buyerPhone'
+        'buyer_phone' => 'buyerPhone',
+        'billing' => 'billing'
     ];
 
     /**
@@ -291,7 +295,8 @@ class ParticipantOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         'event_participants' => 'setEventParticipants',
         'gateway_payment' => 'setGatewayPayment',
         'gateway_refund' => 'setGatewayRefund',
-        'buyer_phone' => 'setBuyerPhone'
+        'buyer_phone' => 'setBuyerPhone',
+        'billing' => 'setBilling'
     ];
 
     /**
@@ -323,7 +328,8 @@ class ParticipantOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         'event_participants' => 'getEventParticipants',
         'gateway_payment' => 'getGatewayPayment',
         'gateway_refund' => 'getGatewayRefund',
-        'buyer_phone' => 'getBuyerPhone'
+        'buyer_phone' => 'getBuyerPhone',
+        'billing' => 'getBilling'
     ];
 
     /**
@@ -428,6 +434,7 @@ class ParticipantOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('gateway_payment', $data ?? [], null);
         $this->setIfExists('gateway_refund', $data ?? [], null);
         $this->setIfExists('buyer_phone', $data ?? [], null);
+        $this->setIfExists('billing', $data ?? [], null);
     }
 
     /**
@@ -1354,6 +1361,33 @@ class ParticipantOrderDTO implements ModelInterface, ArrayAccess, \JsonSerializa
             }
         }
         $this->container['buyer_phone'] = $buyer_phone;
+
+        return $this;
+    }
+
+    /**
+     * Gets billing
+     *
+     * @return \Idealogic\RegistrationAPI\Model\BillingDetailsDTO|null
+     */
+    public function getBilling()
+    {
+        return $this->container['billing'];
+    }
+
+    /**
+     * Sets billing
+     *
+     * @param \Idealogic\RegistrationAPI\Model\BillingDetailsDTO|null $billing The billing section of the order-pay page: personal or company (US #1696). Held on the order's principal, replacing any earlier set unless a later order set it. Absent or without a mode, nothing held changes.
+     *
+     * @return self
+     */
+    public function setBilling($billing)
+    {
+        if (is_null($billing)) {
+            throw new \InvalidArgumentException('non-nullable billing cannot be null');
+        }
+        $this->container['billing'] = $billing;
 
         return $this;
     }

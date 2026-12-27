@@ -152,6 +152,8 @@ Class | Method | HTTP request | Description
 - [BankingDetailsDTO](docs/Model/BankingDetailsDTO.md)
 - [BarcodeDTO](docs/Model/BarcodeDTO.md)
 - [Basics](docs/Model/Basics.md)
+- [BillingAddressDTO](docs/Model/BillingAddressDTO.md)
+- [BillingDetailsDTO](docs/Model/BillingDetailsDTO.md)
 - [BulkNumberIdsRequest](docs/Model/BulkNumberIdsRequest.md)
 - [BulkRaceNumberActionResponseDTO](docs/Model/BulkRaceNumberActionResponseDTO.md)
 - [BulkResultImportResponseDTO](docs/Model/BulkResultImportResponseDTO.md)

@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **email** | **mixed** | Email address associated with the order: the buyer&#39;s billing email | [optional]
 **buyer** | [**\Idealogic\RegistrationAPI\Model\PersonNameDTO**](PersonNameDTO.md) | The buyer&#39;s name from the storefront&#39;s billing form (US #985). Only firstName and lastName are read; recorded on the principal where it holds none. | [optional]
 **buyer_phone** | **mixed** | The buyer&#39;s phone number from the storefront&#39;s billing form (US #985). Recorded on the principal if it holds none. | [optional]
+**billing** | [**\Idealogic\RegistrationAPI\Model\BillingDetailsDTO**](BillingDetailsDTO.md) | The billing section of the order-pay page: personal or company (US #1696). Held on the order&#39;s principal, replacing any earlier set unless a later order set it. Absent or without a mode, nothing held changes. | [optional]
 **discount** | **mixed** | Order-level coupon discount total | [optional]
 **refund_amount** | **mixed** | Cumulative refund amount | [optional]
 **payment_date_time** | **mixed** | Date and time the payment was made | [optional]
