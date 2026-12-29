@@ -133,7 +133,7 @@ class AffiliationOrderResourceApi
      *
      * @throws \Idealogic\RegistrationAPI\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return \Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]|\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]|\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]|\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]|\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]|\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]
+     * @return \Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]|\Idealogic\RegistrationAPI\Model\ProblemDetail|\Idealogic\RegistrationAPI\Model\ProblemDetail|\Idealogic\RegistrationAPI\Model\ProblemDetail|\Idealogic\RegistrationAPI\Model\ProblemDetail|\Idealogic\RegistrationAPI\Model\ProblemDetail
      */
     public function reportAffiliationOrder($affiliation_order_report_dto, string $contentType = self::contentTypes['reportAffiliationOrder'][0])
     {
@@ -151,7 +151,7 @@ class AffiliationOrderResourceApi
      *
      * @throws \Idealogic\RegistrationAPI\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
-     * @return array of \Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]|\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]|\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]|\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]|\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]|\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[], HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]|\Idealogic\RegistrationAPI\Model\ProblemDetail|\Idealogic\RegistrationAPI\Model\ProblemDetail|\Idealogic\RegistrationAPI\Model\ProblemDetail|\Idealogic\RegistrationAPI\Model\ProblemDetail|\Idealogic\RegistrationAPI\Model\ProblemDetail, HTTP status code, HTTP response headers (array of strings)
      */
     public function reportAffiliationOrderWithHttpInfo($affiliation_order_report_dto, string $contentType = self::contentTypes['reportAffiliationOrder'][0])
     {
@@ -221,11 +221,11 @@ class AffiliationOrderResourceApi
                         $response->getHeaders()
                     ];
                 case 400:
-                    if ('\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]' === '\SplFileObject') {
+                    if ('\Idealogic\RegistrationAPI\Model\ProblemDetail' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]' !== 'string') {
+                        if ('\Idealogic\RegistrationAPI\Model\ProblemDetail' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -243,16 +243,16 @@ class AffiliationOrderResourceApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]', []),
+                        ObjectSerializer::deserialize($content, '\Idealogic\RegistrationAPI\Model\ProblemDetail', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
                 case 401:
-                    if ('\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]' === '\SplFileObject') {
+                    if ('\Idealogic\RegistrationAPI\Model\ProblemDetail' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]' !== 'string') {
+                        if ('\Idealogic\RegistrationAPI\Model\ProblemDetail' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -270,16 +270,16 @@ class AffiliationOrderResourceApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]', []),
+                        ObjectSerializer::deserialize($content, '\Idealogic\RegistrationAPI\Model\ProblemDetail', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
                 case 403:
-                    if ('\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]' === '\SplFileObject') {
+                    if ('\Idealogic\RegistrationAPI\Model\ProblemDetail' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]' !== 'string') {
+                        if ('\Idealogic\RegistrationAPI\Model\ProblemDetail' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -297,16 +297,16 @@ class AffiliationOrderResourceApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]', []),
+                        ObjectSerializer::deserialize($content, '\Idealogic\RegistrationAPI\Model\ProblemDetail', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
                 case 404:
-                    if ('\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]' === '\SplFileObject') {
+                    if ('\Idealogic\RegistrationAPI\Model\ProblemDetail' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]' !== 'string') {
+                        if ('\Idealogic\RegistrationAPI\Model\ProblemDetail' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -324,16 +324,16 @@ class AffiliationOrderResourceApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]', []),
+                        ObjectSerializer::deserialize($content, '\Idealogic\RegistrationAPI\Model\ProblemDetail', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
                 case 409:
-                    if ('\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]' === '\SplFileObject') {
+                    if ('\Idealogic\RegistrationAPI\Model\ProblemDetail' === '\SplFileObject') {
                         $content = $response->getBody(); //stream goes to serializer
                     } else {
                         $content = (string) $response->getBody();
-                        if ('\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]' !== 'string') {
+                        if ('\Idealogic\RegistrationAPI\Model\ProblemDetail' !== 'string') {
                             try {
                                 $content = json_decode($content, false, 512, JSON_THROW_ON_ERROR);
                             } catch (\JsonException $exception) {
@@ -351,7 +351,7 @@ class AffiliationOrderResourceApi
                     }
 
                     return [
-                        ObjectSerializer::deserialize($content, '\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]', []),
+                        ObjectSerializer::deserialize($content, '\Idealogic\RegistrationAPI\Model\ProblemDetail', []),
                         $response->getStatusCode(),
                         $response->getHeaders()
                     ];
@@ -398,7 +398,7 @@ class AffiliationOrderResourceApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]',
+                        '\Idealogic\RegistrationAPI\Model\ProblemDetail',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -406,7 +406,7 @@ class AffiliationOrderResourceApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]',
+                        '\Idealogic\RegistrationAPI\Model\ProblemDetail',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -414,7 +414,7 @@ class AffiliationOrderResourceApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]',
+                        '\Idealogic\RegistrationAPI\Model\ProblemDetail',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -422,7 +422,7 @@ class AffiliationOrderResourceApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]',
+                        '\Idealogic\RegistrationAPI\Model\ProblemDetail',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -430,7 +430,7 @@ class AffiliationOrderResourceApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Idealogic\RegistrationAPI\Model\AffiliationStandingDTO[]',
+                        '\Idealogic\RegistrationAPI\Model\ProblemDetail',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -545,7 +545,7 @@ class AffiliationOrderResourceApi
 
 
         $headers = $this->headerSelector->selectHeaders(
-            ['*/*', ],
+            ['*/*', 'application/problem+json', ],
             $contentType,
             $multipart
         );
