@@ -61,7 +61,8 @@ class PaymentConfirmationDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'notes' => 'mixed',
         'payment_date' => 'mixed',
         'amount' => 'mixed',
-        'payment_reference' => 'mixed'
+        'payment_reference' => 'mixed',
+        'processor_id' => 'mixed'
     ];
 
     /**
@@ -75,7 +76,8 @@ class PaymentConfirmationDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'notes' => null,
         'payment_date' => 'date-time',
         'amount' => null,
-        'payment_reference' => null
+        'payment_reference' => null,
+        'processor_id' => 'int64'
     ];
 
     /**
@@ -87,7 +89,8 @@ class PaymentConfirmationDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'notes' => true,
         'payment_date' => true,
         'amount' => true,
-        'payment_reference' => true
+        'payment_reference' => true,
+        'processor_id' => true
     ];
 
     /**
@@ -179,7 +182,8 @@ class PaymentConfirmationDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'notes' => 'notes',
         'payment_date' => 'paymentDate',
         'amount' => 'amount',
-        'payment_reference' => 'paymentReference'
+        'payment_reference' => 'paymentReference',
+        'processor_id' => 'processorId'
     ];
 
     /**
@@ -191,7 +195,8 @@ class PaymentConfirmationDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'notes' => 'setNotes',
         'payment_date' => 'setPaymentDate',
         'amount' => 'setAmount',
-        'payment_reference' => 'setPaymentReference'
+        'payment_reference' => 'setPaymentReference',
+        'processor_id' => 'setProcessorId'
     ];
 
     /**
@@ -203,7 +208,8 @@ class PaymentConfirmationDTO implements ModelInterface, ArrayAccess, \JsonSerial
         'notes' => 'getNotes',
         'payment_date' => 'getPaymentDate',
         'amount' => 'getAmount',
-        'payment_reference' => 'getPaymentReference'
+        'payment_reference' => 'getPaymentReference',
+        'processor_id' => 'getProcessorId'
     ];
 
     /**
@@ -267,6 +273,7 @@ class PaymentConfirmationDTO implements ModelInterface, ArrayAccess, \JsonSerial
         $this->setIfExists('payment_date', $data ?? [], null);
         $this->setIfExists('amount', $data ?? [], null);
         $this->setIfExists('payment_reference', $data ?? [], null);
+        $this->setIfExists('processor_id', $data ?? [], null);
     }
 
     /**
@@ -458,6 +465,40 @@ class PaymentConfirmationDTO implements ModelInterface, ArrayAccess, \JsonSerial
         }
 
         $this->container['payment_reference'] = $payment_reference;
+
+        return $this;
+    }
+
+    /**
+     * Gets processor_id
+     *
+     * @return mixed|null
+     */
+    public function getProcessorId()
+    {
+        return $this->container['processor_id'];
+    }
+
+    /**
+     * Sets processor_id
+     *
+     * @param mixed|null $processor_id processor_id
+     *
+     * @return self
+     */
+    public function setProcessorId($processor_id)
+    {
+        if (is_null($processor_id)) {
+            array_push($this->openAPINullablesSetToNull, 'processor_id');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('processor_id', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['processor_id'] = $processor_id;
 
         return $this;
     }
