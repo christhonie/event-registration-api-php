@@ -16,7 +16,7 @@
 	</parent>
 
 	<properties>
-		<revision>2.3.0</revision>
+		<revision>2.4.0</revision>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 		<java.version>1.8</java.version>
@@ -86,7 +86,7 @@
 						<invokerPackage>Idealogic\RegistrationAPI</invokerPackage>
 					</configOptions>
 					<apisToGenerate>
-						OrganisationResource,PersonResource,ResultSet,RaceResult,CustomList,CustomListValue,OrderResourceEx,MembershipResourceEx
+						OrganisationResource,PersonResource,ResultSet,RaceResult,CustomList,CustomListValue,OrderResourceEx,MembershipResourceEx,AffiliationOrderResource
 					</apisToGenerate>
 					<!-- No <modelsToGenerate>: every schema in the spec is generated, deliberately.
 
