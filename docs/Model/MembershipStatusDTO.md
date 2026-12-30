@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **person_id** | **mixed** |  | [optional]
+**access_level** | **mixed** |  | [optional]
 **name** | **mixed** |  | [optional]
 **first_name** | **mixed** |  | [optional]
 **last_name** | **mixed** |  | [optional]

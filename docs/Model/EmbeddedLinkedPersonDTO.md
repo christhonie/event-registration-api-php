@@ -17,5 +17,6 @@ Name | Type | Description | Notes
 **add_managed_by** | **mixed** |  | [optional]
 **add_managed_by_type** | **mixed** |  | [optional]
 **link_type** | **mixed** |  | [optional]
+**access_level** | **mixed** |  | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

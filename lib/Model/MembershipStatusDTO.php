@@ -59,6 +59,7 @@ class MembershipStatusDTO implements ModelInterface, ArrayAccess, \JsonSerializa
       */
     protected static $openAPITypes = [
         'person_id' => 'mixed',
+        'access_level' => 'mixed',
         'name' => 'mixed',
         'first_name' => 'mixed',
         'last_name' => 'mixed',
@@ -100,6 +101,7 @@ class MembershipStatusDTO implements ModelInterface, ArrayAccess, \JsonSerializa
       */
     protected static $openAPIFormats = [
         'person_id' => 'int64',
+        'access_level' => null,
         'name' => null,
         'first_name' => null,
         'last_name' => null,
@@ -139,6 +141,7 @@ class MembershipStatusDTO implements ModelInterface, ArrayAccess, \JsonSerializa
       */
     protected static array $openAPINullables = [
         'person_id' => true,
+        'access_level' => true,
         'name' => true,
         'first_name' => true,
         'last_name' => true,
@@ -258,6 +261,7 @@ class MembershipStatusDTO implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     protected static $attributeMap = [
         'person_id' => 'personId',
+        'access_level' => 'accessLevel',
         'name' => 'name',
         'first_name' => 'firstName',
         'last_name' => 'lastName',
@@ -297,6 +301,7 @@ class MembershipStatusDTO implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     protected static $setters = [
         'person_id' => 'setPersonId',
+        'access_level' => 'setAccessLevel',
         'name' => 'setName',
         'first_name' => 'setFirstName',
         'last_name' => 'setLastName',
@@ -336,6 +341,7 @@ class MembershipStatusDTO implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     protected static $getters = [
         'person_id' => 'getPersonId',
+        'access_level' => 'getAccessLevel',
         'name' => 'getName',
         'first_name' => 'getFirstName',
         'last_name' => 'getLastName',
@@ -409,6 +415,8 @@ class MembershipStatusDTO implements ModelInterface, ArrayAccess, \JsonSerializa
         return self::$openAPIModelName;
     }
 
+    public const ACCESS_LEVEL_READ = 'READ';
+    public const ACCESS_LEVEL_READ_WRITE = 'READ_WRITE';
     public const MEMBERSHIP_STATUS_DRAFT = 'DRAFT';
     public const MEMBERSHIP_STATUS_PENDING = 'PENDING';
     public const MEMBERSHIP_STATUS_ACTIVE = 'ACTIVE';
@@ -419,6 +427,19 @@ class MembershipStatusDTO implements ModelInterface, ArrayAccess, \JsonSerializa
     public const ORDER_STATUS_PAID = 'PAID';
     public const ORDER_STATUS_REFUNDED = 'REFUNDED';
     public const ORDER_STATUS_CANCELLED = 'CANCELLED';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getAccessLevelAllowableValues()
+    {
+        return [
+            self::ACCESS_LEVEL_READ,
+            self::ACCESS_LEVEL_READ_WRITE,
+        ];
+    }
 
     /**
      * Gets allowable values of the enum
@@ -468,6 +489,7 @@ class MembershipStatusDTO implements ModelInterface, ArrayAccess, \JsonSerializa
     public function __construct(array $data = null)
     {
         $this->setIfExists('person_id', $data ?? [], null);
+        $this->setIfExists('access_level', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('first_name', $data ?? [], null);
         $this->setIfExists('last_name', $data ?? [], null);
@@ -526,6 +548,15 @@ class MembershipStatusDTO implements ModelInterface, ArrayAccess, \JsonSerializa
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getAccessLevelAllowableValues();
+        if (!is_null($this->container['access_level']) && !in_array($this->container['access_level'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'access_level', must be one of '%s'",
+                $this->container['access_level'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         $allowedValues = $this->getMembershipStatusAllowableValues();
         if (!is_null($this->container['membership_status']) && !in_array($this->container['membership_status'], $allowedValues, true)) {
@@ -590,6 +621,50 @@ class MembershipStatusDTO implements ModelInterface, ArrayAccess, \JsonSerializa
             }
         }
         $this->container['person_id'] = $person_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets access_level
+     *
+     * @return mixed|null
+     */
+    public function getAccessLevel()
+    {
+        return $this->container['access_level'];
+    }
+
+    /**
+     * Sets access_level
+     *
+     * @param mixed|null $access_level access_level
+     *
+     * @return self
+     */
+    public function setAccessLevel($access_level)
+    {
+        if (is_null($access_level)) {
+            array_push($this->openAPINullablesSetToNull, 'access_level');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('access_level', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = $this->getAccessLevelAllowableValues();
+        if (!is_null($access_level) && !in_array($access_level, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'access_level', must be one of '%s'",
+                    $access_level,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['access_level'] = $access_level;
 
         return $this;
     }

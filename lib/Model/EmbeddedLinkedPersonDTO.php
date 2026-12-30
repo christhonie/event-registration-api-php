@@ -70,7 +70,8 @@ class EmbeddedLinkedPersonDTO implements ModelInterface, ArrayAccess, \JsonSeria
         'managed_by' => 'mixed',
         'add_managed_by' => 'mixed',
         'add_managed_by_type' => 'mixed',
-        'link_type' => 'mixed'
+        'link_type' => 'mixed',
+        'access_level' => 'mixed'
     ];
 
     /**
@@ -93,7 +94,8 @@ class EmbeddedLinkedPersonDTO implements ModelInterface, ArrayAccess, \JsonSeria
         'managed_by' => null,
         'add_managed_by' => 'int64',
         'add_managed_by_type' => null,
-        'link_type' => null
+        'link_type' => null,
+        'access_level' => null
     ];
 
     /**
@@ -114,7 +116,8 @@ class EmbeddedLinkedPersonDTO implements ModelInterface, ArrayAccess, \JsonSeria
         'managed_by' => true,
         'add_managed_by' => true,
         'add_managed_by_type' => true,
-        'link_type' => true
+        'link_type' => true,
+        'access_level' => true
     ];
 
     /**
@@ -215,7 +218,8 @@ class EmbeddedLinkedPersonDTO implements ModelInterface, ArrayAccess, \JsonSeria
         'managed_by' => 'managedBy',
         'add_managed_by' => 'addManagedBy',
         'add_managed_by_type' => 'addManagedByType',
-        'link_type' => 'linkType'
+        'link_type' => 'linkType',
+        'access_level' => 'accessLevel'
     ];
 
     /**
@@ -236,7 +240,8 @@ class EmbeddedLinkedPersonDTO implements ModelInterface, ArrayAccess, \JsonSeria
         'managed_by' => 'setManagedBy',
         'add_managed_by' => 'setAddManagedBy',
         'add_managed_by_type' => 'setAddManagedByType',
-        'link_type' => 'setLinkType'
+        'link_type' => 'setLinkType',
+        'access_level' => 'setAccessLevel'
     ];
 
     /**
@@ -257,7 +262,8 @@ class EmbeddedLinkedPersonDTO implements ModelInterface, ArrayAccess, \JsonSeria
         'managed_by' => 'getManagedBy',
         'add_managed_by' => 'getAddManagedBy',
         'add_managed_by_type' => 'getAddManagedByType',
-        'link_type' => 'getLinkType'
+        'link_type' => 'getLinkType',
+        'access_level' => 'getAccessLevel'
     ];
 
     /**
@@ -318,6 +324,8 @@ class EmbeddedLinkedPersonDTO implements ModelInterface, ArrayAccess, \JsonSeria
     public const LINK_TYPE_DELEGATE = 'DELEGATE';
     public const LINK_TYPE_GENERAL = 'GENERAL';
     public const LINK_TYPE_NONE = 'NONE';
+    public const ACCESS_LEVEL_READ = 'READ';
+    public const ACCESS_LEVEL_READ_WRITE = 'READ_WRITE';
 
     /**
      * Gets allowable values of the enum
@@ -370,6 +378,19 @@ class EmbeddedLinkedPersonDTO implements ModelInterface, ArrayAccess, \JsonSeria
     }
 
     /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getAccessLevelAllowableValues()
+    {
+        return [
+            self::ACCESS_LEVEL_READ,
+            self::ACCESS_LEVEL_READ_WRITE,
+        ];
+    }
+
+    /**
      * Associative array for storing property values
      *
      * @var mixed[]
@@ -397,6 +418,7 @@ class EmbeddedLinkedPersonDTO implements ModelInterface, ArrayAccess, \JsonSeria
         $this->setIfExists('add_managed_by', $data ?? [], null);
         $this->setIfExists('add_managed_by_type', $data ?? [], null);
         $this->setIfExists('link_type', $data ?? [], null);
+        $this->setIfExists('access_level', $data ?? [], null);
     }
 
     /**
@@ -449,6 +471,15 @@ class EmbeddedLinkedPersonDTO implements ModelInterface, ArrayAccess, \JsonSeria
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'link_type', must be one of '%s'",
                 $this->container['link_type'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getAccessLevelAllowableValues();
+        if (!is_null($this->container['access_level']) && !in_array($this->container['access_level'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'access_level', must be one of '%s'",
+                $this->container['access_level'],
                 implode("', '", $allowedValues)
             );
         }
@@ -938,6 +969,50 @@ class EmbeddedLinkedPersonDTO implements ModelInterface, ArrayAccess, \JsonSeria
             );
         }
         $this->container['link_type'] = $link_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets access_level
+     *
+     * @return mixed|null
+     */
+    public function getAccessLevel()
+    {
+        return $this->container['access_level'];
+    }
+
+    /**
+     * Sets access_level
+     *
+     * @param mixed|null $access_level access_level
+     *
+     * @return self
+     */
+    public function setAccessLevel($access_level)
+    {
+        if (is_null($access_level)) {
+            array_push($this->openAPINullablesSetToNull, 'access_level');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('access_level', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $allowedValues = $this->getAccessLevelAllowableValues();
+        if (!is_null($access_level) && !in_array($access_level, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'access_level', must be one of '%s'",
+                    $access_level,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['access_level'] = $access_level;
 
         return $this;
     }
