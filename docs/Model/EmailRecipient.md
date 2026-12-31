@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **to** | **mixed** |  | [optional]
+**fallback** | [**\Idealogic\RegistrationAPI\Model\Fallback**](Fallback.md) |  | [optional]
 **cc** | **mixed** |  | [optional]
 **bcc** | **mixed** |  | [optional]
 

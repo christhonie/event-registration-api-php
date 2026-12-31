@@ -60,7 +60,8 @@ class FormAnswerOptionDTO implements ModelInterface, ArrayAccess, \JsonSerializa
       */
     protected static $openAPITypes = [
         'id' => 'mixed',
-        'value' => 'mixed'
+        'value' => 'mixed',
+        'unavailable_reason' => 'mixed'
     ];
 
     /**
@@ -72,7 +73,8 @@ class FormAnswerOptionDTO implements ModelInterface, ArrayAccess, \JsonSerializa
       */
     protected static $openAPIFormats = [
         'id' => null,
-        'value' => null
+        'value' => null,
+        'unavailable_reason' => null
     ];
 
     /**
@@ -82,7 +84,8 @@ class FormAnswerOptionDTO implements ModelInterface, ArrayAccess, \JsonSerializa
       */
     protected static array $openAPINullables = [
         'id' => true,
-        'value' => true
+        'value' => true,
+        'unavailable_reason' => true
     ];
 
     /**
@@ -172,7 +175,8 @@ class FormAnswerOptionDTO implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     protected static $attributeMap = [
         'id' => 'id',
-        'value' => 'value'
+        'value' => 'value',
+        'unavailable_reason' => 'unavailableReason'
     ];
 
     /**
@@ -182,7 +186,8 @@ class FormAnswerOptionDTO implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     protected static $setters = [
         'id' => 'setId',
-        'value' => 'setValue'
+        'value' => 'setValue',
+        'unavailable_reason' => 'setUnavailableReason'
     ];
 
     /**
@@ -192,7 +197,8 @@ class FormAnswerOptionDTO implements ModelInterface, ArrayAccess, \JsonSerializa
      */
     protected static $getters = [
         'id' => 'getId',
-        'value' => 'getValue'
+        'value' => 'getValue',
+        'unavailable_reason' => 'getUnavailableReason'
     ];
 
     /**
@@ -254,6 +260,7 @@ class FormAnswerOptionDTO implements ModelInterface, ArrayAccess, \JsonSerializa
     {
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('value', $data ?? [], null);
+        $this->setIfExists('unavailable_reason', $data ?? [], null);
     }
 
     /**
@@ -362,6 +369,40 @@ class FormAnswerOptionDTO implements ModelInterface, ArrayAccess, \JsonSerializa
             }
         }
         $this->container['value'] = $value;
+
+        return $this;
+    }
+
+    /**
+     * Gets unavailable_reason
+     *
+     * @return mixed|null
+     */
+    public function getUnavailableReason()
+    {
+        return $this->container['unavailable_reason'];
+    }
+
+    /**
+     * Sets unavailable_reason
+     *
+     * @param mixed|null $unavailable_reason Why this option cannot be chosen, as a sentence for the person registering. The option is shown with it and an answer that names the option is refused. Absent when the option can be chosen.
+     *
+     * @return self
+     */
+    public function setUnavailableReason($unavailable_reason)
+    {
+        if (is_null($unavailable_reason)) {
+            array_push($this->openAPINullablesSetToNull, 'unavailable_reason');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('unavailable_reason', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['unavailable_reason'] = $unavailable_reason;
 
         return $this;
     }

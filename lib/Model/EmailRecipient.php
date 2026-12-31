@@ -59,6 +59,7 @@ class EmailRecipient implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPITypes = [
         'to' => 'mixed',
+        'fallback' => '\Idealogic\RegistrationAPI\Model\Fallback',
         'cc' => 'mixed',
         'bcc' => 'mixed'
     ];
@@ -72,6 +73,7 @@ class EmailRecipient implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static $openAPIFormats = [
         'to' => null,
+        'fallback' => null,
         'cc' => null,
         'bcc' => null
     ];
@@ -83,6 +85,7 @@ class EmailRecipient implements ModelInterface, ArrayAccess, \JsonSerializable
       */
     protected static array $openAPINullables = [
         'to' => true,
+        'fallback' => false,
         'cc' => true,
         'bcc' => true
     ];
@@ -174,6 +177,7 @@ class EmailRecipient implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $attributeMap = [
         'to' => 'to',
+        'fallback' => 'fallback',
         'cc' => 'cc',
         'bcc' => 'bcc'
     ];
@@ -185,6 +189,7 @@ class EmailRecipient implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $setters = [
         'to' => 'setTo',
+        'fallback' => 'setFallback',
         'cc' => 'setCc',
         'bcc' => 'setBcc'
     ];
@@ -196,6 +201,7 @@ class EmailRecipient implements ModelInterface, ArrayAccess, \JsonSerializable
      */
     protected static $getters = [
         'to' => 'getTo',
+        'fallback' => 'getFallback',
         'cc' => 'getCc',
         'bcc' => 'getBcc'
     ];
@@ -258,6 +264,7 @@ class EmailRecipient implements ModelInterface, ArrayAccess, \JsonSerializable
     public function __construct(array $data = null)
     {
         $this->setIfExists('to', $data ?? [], null);
+        $this->setIfExists('fallback', $data ?? [], null);
         $this->setIfExists('cc', $data ?? [], null);
         $this->setIfExists('bcc', $data ?? [], null);
     }
@@ -334,6 +341,33 @@ class EmailRecipient implements ModelInterface, ArrayAccess, \JsonSerializable
             }
         }
         $this->container['to'] = $to;
+
+        return $this;
+    }
+
+    /**
+     * Gets fallback
+     *
+     * @return \Idealogic\RegistrationAPI\Model\Fallback|null
+     */
+    public function getFallback()
+    {
+        return $this->container['fallback'];
+    }
+
+    /**
+     * Sets fallback
+     *
+     * @param \Idealogic\RegistrationAPI\Model\Fallback|null $fallback fallback
+     *
+     * @return self
+     */
+    public function setFallback($fallback)
+    {
+        if (is_null($fallback)) {
+            throw new \InvalidArgumentException('non-nullable fallback cannot be null');
+        }
+        $this->container['fallback'] = $fallback;
 
         return $this;
     }
